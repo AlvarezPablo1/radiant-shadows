@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useRosters } from './useRosters'
-import { postType } from './data/postTypes'
+import { peopleMode } from './data/postTypes'
 import { buildLayout } from './data/layouts'
 import { FORMAT_IDS, FORMATS, type FormatId, type Layer, type PostDoc } from './types'
 import { newId, reflowRow } from './data/layouts'
@@ -38,7 +38,7 @@ export function useAppState() {
       return
     }
     lastActive.current = activeKey
-    if (postType(doc.type).people === 'many') setDocRaw((d) => ({ ...d, people: [], layers: {} }))
+    if (peopleMode(doc) === 'many') setDocRaw((d) => ({ ...d, people: [], layers: {} }))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeKey, rostersReady])
 

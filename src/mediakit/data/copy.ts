@@ -1,5 +1,5 @@
 import type { PostDoc, Roster, Person } from '../types'
-import { computeValues, outcome, selectedPeople, twitchUrl } from './postTypes'
+import { computeValues, isFullRoster, outcome, selectedPeople, twitchUrl } from './postTypes'
 import { handle } from './roster'
 
 /**
@@ -107,6 +107,10 @@ export function generateCopy(d: PostDoc, r: Roster, net: Network, variant: numbe
       break
     }
     case 'bienvenida':
+      if (isFullRoster(d)) {
+        body = pick([`Bienvenidos a ${team} 🐉\n\n${f.phrase || 'Una nueva camada de dragones.'}`, `Este es nuestro roster.\nA romperla.`], variant) + `\n\n${block('Roster:')}`
+        break
+      }
       body = pick(
         [
           `Bienvenido a ${team}, ${p0 ? tag(p0, net) : '[JUGADOR]'}.\n\nSe suma como ${p0?.role || '[ROL]'}${f.joinDate ? ` desde el ${f.joinDate.split('-').reverse().slice(0, 2).join('/')}` : ''}.\n${f.phrase || 'Un dragón más en la familia.'}`,
@@ -116,6 +120,10 @@ export function generateCopy(d: PostDoc, r: Roster, net: Network, variant: numbe
       )
       break
     case 'despedida':
+      if (isFullRoster(d)) {
+        body = pick([`Hoy despedimos a nuestro roster.\n\nGracias por cada ronda, cada entreno y todo lo que dejaron en ${team}.`, `Gracias, equipo.\n${f.phrase || 'Siempre van a ser parte de esta historia.'}`], variant) + `\n\n${block('Gracias a:')}`
+        break
+      }
       body = pick(
         [
           `Hoy despedimos a ${p0 ? tag(p0, net) : '[JUGADOR]'}.\n\nGracias por cada ronda, cada entreno y todo lo que dejaste en ${team}.\nTe deseamos lo mejor en lo que viene.`,

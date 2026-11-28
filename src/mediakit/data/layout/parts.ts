@@ -1,15 +1,15 @@
 import { C } from '../../brand'
 import type { Layer, TextLayer } from '../../types'
-import { outcome, postType, selectedPeople } from '../postTypes'
+import { outcome, peopleMode, selectedPeople } from '../postTypes'
 import { I, S, T, type Align, type Ctx } from './core'
 import { DEFAULT_OVERLAP, reflowRow } from './rows'
 
 export function heroKind(c: Ctx): 'person' | 'people' | 'mascot' | 'logo' | 'none' {
-  const t = postType(c.d.type)
   if (c.d.visual === 'mascots') return 'mascot'
   if (c.d.visual === 'none') return c.d.type === 'comunicado' || c.d.type === 'stream' ? 'none' : 'logo'
-  if (t.people === 'one') return 'person'
-  if (t.people === 'many') return 'people'
+  const mode = peopleMode(c.d)
+  if (mode === 'one') return 'person'
+  if (mode === 'many') return 'people'
   return 'mascot'
 }
 
@@ -28,7 +28,8 @@ export function hero(c: Ctx, x: number, y: number, w: number, h: number, flip = 
   }
   if (k === 'none') return []
   // varias personas: fila con superposición, el del medio más grande y adelante
-  const people = selectedPeople(c.d, c.r).slice(0, 6)
+  // hasta 8: el roster completo son 6 jugadores + coach + assistant
+  const people = selectedPeople(c.d, c.r).slice(0, 8)
   // los jugadores se ven más grandes: la fila crece hacia arriba (las cabezas pueden pisar un poco el texto de fondo)
   // (sin salirse de la placa: nunca se cortan las cabezas arriba)
   const grow = Math.min(h * 0.14, Math.max(0, y - c.u * 2))

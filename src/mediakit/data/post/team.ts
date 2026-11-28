@@ -10,6 +10,7 @@ export const TEAM_TYPES: PostType[] = [
     defaultVisual: 'players',
     defaultMascot: 'senalando',
     fields: [
+      { key: 'who', label: 'Quiénes aparecen', kind: 'select', options: [{ value: '', label: 'Un jugador' }, { value: 'all', label: 'Roster completo (6 jugadores + coach + assistant)' }] },
       { key: 'joinDate', label: 'Fecha de incorporación', kind: 'date' },
       { key: 'phrase', label: 'Frase (opcional)', kind: 'text', placeholder: 'Ej: Un dragón más en la familia' },
     ],
@@ -25,7 +26,10 @@ export const TEAM_TYPES: PostType[] = [
     people: 'one',
     defaultVisual: 'players',
     defaultMascot: 'silencio',
-    fields: [{ key: 'phrase', label: 'Frase (opcional)', kind: 'text', placeholder: 'Ej: Gracias por cada ronda' }],
+    fields: [
+      { key: 'who', label: 'Quiénes aparecen', kind: 'select', options: [{ value: '', label: 'Un jugador' }, { value: 'all', label: 'Roster completo (6 jugadores + coach + assistant)' }] },
+      { key: 'phrase', label: 'Frase (opcional)', kind: 'text', placeholder: 'Ej: Gracias por cada ronda' },
+    ],
     bgPreset: () => 'derrota',
     feed: () => true,
     story: () => false,

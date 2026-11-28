@@ -99,6 +99,8 @@ export function PostPanel({ s }: { s: AppState }) {
   }
 
   const setField = (k: string, v: string, checkFeed = false) => {
+    // un jugador ↔ roster completo: cambia quiénes aparecen, así que la placa se vuelve a armar
+    if (k === 'who') return s.relayout((d) => ({ ...d, people: [], fields: { ...d.fields, who: v } }))
     const next = { ...doc, fields: { ...doc.fields, [k]: v } }
     s.setDoc((d) => {
       const nd = { ...d, fields: { ...d.fields, [k]: v } }

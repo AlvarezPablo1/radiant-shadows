@@ -3,8 +3,11 @@ import { findAgent } from '../agents'
 import { MATCH_WORDS } from './competitive'
 import { at, dayName, fmtDate, todayISO, twitchUrl, year } from './helpers'
 import { outcome } from './outcome'
-import { selectedPeople } from './people'
+import { isFullRoster, selectedPeople } from './people'
 import { handle } from '../roster'
+
+/** los nombres de todos en una línea: "AKU · REKO · SPLOTZA" */
+const names = (people: { name: string }[]) => people.map((p) => p.name.toUpperCase()).join('  ·  ')
 
 const PLACE = ['', 'CAMPEONES', 'SUBCAMPEONES', '3° PUESTO', '4° PUESTO', 'TOP 8', 'PARTICIPACIÓN']
 
@@ -59,9 +62,17 @@ export function computeValues(d: PostDoc, r: Roster): Record<string, string> {
       break
     }
     case 'bienvenida':
+      if (isFullRoster(d)) {
+        Object.assign(v, { kicker: 'Bienvenidos', title: 'NUESTRO ROSTER', sub: names(people), info: f.phrase || 'Una nueva camada de dragones' })
+        break
+      }
       Object.assign(v, { kicker: 'Bienvenido', title: (p0?.name || 'NOMBRE').toUpperCase(), sub: [(p0?.role || 'ROL').toUpperCase(), f.joinDate && 'DESDE EL ' + fmtDate(f.joinDate)].filter(Boolean).join('  •  '), info: f.phrase || 'Un dragón más en la familia' })
       break
     case 'despedida':
+      if (isFullRoster(d)) {
+        Object.assign(v, { kicker: 'Gracias', title: 'HASTA LA PRÓXIMA', sub: names(people), info: f.phrase || 'Por cada ronda jugada con nuestros colores' })
+        break
+      }
       Object.assign(v, { kicker: 'Gracias', title: (p0?.name || 'NOMBRE').toUpperCase(), sub: (p0?.role || '').toUpperCase(), info: f.phrase || 'Por cada ronda jugada con nuestros colores' })
       break
     case 'cumple':

@@ -58,6 +58,64 @@ export function TextNode({ l, value, fontsV, ...p }: NodeProps<TextLayer> & { va
   // margen de medio carácter: Konva mide algún píxel más que el canvas y cortaría la última letra
   const w = tight ? Math.min(l.width, Math.ceil(widest + size * 0.5 + Math.abs(l.letterSpacing) * 2)) : l.width
   const dx = !tight ? 0 : l.align === 'center' ? (l.width - w) / 2 : l.align === 'right' ? l.width - w : 0
+
+  // hashtag de la marca (#SomosDRAGONES, #VamosDRAGONAS…): "#Somos" / "#Vamos" en blanco y el resto en su color
+  const tag = tight && lines.length === 1 ? text.match(/^(#(?:somos|vamos))(.+)$/i) : null
+  if (tag) {
+    const parts = [
+      { s: tag[1], fill: C.white },
+      { s: tag[2], fill: l.fill },
+    ]
+    const widthOf = (s: string) => measureCtx.measureText(s).width + s.length * l.letterSpacing
+    const start = l.align === 'center' ? (w - widest) / 2 : l.align === 'right' ? w - widest : 0
+    let at = start
+    const pieces = parts.map((part) => {
+      const x = at
+      at += widthOf(part.s)
+      return { ...part, x }
+    })
+    return (
+      <Group
+        ref={gref}
+        {...common(l, p)}
+        offsetX={-dx}
+        onDblClick={() => p.onTextEdit?.(l)}
+        onDblTap={() => p.onTextEdit?.(l)}
+        onTransformEnd={() => {
+          const n = gref.current!
+          const sx = n.scaleX(),
+            sy = n.scaleY()
+          n.scaleX(1)
+          n.scaleY(1)
+          const uniform = Math.abs(sx - sy) < 0.01
+          p.onChange(l.id, { x: n.x(), y: n.y(), rotation: n.rotation(), width: Math.max(20, l.width * sx), fontSize: uniform ? Math.max(6, l.fontSize * sy) : l.fontSize } as Partial<TextLayer>)
+        }}
+      >
+        {/* área para agarrarlo: lo que mide el texto */}
+        <Rect width={w} height={size * l.lineHeight} fill="rgba(0,0,0,0.001)" />
+        {pieces.map((part, i) => (
+          <Text
+            key={i}
+            x={part.x}
+            text={part.s}
+            wrap="none"
+            fontFamily={family}
+            fontStyle={style}
+            fontSize={size}
+            fill={part.fill}
+            letterSpacing={l.letterSpacing}
+            lineHeight={l.lineHeight}
+            stroke={l.stroke}
+            strokeWidth={l.strokeWidth ?? 0}
+            fillAfterStrokeEnabled
+            listening={false}
+            {...shadow}
+          />
+        ))}
+      </Group>
+    )
+  }
+
   return (
     <Text
       ref={ref}

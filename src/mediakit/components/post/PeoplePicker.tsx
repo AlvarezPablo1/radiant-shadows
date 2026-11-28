@@ -1,6 +1,6 @@
 import { allPeople } from '../../data/roster'
 import { DEFAULT_OVERLAP } from '../../data/layouts'
-import { postType } from '../../data/postTypes'
+import { defaultPeople, peopleMode } from '../../data/postTypes'
 import type { AppState } from '../../state'
 import type { Person } from '../../types'
 import { Icon } from '../icons'
@@ -12,11 +12,11 @@ import { useUI } from '../uiContext'
 export function PeoplePicker({ s }: { s: AppState }) {
   const { doc, roster } = s
   const ui = useUI()
-  const t = postType(doc.type)
+  const mode = peopleMode(doc)
   const visual = doc.visual
   const people = allPeople(roster).filter((p) => p.name || roster.players.includes(p))
-  const many = t.people === 'many'
-  const chosen = many ? (doc.people.length ? doc.people : roster.players.filter((p) => p.active).map((p) => p.id)) : [doc.people[0] ?? roster.players[0]?.id]
+  const many = mode === 'many'
+  const chosen = many ? (doc.people.length ? doc.people : defaultPeople(doc, roster).map((p) => p.id)) : [doc.people[0] ?? roster.players[0]?.id]
 
   /** cambia el orden (de izquierda a derecha) en que aparecen en la placa */
   const shift = (id: string, dir: number) => {
@@ -34,7 +34,7 @@ export function PeoplePicker({ s }: { s: AppState }) {
     s.tweakPerson(p.id, { photo: ref })
   }
 
-  if (t.people === 'none') return null
+  if (mode === 'none') return null
   return (
     <div className="field">
       <span className="field-label">{many ? 'Quiénes aparecen' : 'Quién'}</span>
