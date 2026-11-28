@@ -153,6 +153,13 @@ export function generateCopy(d: PostDoc, r: Roster, net: Network, variant: numbe
     case 'comunicado':
       body = `${f.title || 'Comunicado oficial'}\n\n${f.body || '[TEXTO]'}`
       break
+    case 'sponsor': {
+      const name = f.sponsorName || '[SPONSOR]'
+      const handle = f.handle ? ` ${f.handle}` : ''
+      const code = f.code ? `\n\nUsá el código ${f.code.toUpperCase()} para tu descuento.` : ''
+      body = pick([`Se suma a la familia: ${name}${handle} 🤝\n\n${f.body || 'Gracias por acompañarnos y apostar por los dragones.'}${code}`, `${name}${handle} es nuestro nuevo sponsor.\n${f.body || 'Vamos por más, juntos.'}${code}`], variant)
+      break
+    }
     case 'comunidad':
       body = pick([`${f.kicker || 'Tip del día'}: ${f.title || '[TEMA]'}\n\n${f.body || '[TEXTO]'}\n\n¿Lo sabías? Contanos abajo.`, `${f.title || '[TEMA]'}\n${f.body || '[TEXTO]'}`], variant)
       break

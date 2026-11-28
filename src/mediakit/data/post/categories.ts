@@ -56,6 +56,7 @@ export const CATEGORIES: Category[] = [
     label: 'Comunidad',
     options: [
       { label: 'Comunicado', type: 'comunicado' },
+      { label: 'Sponsor', type: 'sponsor' },
       { label: 'Educativo', type: 'comunidad' },
       { label: 'Stream ON', type: 'stream' },
     ],

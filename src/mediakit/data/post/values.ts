@@ -98,6 +98,16 @@ export function computeValues(d: PostDoc, r: Roster): Record<string, string> {
     case 'comunicado':
       Object.assign(v, { kicker: 'Radiant Shadows', title: (f.title || 'COMUNICADO OFICIAL').toUpperCase(), body: f.body || 'Texto del comunicado.' })
       break
+    case 'sponsor':
+      Object.assign(v, {
+        kicker: 'Se suma a la familia',
+        title: (f.title || 'NUEVO SPONSOR').toUpperCase(),
+        sub: (f.sponsorName || 'SPONSOR').toUpperCase(),
+        body: f.body || '',
+        info: f.code ? `CÓDIGO: ${f.code.toUpperCase()}` : '',
+        foot: f.handle || '',
+      })
+      break
     case 'comunidad':
       Object.assign(v, { kicker: f.kicker || 'Tip del día', title: (f.title || 'TITULAR').toUpperCase(), body: f.body || 'Texto breve y claro.' })
       break

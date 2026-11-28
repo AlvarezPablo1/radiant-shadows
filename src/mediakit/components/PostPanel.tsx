@@ -43,6 +43,10 @@ const DESIGNS = [
   { value: 7, label: 'Marco', icon: <i className="di di-frame" /> },
   { value: 8, label: 'Contorno', icon: <i className="di di-contour" /> },
   { value: 9, label: 'Transmisión', icon: <i className="di di-broadcast" /> },
+  { value: 11, label: 'Solo fondo', icon: <i className="di di-card" /> },
+  { value: 12, label: 'Alianza', icon: <i className="di di-center" /> },
+  { value: 13, label: 'Destacado', icon: <i className="di di-frame" /> },
+  { value: 14, label: 'Franja', icon: <i className="di di-broadcast" /> },
 ]
 const MVP_DESIGNS = [
   { value: 2, label: 'Afiche', icon: <i className="di di-poster" /> },
@@ -57,7 +61,11 @@ export function PostPanel({ s }: { s: AppState }) {
   const cat = categoryOf(doc)
   // sólo los diseños que tiene esta publicación (en ese orden; el primero es el de por defecto)
   const allowed = designsFor(doc.type, doc.fields)
-  const designs = allowed.map((v) => (doc.type === 'mvp' ? MVP_DESIGNS : DESIGNS).find((x) => x.value === v)!).filter(Boolean)
+  const designs = allowed
+    .map((v) => (doc.type === 'mvp' ? MVP_DESIGNS : DESIGNS).find((x) => x.value === v)!)
+    .filter(Boolean)
+    // en el comunicado, el centrado de siempre es el "Comunicado oficial"
+    .map((x) => (doc.type === 'comunicado' && x.value === 0 ? { ...x, label: 'Comunicado oficial' } : x))
   const shownVariant = designOf(doc)
 
   const warnFeed = (next: PostDoc) => {

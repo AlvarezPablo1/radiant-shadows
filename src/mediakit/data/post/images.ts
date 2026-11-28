@@ -10,6 +10,7 @@ export function resolveImageBind(bind: string, d: PostDoc, r: Roster): string | 
   // el logo blanco es sólo para las derrotas; en todo lo demás va el de color (MAIN o GC)
   if (bind === 'logo:team') return LOGOS[r.id][outcome(d) === 'loss' ? 'negative' : 'positive']
   if (bind === 'logo:rival') return d.fields.rivalLogo || undefined
+  if (bind === 'logo:sponsor') return d.fields.sponsorLogo || undefined
   // en las derrotas, la de victoria pasa a la enojada
   if (bind === 'agent') return agentImage(d.fields.agent)
   if (bind === 'mascot') return mascot(d.type === 'resultado' && d.mascot.endsWith('-victoria') && outcome(d) === 'loss' ? d.mascot.replace(/-victoria$/, '-enojado') : d.mascot)

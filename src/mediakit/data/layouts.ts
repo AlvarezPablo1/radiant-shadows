@@ -15,6 +15,7 @@ import { poster } from './layout/poster'
 import { broadcast } from './layout/broadcast'
 import { birthdayPoster } from './layout/birthday'
 import { result } from './layout/result'
+import { sponsor } from './layout/sponsor'
 
 export { I, S, T, TEXT_SCALE, newId } from './layout/core'
 export { DEFAULT_OVERLAP, reflowRow } from './layout/rows'
@@ -27,6 +28,9 @@ const DESIGNS: Record<number, (c: Ctx) => Layer[]> = {
   7: frame,
   8: contour,
   9: broadcast,
+  12: (c) => sponsor(c, 'alliance'),
+  13: (c) => sponsor(c, 'spotlight'),
+  14: (c) => sponsor(c, 'band'),
 }
 
 /** publicaciones con su propia versión de un diseño (resultados y cumpleaños) */
@@ -41,6 +45,8 @@ export function buildLayout(d: PostDoc, r: Roster, fmt: FormatId): Layer[] {
   const u = Math.min(W, H) / 100
   const c: Ctx = { W, H, fmt, d, r, v: computeValues(d, r), u, safeTop: fmt === 'story' ? 210 : 0, safeBottom: fmt === 'story' ? 250 : 0 }
   const v = designOf(d)
+  // comunicado "Solo fondo": nada encima del fondo (ni el logo chico), para escribirlo a mano
+  if (v === 11) return []
   const layers = d.type === 'mvp' ? (v >= 2 ? mvpExtra(c, v) : mvp(c, 0)) : (special(c, v) ?? (DESIGNS[v] ?? DESIGNS[0])(c))
   // cumpleaños en contorno: el "FELIZ" arriba a la izquierda (en X, arriba al centro), un poco inclinado
   if (d.type === 'cumple' && v === 8) {
