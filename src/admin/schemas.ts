@@ -221,4 +221,19 @@ export const SCHEMAS: CollectionSchema[] = [
     image: (i) => str(i.photo) || undefined,
     blank: () => ({ role: 'Creadora de contenido' }),
   },
+  {
+    key: 'sponsors',
+    label: 'Sponsors',
+    singular: 'un sponsor',
+    description: 'Las marcas que nos acompañan. Se ven al principio de la página de inicio, debajo de los botones; si hay más de cuatro, pasan solas como un carrusel. Arrastralas para cambiar el orden.',
+    fields: [
+      { key: 'name', label: 'Nombre', type: 'text', required: true, placeholder: 'Arena Pro Gaming Club' },
+      { key: 'logo', label: 'Logo', type: 'image', help: 'Mejor si tiene fondo transparente (PNG), así queda bien sobre el fondo oscuro' },
+      { key: 'url', label: 'Link a su página', type: 'url', placeholder: 'https://…', help: 'Opcional. Si lo completás, al tocar el logo se abre su página' },
+    ],
+    title: (i) => str(i.name),
+    subtitle: (i) => str(i.url),
+    image: (i) => str(i.logo) || undefined,
+    blank: () => ({}),
+  },
 ]

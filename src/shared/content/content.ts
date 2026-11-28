@@ -4,6 +4,7 @@ import { EVENTS, type CalendarEvent } from './events'
 import { NEWS, type NewsItem } from './news'
 import { CREATORS, STAFF, type Person } from './people'
 import { MAIN_PLAYERS, MAIN_STAFF, type Member } from './rosters'
+import { SPONSORS, type Sponsor } from './sponsors'
 
 /** Todo el contenido editable desde /admin, una lista por sección */
 export interface Content extends Record<CollectionKey, unknown[]> {
@@ -14,6 +15,7 @@ export interface Content extends Record<CollectionKey, unknown[]> {
   creators: Person[]
   achievements: Achievement[]
   events: CalendarEvent[]
+  sponsors: Sponsor[]
 }
 
 /** Contenido inicial (el que está en el código). Se usa hasta que se guarda algo desde /admin, y mientras carga. */
@@ -25,4 +27,5 @@ export const DEFAULT_CONTENT: Content = {
   creators: CREATORS,
   achievements: ACHIEVEMENTS,
   events: EVENTS,
+  sponsors: SPONSORS,
 }

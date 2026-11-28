@@ -4,7 +4,7 @@ import { cx } from '../../shared/lib/cx'
 import { SCHEMAS } from '../schemas'
 
 const GROUPS: { title: string; keys: CollectionKey[] }[] = [
-  { title: 'Contenido', keys: ['news', 'events', 'achievements'] },
+  { title: 'Contenido', keys: ['news', 'events', 'achievements', 'sponsors'] },
   { title: 'Equipo', keys: ['players', 'coaches', 'staff', 'creators'] },
 ]
 

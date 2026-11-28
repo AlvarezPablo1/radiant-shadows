@@ -5,12 +5,13 @@ import { AboutTeaser } from './AboutTeaser'
 import { AchievementsHighlight } from './AchievementsHighlight'
 import { ActionButton } from '../../../shared/ui/ActionButton'
 import { FollowBand } from './FollowBand'
+import { SponsorsStrip } from './SponsorsStrip'
 import { JoinCta } from './JoinCta'
 import { NextMatch } from './NextMatch'
 import { RosterPreview } from './RosterPreview'
 import { TryoutsBanner } from './TryoutsBanner'
 
-/** Home: héroe con botones y, al bajar, próximo partido (si hay), tryouts (mientras estén abiertos), roster, logros, quiénes somos, redes y contacto */
+/** Home: héroe con botones y sponsors y, al bajar, próximo partido (si hay), tryouts (mientras estén abiertos), roster, logros, quiénes somos, redes y contacto */
 export function HomePage({ page, ready, onContact, team }: { page: Page; ready: boolean; onContact: () => void; team?: Team }) {
   return (
     <>
@@ -20,11 +21,15 @@ export function HomePage({ page, ready, onContact, team }: { page: Page; ready: 
         team={team}
         ready={ready}
         actions={
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <ActionButton href="/equipo/masculino">CONOCÉ AL EQUIPO</ActionButton>
-            <ActionButton href="/calendario" variant="ghost">
-              VER CALENDARIO
-            </ActionButton>
+          <div className="flex w-full flex-col items-center">
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <ActionButton href="/equipo/masculino">CONOCÉ AL EQUIPO</ActionButton>
+              <ActionButton href="/calendario" variant="ghost">
+                VER CALENDARIO
+              </ActionButton>
+            </div>
+            {/* los sponsors, chicos, debajo de los botones */}
+            <SponsorsStrip />
           </div>
         }
       />
