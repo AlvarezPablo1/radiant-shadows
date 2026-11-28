@@ -74,7 +74,7 @@ export function ImageField({ id, value, onChange, cutout }: Props) {
           )}
           {value && (
             <button type="button" className={smallBtn} disabled={!!busy} onClick={() => onChange('')}>
-              Sacar
+              Quitar imagen
             </button>
           )}
         </div>

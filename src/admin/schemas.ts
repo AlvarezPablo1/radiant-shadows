@@ -63,24 +63,24 @@ const notCommunity = (i: Item) => i.category !== 'comunidad'
 const TEAMS = opts(['Masculino', 'Game Changers'])
 const PLAYER_ROLES = opts(['Duelista', 'Iniciador', 'Controlador', 'Centinela', 'Flex'])
 const nationality: FieldDef = { key: 'nationality', label: 'Nacionalidad', type: 'select', options: opts(COUNTRIES.map((c) => c.name)) }
-const rank: FieldDef = { key: 'rank', label: 'Rango', type: 'select', options: opts([...RANKS].reverse()), help: 'Según su tracker' }
+const rank: FieldDef = { key: 'rank', label: 'Rango', type: 'select', options: opts([...RANKS].reverse()), help: 'El que figura en su perfil de tracker.gg' }
 const age: FieldDef = { key: 'age', label: 'Edad', type: 'number' }
-const photo: FieldDef = { key: 'photo', label: 'Foto', type: 'image', cutout: true, help: 'Se le quita el fondo automáticamente al subirla, para que quede como las demás' }
-const tracker: FieldDef = { key: 'tracker', label: 'Tracker (tracker.gg)', type: 'url', placeholder: 'https://tracker.gg/valorant/profile/…' }
+const photo: FieldDef = { key: 'photo', label: 'Foto', type: 'image', cutout: true, help: 'Al subirla se le quita el fondo sola, para que quede igual a las demás' }
+const tracker: FieldDef = { key: 'tracker', label: 'Perfil de tracker.gg', type: 'url', placeholder: 'https://tracker.gg/valorant/profile/…', help: 'Opcional. El link a su perfil' }
 const photoScale: FieldDef = {
   key: 'photoScale',
-  label: 'Escala de la foto',
+  label: 'Tamaño de la foto',
   type: 'number',
   step: 0.01,
   placeholder: '1',
-  help: 'Si en la fila se ve más grande que las demás, achicala: 0.9 = 10% más chica',
+  help: 'Dejalo en 1. Si en la foto de grupo se ve más grande que el resto, bajalo un poco (por ejemplo, 0.9)',
 }
 
 /** Jugadores y cuerpo técnico del roster masculino comparten forma */
 const memberFields = (role: FieldDef): FieldDef[] => [
-  { key: 'team', label: 'Equipo', type: 'select', required: true, options: TEAMS, help: 'Define en qué página aparece: Masculino o Game Changers' },
-  { key: 'name', label: 'Nombre (nick)', type: 'text', required: true },
-  { key: 'realName', label: 'Nombre y apellido', type: 'text', help: 'Opcional. Se usa en las placas de MVP del mediakit' },
+  { key: 'team', label: 'Equipo', type: 'select', required: true, options: TEAMS, help: 'En qué página aparece: Masculino o Game Changers' },
+  { key: 'name', label: 'Nick (nombre en el juego)', type: 'text', required: true },
+  { key: 'realName', label: 'Nombre y apellido', type: 'text', help: 'Opcional' },
   role,
   rank,
   nationality,
@@ -88,20 +88,20 @@ const memberFields = (role: FieldDef): FieldDef[] => [
   photo,
   photoScale,
   tracker,
-  { key: 'instagram', label: 'Instagram', type: 'url', placeholder: 'https://www.instagram.com/…', help: 'Opcional. El mediakit lo usa para arrobar en los copys' },
-  { key: 'x', label: 'X (Twitter)', type: 'url', placeholder: 'https://x.com/…' },
+  { key: 'instagram', label: 'Instagram', type: 'url', placeholder: 'https://www.instagram.com/…', help: 'Opcional. Se usa para etiquetarlo en los textos para redes' },
+  { key: 'x', label: 'X (Twitter)', type: 'url', placeholder: 'https://x.com/…', help: 'Opcional' },
 ]
 
 /** Staff y creadores comparten forma */
 const personFields: FieldDef[] = [
-  { key: 'role', label: 'Cargo', type: 'text', required: true, placeholder: 'CEO, Community Manager…' },
+  { key: 'role', label: 'Puesto', type: 'text', required: true, placeholder: 'CEO, Community Manager…' },
   { key: 'nick', label: 'Apodo', type: 'text', required: true },
   { key: 'name', label: 'Nombre y apellido', type: 'text', required: true },
   age,
   photo,
-  { key: 'instagram', label: 'Instagram', type: 'url', placeholder: 'https://www.instagram.com/…' },
-  { key: 'x', label: 'X (Twitter)', type: 'url', placeholder: 'https://x.com/…' },
-  { key: 'twitch', label: 'Twitch', type: 'url', placeholder: 'https://www.twitch.tv/…' },
+  { key: 'instagram', label: 'Instagram', type: 'url', placeholder: 'https://www.instagram.com/…', help: 'Opcional' },
+  { key: 'x', label: 'X (Twitter)', type: 'url', placeholder: 'https://x.com/…', help: 'Opcional' },
+  { key: 'twitch', label: 'Twitch', type: 'url', placeholder: 'https://www.twitch.tv/…', help: 'Opcional' },
 ]
 
 export const SCHEMAS: CollectionSchema[] = [
@@ -109,31 +109,31 @@ export const SCHEMAS: CollectionSchema[] = [
     key: 'news',
     label: 'Noticias',
     singular: 'una noticia',
-    description: 'La primera de la lista sale destacada; las nuevas se agregan arriba de todo. Las que tienen fecha de cierre se quitan solas del sitio pasado ese día. Las de tryouts aparecen también en la home.',
+    description: 'Las noticias del sitio. La principal se ve grande arriba de todo y las nuevas se agregan justo debajo; podés arrastrarlas para cambiar el orden. Las que tienen fecha de fin desaparecen solas ese día, y las de tryouts también se ven en la página de inicio.',
     fields: [
-      { key: 'category', label: 'Categoría', type: 'select', required: true, options: Object.entries(NEWS_CATEGORIES).map(([value, c]) => ({ value, label: c.label })) },
+      { key: 'category', label: 'Tipo de noticia', type: 'select', required: true, options: Object.entries(NEWS_CATEGORIES).map(([value, c]) => ({ value, label: c.label })) },
       { key: 'title', label: 'Título', type: 'text', required: true },
-      { key: 'summary', label: 'Bajada', type: 'textarea', required: true },
-      { key: 'featured', label: 'Noticia principal (se muestra grande, arriba de todo)', type: 'checkbox', help: 'Hay una sola: al marcar esta, la anterior deja de serlo. Las que no son principales se agregan en el segundo lugar' },
-      { key: 'date', label: 'Fecha a mostrar', type: 'text', placeholder: 'Noviembre 2026' },
+      { key: 'summary', label: 'Texto corto', type: 'textarea', required: true, help: 'Una o dos líneas que se leen debajo del título' },
+      { key: 'featured', label: 'Mostrarla como noticia principal', type: 'checkbox', help: 'Se ve grande, arriba de todo. Puede haber una sola: si marcás esta, la anterior pasa a ser una noticia común' },
+      { key: 'date', label: 'Fecha', type: 'text', placeholder: 'Noviembre 2026', help: 'Opcional. Se escribe como querés que se lea, por ejemplo "Noviembre 2026"' },
       {
         key: 'image',
         label: 'Imagen',
         type: 'image',
         cutout: (i) => i.category !== 'comunidad',
-        help: 'Opcional. Para la tarjeta común (ideal 1600 × 800, 2:1). La foto de una persona sin fondo arma la placa con su nombre grande; una imagen con fondo se muestra entera',
+        help: 'Opcional. Medida ideal: 1600 × 800. Si es la foto de una persona sin fondo, se arma la tarjeta con su nombre grande',
       },
       {
         key: 'imageWide',
-        label: 'Imagen apaisada (noticia principal)',
+        label: 'Imagen para cuando es la principal',
         type: 'image',
-        help: 'Opcional. Se usa cuando la noticia es la principal (ideal 1800 × 600, 3:1). Si falta, se usa la imagen de arriba',
+        help: 'Opcional. Más ancha que la de arriba: medida ideal 1800 × 600. Si no subís ninguna, se usa la de arriba',
       },
-      { key: 'person', label: 'Nombre en la placa', type: 'text', placeholder: 'Skull', help: 'Opcional. Si se deja vacío, se usa el nombre del jugador de la foto', showIf: notCommunity },
-      { key: 'showRoster', label: 'Usar la foto grupal del roster masculino actual', type: 'checkbox' },
-      { key: 'until', label: 'Fecha de cierre', type: 'date', help: 'Opcional. Pasado ese día la noticia se quita sola del sitio', showIf: notCommunity },
-      { key: 'action.href', label: 'Botón: a dónde lleva', type: 'link', help: 'Elegí una sección del sitio, el formulario de contacto o un link externo (se abre en otra pestaña)' },
-      { key: 'action.label', label: 'Botón: texto', type: 'text', placeholder: 'Ver más' },
+      { key: 'person', label: 'Nombre grande sobre la foto', type: 'text', placeholder: 'Skull', help: 'Opcional. Si lo dejás vacío, se usa el nombre del jugador de la foto', showIf: notCommunity },
+      { key: 'showRoster', label: 'Mostrar la foto de todo el equipo masculino en vez de una imagen', type: 'checkbox' },
+      { key: 'until', label: 'Fecha en que deja de mostrarse', type: 'date', help: 'Opcional. Ese día la noticia desaparece sola del sitio', showIf: notCommunity },
+      { key: 'action.href', label: 'Botón (opcional): a dónde lleva', type: 'link', help: 'Elegí una página del sitio, el formulario de contacto o pegá el link de otra página' },
+      { key: 'action.label', label: 'Botón: qué dice', type: 'text', placeholder: 'Ver más' },
     ],
     title: (i) => str(i.title),
     subtitle: (i) => join(i.featured ? 'Principal' : '', NEWS_CATEGORIES[i.category as keyof typeof NEWS_CATEGORIES]?.label, i.date, closedLabel(i.until)),
@@ -145,16 +145,16 @@ export const SCHEMAS: CollectionSchema[] = [
     key: 'events',
     label: 'Calendario',
     singular: 'un evento',
-    description: 'Los partidos y torneos futuros aparecen en "Próximos partidos" y en la home con cuenta regresiva.',
+    description: 'Los partidos y eventos del calendario. Los partidos que vienen también se ven en la página de inicio, con cuenta regresiva.',
     fields: [
       { key: 'date', label: 'Día', type: 'date', required: true },
       { key: 'time', label: 'Hora (Argentina)', type: 'time' },
-      { key: 'title', label: 'Título', type: 'text', required: true, placeholder: 'Premier · Fecha 3' },
+      { key: 'title', label: 'Título', type: 'text', required: true, placeholder: 'Premier · Fecha 3', help: 'Por ejemplo, el torneo y la fecha' },
       { key: 'type', label: 'Tipo', type: 'select', required: true, options: Object.entries(EVENT_TYPES).map(([value, t]) => ({ value, label: t.label })) },
-      { key: 'team', label: 'Equipo', type: 'select', options: TEAMS },
-      { key: 'opponent', label: 'Rival', type: 'text', help: 'Si se completa, se muestra "RS vs Rival"' },
-      { key: 'description', label: 'Descripción', type: 'textarea' },
-      { key: 'link', label: 'Link (stream, bracket…)', type: 'url' },
+      { key: 'team', label: 'Equipo', type: 'select', options: TEAMS, help: 'Opcional' },
+      { key: 'opponent', label: 'Rival', type: 'text', help: 'Opcional. Si lo completás, se muestra "RS vs (rival)"' },
+      { key: 'description', label: 'Detalles', type: 'textarea', help: 'Opcional' },
+      { key: 'link', label: 'Link (transmisión, cuadro del torneo…)', type: 'url', help: 'Opcional' },
     ],
     title: (i) => (i.opponent ? `RS vs ${str(i.opponent)}` : str(i.title)),
     subtitle: (i) => join(i.date, i.time && `${str(i.time)} hs`, EVENT_TYPES[i.type as keyof typeof EVENT_TYPES]?.label, i.team),
@@ -164,14 +164,14 @@ export const SCHEMAS: CollectionSchema[] = [
     key: 'achievements',
     label: 'Logros',
     singular: 'un logro',
-    description: 'El puesto define el color: 1° oro, 2° plata, 3° bronce. En la home se muestran los dos mejores.',
+    description: 'Los logros de los equipos. El color depende del puesto: 1° oro, 2° plata, 3° bronce. En la página de inicio se ven los dos mejores.',
     fields: [
-      { key: 'place', label: 'Puesto', type: 'number', required: true },
-      { key: 'result', label: 'Resultado', type: 'text', required: true, placeholder: 'Campeones, Subcampeones, 4to puesto…' },
+      { key: 'place', label: 'Puesto (número)', type: 'number', required: true, placeholder: '1' },
+      { key: 'result', label: 'Cómo les fue', type: 'text', required: true, placeholder: 'Campeones, Subcampeones, 4to puesto…' },
       { key: 'tournament', label: 'Torneo', type: 'text', required: true },
-      { key: 'organizer', label: 'Organizador', type: 'text' },
+      { key: 'organizer', label: 'Quién lo organizó', type: 'text', help: 'Opcional' },
       { key: 'team', label: 'Equipo', type: 'select', required: true, options: TEAMS },
-      { key: 'when', label: 'Cuándo', type: 'text', placeholder: 'Octubre 2026' },
+      { key: 'when', label: 'Cuándo', type: 'text', placeholder: 'Octubre 2026', help: 'Opcional' },
     ],
     title: (i) => `${str(i.place)}° · ${str(i.tournament)}`,
     subtitle: (i) => join(i.result, i.team, i.organizer),
@@ -181,7 +181,7 @@ export const SCHEMAS: CollectionSchema[] = [
     key: 'players',
     label: 'Jugadores',
     singular: 'un jugador',
-    description: 'Jugadores de los dos equipos (Masculino y Game Changers), en el orden en que aparecen en la fila de cada uno.',
+    description: 'Los jugadores de los dos equipos. El orden de la lista es el orden en que aparecen en el sitio.',
     fields: memberFields({ key: 'role', label: 'Rol', type: 'select', required: true, options: PLAYER_ROLES }),
     title: (i) => str(i.name),
     subtitle: (i) => join(i.team || 'Masculino', i.role, i.rank, i.age && `${str(i.age)} años`),
@@ -192,7 +192,7 @@ export const SCHEMAS: CollectionSchema[] = [
     key: 'coaches',
     label: 'Cuerpo técnico',
     singular: 'un integrante',
-    description: 'Coaches y assistant coaches de cada equipo (aparecen debajo de sus jugadores).',
+    description: 'Los coaches de cada equipo. En el sitio se ven debajo de sus jugadores.',
     fields: memberFields({ key: 'role', label: 'Puesto', type: 'text', required: true, placeholder: 'Coach, Assistant coach…' }),
     title: (i) => str(i.name),
     subtitle: (i) => join(i.team || 'Masculino', i.role, i.rank, i.age && `${str(i.age)} años`),
@@ -203,7 +203,7 @@ export const SCHEMAS: CollectionSchema[] = [
     key: 'staff',
     label: 'Staff',
     singular: 'una persona',
-    description: 'Staff de la organización, en el orden en que se muestra.',
+    description: 'Las personas que trabajan en la organización, en el orden en que se muestran.',
     fields: personFields,
     title: (i) => str(i.nick),
     subtitle: (i) => join(i.role, i.name),
@@ -214,7 +214,7 @@ export const SCHEMAS: CollectionSchema[] = [
     key: 'creators',
     label: 'Creadores',
     singular: 'un creador',
-    description: 'Creadores de contenido de la organización.',
+    description: 'Los creadores de contenido de la organización.',
     fields: personFields,
     title: (i) => str(i.nick),
     subtitle: (i) => join(i.role, i.name),
