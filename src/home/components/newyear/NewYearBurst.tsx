@@ -8,7 +8,8 @@ const FALL = 3700 // desde acá las letras se desarman y caen
 const END = 5300
 const SPARK_COLORS = ['#ffc65c', '#ffe3a3', '#ffffff', '#c7a4ff', '#a970ff']
 
-type Dot = { x: number; y: number; tx: number; ty: number; delay: number; vx: number; vy: number; color: string; tw: number }
+type Dot = { tx: number; ty: number; px: number; py: number; delay: number; vx: number; vy: number; color: string; tw: number; r: number; wob: number }
+type Crackle = { x: number; y: number; vy: number; life: number }
 
 /** puntos del contorno del texto (se dibuja en un lienzo aparte y se toma un punto cada `step` px del borde de las letras) */
 function textPoints(text: string, size: number, step: number) {
@@ -35,7 +36,7 @@ const easeOut = (t: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3)
 
 /**
  * Saludo de año nuevo al entrar (junto con el confeti), como un fuego artificial: sube un cohete, explota y las chispas
- * dibujan el contorno de "¡FELICES <año>!"; titilan unos segundos y después se desarman y caen. Se dibuja en un lienzo y se saca al terminar.
+ * dibujan el contorno de "¡FELIZ <año>!" (suelto y en arco, como un fuego de verdad); titilan, chisporrotean y después se desarman y caen. Se dibuja en un lienzo y se saca al terminar.
  */
 export function NewYearBurst({ ready }: { ready: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null)
@@ -58,14 +59,28 @@ export function NewYearBurst({ ready }: { ready: boolean }) {
     const cx = W / 2, cy = navBottom + Math.max(20, (kickerTop - navBottom) / 2)
     // en celular un poco más grande que la proporción, para que el contorno se distinga (sin pasarse del ancho)
     // y nunca más alto que el espacio libre (pantallas bajas)
-    const size = Math.round(Math.max(22, Math.min(54, Math.max(30, W * 0.04), W * 0.082, (kickerTop - navBottom) * 0.7)))
+    const size = Math.round(Math.max(22, Math.min(54, Math.max(30, W * 0.04), W * 0.096, (kickerTop - navBottom) * 0.7)))
     const step = 2
-    const dots: Dot[] = textPoints(`¡FELIZ ${NEW_YEAR}!`, size, step).map(([x, y]) => ({
-      x: cx, y: cy, tx: cx + x, ty: cy + y,
-      delay: Math.random() * 220, vx: (Math.random() - 0.5) * 1.2, vy: -Math.random() * 1.5,
-      color: Math.random() < 0.8 ? (Math.random() < 0.6 ? '#ffc65c' : '#ffe3a3') : '#ffffff',
-      tw: Math.random() * Math.PI * 2,
-    }))
+    // que no quede "de imprenta": se saltean algunos puntos, se corren un poco, el texto se curva en arco y queda apenas inclinado
+    // (en letras chicas, menos desorden: si no, no se leen)
+    const loose = Math.min(1, size / 54)
+    const pts = textPoints(`¡FELIZ ${NEW_YEAR}!`, size, step).filter(() => Math.random() > 0.3 * loose)
+    const half = Math.max(1, ...pts.map(([x]) => Math.abs(x)))
+    const tilt = (-3 * Math.PI) / 180
+    const dots: Dot[] = pts.map(([x0, y0]) => {
+      const jx = x0 + (Math.random() - 0.5) * 1.8 * loose
+      const jy = y0 + (Math.random() - 0.5) * 1.8 * loose - size * 0.16 * (1 - (x0 / half) ** 2)
+      const x = jx * Math.cos(tilt) - jy * Math.sin(tilt)
+      const y = jx * Math.sin(tilt) + jy * Math.cos(tilt)
+      return {
+        tx: cx + x, ty: cy + y, px: cx, py: cy,
+        delay: Math.random() * 260, vx: (Math.random() - 0.5) * 1.4, vy: -Math.random() * 1.6,
+        color: Math.random() < 0.8 ? (Math.random() < 0.6 ? '#ffc65c' : '#ffe3a3') : '#ffffff',
+        tw: Math.random() * Math.PI * 2, r: step * (0.3 + Math.random() * 0.3), wob: Math.random() * Math.PI * 2,
+      }
+    })
+    // chispitas que se desprenden de las letras y caen mientras están formadas
+    const crackles: Crackle[] = []
     // chispas sueltas de la explosión, que se abren en círculo
     const sparks = Array.from({ length: 46 }, (_, i) => {
       const a = (i / 46) * Math.PI * 2 + Math.random() * 0.1
@@ -75,11 +90,13 @@ export function NewYearBurst({ ready }: { ready: boolean }) {
 
     const start = performance.now()
     let raf = 0
+    // el resplandor de cada chispa (más chico en letras chicas, para que no se empasten)
+    const halo = 1.4 + 1.2 * Math.min(1, size / 54)
     const dot = (x: number, y: number, r: number, color: string, alpha: number) => {
       ctx.globalAlpha = alpha * 0.25
       ctx.fillStyle = color
       ctx.beginPath()
-      ctx.arc(x, y, r * 2.6, 0, Math.PI * 2)
+      ctx.arc(x, y, r * halo, 0, Math.PI * 2)
       ctx.fill()
       ctx.globalAlpha = alpha
       ctx.beginPath()
@@ -114,8 +131,8 @@ export function NewYearBurst({ ready }: { ready: boolean }) {
           const a = 1 - b / 1500
           if (a > 0) dot(s.x, s.y, 1.5, s.color, a)
         }
-        // las letras: viajan desde la explosión, titilan y al final caen
-        const fade = t > FALL ? 1 - (t - FALL) / (END - FALL) : 1
+        // las letras: las chispas viajan desde la explosión dejando estela, titilan, tiemblan y al final caen
+        const fade = Math.max(0, t > FALL ? 1 - (t - FALL) / (END - FALL) : 1)
         for (const d of dots) {
           if (t > FALL) {
             d.vy += 0.06
@@ -123,11 +140,34 @@ export function NewYearBurst({ ready }: { ready: boolean }) {
             d.ty += d.vy
           }
           const p = easeOut((b - d.delay) / FORM)
-          const x = cx + (d.tx - cx) * p
-          const y = cy + (d.ty - cy) * p
-          d.tw += 0.18
-          const twinkle = 0.65 + Math.sin(d.tw) * 0.35
-          if (p > 0) dot(x, y, step * 0.42, d.color, Math.max(0, fade) * twinkle)
+          if (p <= 0) continue
+          d.wob += 0.09
+          d.tw += 0.16 + Math.random() * 0.08
+          const x = cx + (d.tx - cx) * p + Math.sin(d.wob) * 0.7 * loose
+          const y = cy + (d.ty - cy) * p + Math.cos(d.wob * 1.3) * 0.7 * loose
+          // estela mientras viaja
+          if (p < 0.98) {
+            ctx.globalAlpha = 0.35 * fade
+            ctx.strokeStyle = d.color
+            ctx.lineWidth = d.r
+            ctx.beginPath()
+            ctx.moveTo(d.px, d.py)
+            ctx.lineTo(x, y)
+            ctx.stroke()
+          }
+          d.px = x
+          d.py = y
+          // cada tanto una chispa destella más fuerte
+          const flare = Math.random() < 0.004 ? 2.2 : 1
+          const twinkle = 0.55 + Math.sin(d.tw) * 0.45
+          dot(x, y, d.r * flare, d.color, fade * twinkle)
+          if (p > 0.98 && t < FALL && Math.random() < 0.0025) crackles.push({ x, y, vy: 0.3, life: 1 })
+        }
+        for (const c of crackles) {
+          c.vy += 0.05
+          c.y += c.vy
+          c.life -= 0.02
+          if (c.life > 0) dot(c.x, c.y, 0.8, '#ffe3a3', c.life * fade)
         }
       }
       ctx.globalAlpha = 1
