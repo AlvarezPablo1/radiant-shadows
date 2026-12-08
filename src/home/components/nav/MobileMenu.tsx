@@ -3,7 +3,7 @@ import { cx } from '../../../shared/lib/cx'
 import { CONTACT_PATH, isActive } from '../../lib/route'
 import type { Page } from '../../types'
 import { Chevron } from '../../../shared/ui/Chevron'
-import { GiftWrap } from '../xmas/GiftWrap'
+import { ContactDecor } from '../newyear/ContactDecor'
 
 interface Props {
   sections: Page[]
@@ -39,8 +39,8 @@ export function MobileMenu({ sections, page, onContact }: Props) {
                 style={delay(i)}
                 className="relative isolate mt-5 animate-menu-in rounded-full bg-cta pt-2 pb-1.5 text-center font-display text-[19px] tracking-[0.12em] text-white shadow-[0_6px_22px_rgb(122_40_226/0.45)]"
               >
-                {/* en diciembre, envuelto como un regalo (como en el nav de compu) */}
-                <GiftWrap at="20%" />
+                {/* en diciembre, envuelto como un regalo; en año nuevo, dorado (como en el nav de compu) */}
+                <ContactDecor at="20%" />
                 {s.label}
               </a>
             )

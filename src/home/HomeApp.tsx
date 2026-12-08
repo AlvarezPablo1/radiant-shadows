@@ -3,6 +3,7 @@ import { Background } from '../shared/ui/Background'
 import { ContactModal } from './components/modals/ContactModal'
 import { Footer } from './components/layout/Footer'
 import { LegalModal } from './components/modals/LegalModal'
+import { Confetti } from './components/newyear/Confetti'
 import { MobileMenu } from './components/nav/MobileMenu'
 import { PageTransition } from './components/layout/PageTransition'
 import { Nav } from './components/nav/Nav'
@@ -58,6 +59,8 @@ export function HomeApp() {
       <ContactModal open={contactOpen} onClose={closeContact} onPrivacy={() => setLegal(LEGAL_DOCS.find((d) => d.id === 'privacidad')!)} />
       <LegalModal doc={legal} onClose={() => setLegal(null)} />
       <PageTransition active={leaving} />
+      {/* la primera semana del año, confeti al entrar */}
+      <Confetti />
     </>
   )
 }

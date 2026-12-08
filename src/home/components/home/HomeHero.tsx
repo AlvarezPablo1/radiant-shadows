@@ -6,6 +6,8 @@ import type { Team } from '../../data/teams'
 import type { Page } from '../../types'
 import { GlowText, type GlowHandle } from './GlowText'
 import { HeroVideo } from './HeroVideo'
+import { Fireworks } from '../newyear/Fireworks'
+import { IS_NEW_YEAR, NEW_YEAR } from '../../lib/season'
 
 /**
  * Héroe de la home: todo centrado sobre el video del dragón.
@@ -20,6 +22,8 @@ export function HomeHero({ page, ready, actions, team }: { page: Page; ready: bo
   return (
     <main className="relative z-2 flex min-h-svh flex-col items-center justify-center px-6 pt-[calc(var(--header-h)+40px+16vh)] pb-16 text-center max-md:px-4 max-md:pt-[calc(var(--header-h)+24px)] max-md:pb-14">
       <HeroVideo team={team} onNearEnd={flash} />
+      {/* la primera semana del año, fuegos artificiales detrás de los textos */}
+      <Fireworks />
       {/* sombra suave detrás de los textos para que se lean sobre el dragón */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_55%,rgb(0_0_0/0.45),transparent_75%)]" />
 
@@ -55,7 +59,8 @@ export function HomeHero({ page, ready, actions, team }: { page: Page; ready: bo
           className="mt-4 inline-block -rotate-5 font-script text-[clamp(20px,2.4vw,32px)] text-ember"
           glowClassName="text-[#ffd27a] [text-shadow:0_0_4px_#ffd08a,0_0_14px_#ffa23a,0_0_30px_#ff7a10,0_0_60px_#ff5200,0_0_100px_rgb(255_70_0/0.65)]"
         >
-          {page.script}
+          {/* la primera semana del año: "el fuego sigue en 2027" */}
+          {IS_NEW_YEAR ? `${page.script} en ${NEW_YEAR}` : page.script}
         </GlowText>
       </div>
       <p className={cx('relative mt-6 max-w-150 text-[17px] leading-[1.6] text-body max-md:text-[15px]', enter(ready, 'delay-240'))}>{page.text}</p>

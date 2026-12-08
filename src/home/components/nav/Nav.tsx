@@ -8,7 +8,9 @@ import { NavDropdown } from './NavDropdown'
 import { TopBar } from './TopBar'
 import { Garland } from '../xmas/Garland'
 import { SantaHat } from '../xmas/SantaHat'
-import { GiftWrap } from '../xmas/GiftWrap'
+import { PartyHat } from '../newyear/PartyHat'
+import { ContactDecor } from '../newyear/ContactDecor'
+import { Streamers } from '../newyear/Streamers'
 import { navCta, navLink, navLinkActive } from './navStyles'
 
 interface Props {
@@ -35,8 +37,8 @@ export function Nav({ sections, page, team, ready, menuOpen, onToggleMenu, onCon
       }
       return (
         <a key={s.path} href={s.path} onClick={open} className={cx(navCta, 'relative isolate')}>
-          {/* en diciembre, envuelto como un regalo */}
-          <GiftWrap at="13px" />
+          {/* en diciembre, envuelto como un regalo; en año nuevo, dorado */}
+          <ContactDecor at="13px" />
           {s.label}
         </a>
       )
@@ -62,6 +64,9 @@ export function Nav({ sections, page, team, ready, menuOpen, onToggleMenu, onCon
           va primero para que el desplegable de "Nuestro equipo" quede por encima */}
       <Garland swags={9} className="top-full max-md:hidden" />
       <Garland swags={4} sag={12} className="top-full md:hidden" />
+      {/* en año nuevo, serpentinas en el mismo lugar */}
+      <Streamers swags={9} className="top-full max-md:hidden" />
+      <Streamers swags={4} className="top-full md:hidden" />
       <TopBar />
       <nav
         aria-label="Principal"
@@ -79,6 +84,8 @@ export function Nav({ sections, page, team, ready, menuOpen, onToggleMenu, onCon
             />
             {/* el gorrito cubre la parte de arriba a la izquierda del logo (no la cabeza del dragón) */}
             <SantaHat className="-top-5 -left-2.5 w-13 -rotate-30 max-md:-top-3.5 max-md:-left-1 max-md:w-11" />
+            {/* en año nuevo, gorrito de cotillón en el mismo lado */}
+            <PartyHat className="-top-5 -left-4.5 w-12 -rotate-40 max-md:-top-4 max-md:-left-3 max-md:w-10" />
           </span>
         </a>
 

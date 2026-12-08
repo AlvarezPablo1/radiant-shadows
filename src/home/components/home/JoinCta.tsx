@@ -1,5 +1,6 @@
 import { Reveal } from '../ui/Reveal'
 import { ActionButton } from '../../../shared/ui/ActionButton'
+import { ContactDecor } from '../newyear/ContactDecor'
 
 /** Llamado final: tryouts, sponsors o prensa, con el botón que abre el formulario de contacto */
 export function JoinCta({ onContact }: { onContact: () => void }) {
@@ -13,7 +14,9 @@ export function JoinCta({ onContact }: { onContact: () => void }) {
         <p className="mx-auto mt-4 max-w-140 text-[17px] leading-[1.55] text-body">
           Si querés jugar con nosotros, acompañarnos como marca o contar nuestra historia, escribinos.
         </p>
-        <ActionButton onClick={onContact} className="mt-8">
+        <ActionButton onClick={onContact} className="relative isolate mt-8">
+          {/* en diciembre, envuelto como un regalo; en año nuevo, dorado (como el del nav) */}
+          <ContactDecor at="16px" />
           CONTACTANOS
         </ActionButton>
       </div>

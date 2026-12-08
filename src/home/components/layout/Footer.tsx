@@ -13,7 +13,8 @@ export function Footer({ onLegal }: { onLegal: (doc: LegalDoc) => void }) {
           {/* en diciembre, nieve acumulada sobre la línea */}
           <SnowCap bumps={20} height={16} seed={3} span={0.5} className="inset-x-0" />
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[#8a8a92] max-md:flex-col">
-            <span>2025 - 2026 Radiant Shadows</span>
+            {/* el año de cierre es siempre el actual */}
+            <span>2025 - {new Date().getFullYear()} Radiant Shadows</span>
             <nav aria-label="Legales" className="flex items-center gap-2.5 text-[#a5a5ad]">
               {LEGAL_DOCS.map((d, i) => (
                 <Fragment key={d.id}>
