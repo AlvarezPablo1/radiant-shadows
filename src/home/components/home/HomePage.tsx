@@ -26,7 +26,7 @@ export function HomePage({ page, ready, onContact, team }: { page: Page; ready: 
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <ActionButton href="/equipo/masculino" className="relative">
                 {/* en diciembre, nieve arriba del botón */}
-                <SnowCap bumps={5} height={18} seed={41} span={0.75} align="center" className="inset-x-6" />
+                <SnowCap bumps={5} height={18} seed={41} span={0.75} align="left" className="inset-x-4" />
                 CONOCÉ AL EQUIPO
               </ActionButton>
               <ActionButton href="/calendario" variant="ghost">

@@ -9,7 +9,7 @@ import { Nav } from './components/nav/Nav'
 import { PageView } from './components/layout/PageView'
 import { activeTeam } from './lib/team'
 import { useContent } from './lib/useContent'
-import type { LegalDoc } from './data/legal'
+import { LEGAL_DOCS, type LegalDoc } from './data/legal'
 import { HOME, SECTIONS } from './data/pages'
 import { useEscape, useScrollLock } from '../shared/lib/hooks'
 import { useReveal } from './lib/useReveal'
@@ -55,7 +55,7 @@ export function HomeApp() {
       {menuOpen && <MobileMenu sections={SECTIONS} page={page} onContact={openContact} />}
       <PageView page={page} isHome={isHome} ready={ready} onContact={openContact} team={team} />
       <Footer onLegal={setLegal} />
-      <ContactModal open={contactOpen} onClose={closeContact} />
+      <ContactModal open={contactOpen} onClose={closeContact} onPrivacy={() => setLegal(LEGAL_DOCS.find((d) => d.id === 'privacidad')!)} />
       <LegalModal doc={legal} onClose={() => setLegal(null)} />
       <PageTransition active={leaving} />
     </>

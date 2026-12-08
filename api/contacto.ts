@@ -25,7 +25,9 @@ function read(body: unknown): Message | null {
   if (!body || typeof body !== 'object') return null
   const field = (key: string, max: number) => String((body as Record<string, unknown>)[key] ?? '').trim().slice(0, max)
   const msg = { name: field('name', 80), email: field('email', 120), subject: field('subject', 60), message: field('message', 2000) }
-  if (!msg.name || !EMAIL.test(msg.email) || !CONTACT_SUBJECTS.includes(msg.subject)) return null
+  // sin aceptar la política de privacidad no se manda
+  const consent = (body as Record<string, unknown>).consent === 'si'
+  if (!consent || !msg.name || !EMAIL.test(msg.email) || !CONTACT_SUBJECTS.includes(msg.subject)) return null
   return msg
 }
 

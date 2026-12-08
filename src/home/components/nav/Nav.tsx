@@ -58,6 +58,10 @@ export function Nav({ sections, page, team, ready, menuOpen, onToggleMenu, onCon
         ready ? 'translate-y-0 opacity-100' : '-translate-y-3 opacity-0',
       )}
     >
+      {/* en diciembre, una guirnalda de luces cuelga debajo del nav (menos curvas en celular);
+          va primero para que el desplegable de "Nuestro equipo" quede por encima */}
+      <Garland swags={9} className="top-full max-md:hidden" />
+      <Garland swags={4} sag={12} className="top-full md:hidden" />
       <TopBar />
       <nav
         aria-label="Principal"
@@ -91,9 +95,6 @@ export function Nav({ sections, page, team, ready, menuOpen, onToggleMenu, onCon
           <span className={cx('block h-0.5 w-6 rounded-xs bg-fg transition-transform duration-250', menuOpen && 'translate-y-[-4.5px] -rotate-45')} />
         </button>
       </nav>
-      {/* en diciembre, una guirnalda de luces cuelga debajo del nav (menos curvas en celular) */}
-      <Garland swags={9} className="top-full max-md:hidden" />
-      <Garland swags={4} sag={12} className="top-full md:hidden" />
     </header>
   )
 }

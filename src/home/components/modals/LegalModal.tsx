@@ -1,18 +1,53 @@
 import type { LegalDoc } from '../../data/legal'
+import type { LegalText } from '../../data/legal/types'
 import { Kicker } from '../../../shared/ui/Kicker'
 import { Modal } from '../../../shared/ui/Modal'
-import { Soon } from '../ui/Soon'
 
-/** Modal de los textos legales del footer; por ahora sólo avisa que vienen pronto */
+/** Modal de los textos legales del footer (términos y privacidad) */
 export function LegalModal({ doc, onClose }: { doc: LegalDoc | null; onClose: () => void }) {
   return (
-    <Modal open={!!doc} onClose={onClose} labelledBy="legal-title" className="items-start gap-3.5">
+    <Modal open={!!doc} onClose={onClose} labelledBy="legal-title" wide className="items-start gap-3.5">
       <Kicker>Legal</Kicker>
-      <h2 id="legal-title" className="-mt-1.5 font-display text-[40px] leading-none tracking-[0.03em] max-sm:text-[32px]">
+      <h2 id="legal-title" className="-mt-1.5 pr-10 font-display text-[40px] leading-none tracking-[0.03em] max-sm:text-[32px]">
         {doc?.title}
       </h2>
-      <p className="text-[15px] text-muted">Estamos preparando este documento. Muy pronto vas a poder leerlo acá.</p>
-      <Soon className="mt-2" />
+      {doc && <LegalBody text={doc.text} />}
     </Modal>
+  )
+}
+
+function LegalBody({ text }: { text: LegalText }) {
+  const p = 'text-[14.5px] leading-[1.65] text-body'
+  return (
+    <div className="flex flex-col gap-5">
+      <p className="text-[13px] text-muted">Última actualización: {text.updated}</p>
+      <p className={p}>{text.intro}</p>
+      {text.sections.map((s, i) => (
+        <section key={s.title} className="flex flex-col gap-2">
+          <h3 className="font-display text-[20px] tracking-[0.06em] text-white">
+            {i + 1}. {s.title.toUpperCase()}
+          </h3>
+          {s.paragraphs?.map((t) => (
+            <p key={t} className={p}>
+              {t}
+            </p>
+          ))}
+          {s.items && (
+            <ul className="flex flex-col gap-1.5 pl-1">
+              {s.items.map((t) => (
+                <li key={t} className={`${p} relative pl-4 before:absolute before:top-[0.65em] before:left-0 before:size-1.5 before:rounded-full before:bg-violet-hi`}>
+                  {t}
+                </li>
+              ))}
+            </ul>
+          )}
+          {s.after?.map((t) => (
+            <p key={t} className={p}>
+              {t}
+            </p>
+          ))}
+        </section>
+      ))}
+    </div>
   )
 }

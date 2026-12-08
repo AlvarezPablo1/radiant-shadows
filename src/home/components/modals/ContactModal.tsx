@@ -8,18 +8,22 @@ import { Select } from '../../../shared/ui/Select'
 interface Props {
   open: boolean
   onClose: () => void
+  /** abre la política de privacidad (encima del formulario) */
+  onPrivacy: () => void
 }
 
 type Status = { text: string; kind: 'ok' | 'error' | '' }
 const EMPTY: Status = { text: '', kind: '' }
 
 /** Formulario de contacto en un modal: nombre, mail, motivo y mensaje */
-export function ContactModal({ open, onClose }: Props) {
+export function ContactModal({ open, onClose, onPrivacy }: Props) {
   const [status, setStatus] = useState<Status>(EMPTY)
   const [sending, setSending] = useState(false)
   // después del primer intento de envío se marcan en rojo los campos que faltan
   const [checked, setChecked] = useState(false)
   const [subject, setSubject] = useState('')
+  // el botón de enviar se habilita al aceptar la política (tildando la casilla o abriéndola desde el link)
+  const [consent, setConsent] = useState(false)
 
   // al cerrar se limpia el aviso, así la próxima vez arranca sin mensajes viejos
   const close = () => {
@@ -49,6 +53,7 @@ export function ContactModal({ open, onClose }: Props) {
       if (!res.ok) throw new Error(String(res.status))
       form.reset()
       setSubject('')
+      setConsent(false)
       setChecked(false)
       setStatus({ text: '¡Gracias! Recibimos tu mensaje y te vamos a responder pronto.', kind: 'ok' })
     } catch {
@@ -90,6 +95,32 @@ export function ContactModal({ open, onClose }: Props) {
         <Field label="Mensaje" hint="(opcional)">
           <textarea name="message" rows={4} maxLength={2000} placeholder="Contanos un poco más" className={cx(input, 'h-24 resize-none')} />
         </Field>
+        {/* consentimiento para usar los datos (Ley 25.326): obligatorio */}
+        <label className="mt-0.5 flex cursor-pointer items-start gap-2.5 text-[13.5px] leading-snug text-mist">
+          <input
+            name="consent"
+            checked={consent}
+            onChange={(e) => setConsent(e.target.checked)}
+            type="checkbox"
+            value="si"
+            required
+            className="mt-0.5 size-4.5 shrink-0 cursor-pointer accent-violet-hi"
+          />
+          <span>
+            Leí y acepto la{' '}
+            <button
+              type="button"
+              onClick={() => {
+                setConsent(true)
+                onPrivacy()
+              }}
+              className="cursor-pointer font-semibold text-lilac underline underline-offset-2 hover:text-white"
+            >
+              política de privacidad
+            </button>
+            , y que usen mis datos para responder mi consulta.
+          </span>
+        </label>
         {/* trampa para bots: las personas no lo ven */}
         <input name="_rs_contact_check" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute left-[-9999px] size-px opacity-0" />
 
@@ -98,8 +129,10 @@ export function ContactModal({ open, onClose }: Props) {
         </p>
         <button
           type="submit"
-          disabled={sending}
-          className="mt-0.5 cursor-pointer rounded-full bg-cta pt-3.5 pb-2.75 font-display text-2xl tracking-[0.08em] text-white shadow-[0_8px_26px_rgb(122_40_226/0.45)] transition-[filter,translate] duration-150 not-disabled:hover:-translate-y-px not-disabled:hover:brightness-112 disabled:cursor-wait disabled:opacity-60"
+          disabled={sending || !consent}
+          aria-busy={sending}
+          title={consent ? undefined : 'Aceptá la política de privacidad para enviar'}
+          className="mt-0.5 cursor-pointer rounded-full bg-cta pt-3.5 pb-2.75 font-display text-2xl tracking-[0.08em] text-white shadow-[0_8px_26px_rgb(122_40_226/0.45)] transition-[filter,translate] duration-150 not-disabled:hover:-translate-y-px not-disabled:hover:brightness-112 disabled:cursor-not-allowed disabled:opacity-45 aria-busy:cursor-wait"
         >
           {sending ? 'Enviando…' : 'Enviar'}
         </button>
