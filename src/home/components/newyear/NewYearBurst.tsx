@@ -11,17 +11,19 @@ const SPARK_COLORS = ['#ffc65c', '#ffe3a3', '#ffffff', '#c7a4ff', '#a970ff']
 type Dot = { tx: number; ty: number; px: number; py: number; delay: number; vx: number; vy: number; color: string; tw: number; r: number; wob: number }
 type Crackle = { x: number; y: number; vy: number; life: number }
 
-/** puntos del contorno del texto (se dibuja en un lienzo aparte y se toma un punto cada `step` px del borde de las letras) */
-function textPoints(text: string, size: number, step: number) {
+/** puntos del contorno del texto, en uno o más renglones centrados (se dibuja en un lienzo aparte y se toma un punto cada `step` px del borde de las letras) */
+function textPoints(lines: string[], size: number, step: number) {
   const c = document.createElement('canvas')
   const ctx = c.getContext('2d')!
   const font = `900 ${size}px "Arial Black", "Helvetica Neue", sans-serif`
   ctx.font = font
-  c.width = Math.ceil(ctx.measureText(text).width) + 4
-  c.height = Math.ceil(size * 1.3)
+  const lineH = size * 1.15
+  c.width = Math.ceil(Math.max(...lines.map((l) => ctx.measureText(l).width))) + 4
+  c.height = Math.ceil(lineH * lines.length + size * 0.3)
   ctx.font = font
   ctx.textBaseline = 'middle'
-  ctx.fillText(text, 2, c.height / 2)
+  ctx.textAlign = 'center'
+  lines.forEach((l, i) => ctx.fillText(l, c.width / 2, size * 0.15 + lineH * (i + 0.5)))
   const { data } = ctx.getImageData(0, 0, c.width, c.height)
   const filled = (x: number, y: number) => x >= 0 && y >= 0 && x < c.width && y < c.height && data[(y * c.width + x) * 4 + 3] > 140
   // sólo el contorno: puntos pintados que tienen al lado (a un paso) uno sin pintar
@@ -56,15 +58,17 @@ export function NewYearBurst({ ready }: { ready: boolean }) {
     // dónde explota: en el medio del espacio libre entre el nav y el título (con su línea de arriba, "ESPORTS · VALORANT")
     const navBottom = document.querySelector('header')?.getBoundingClientRect().bottom ?? 100
     const kickerTop = document.querySelector('main h1')?.previousElementSibling?.getBoundingClientRect().top ?? H * 0.4
-    const cx = W / 2, cy = navBottom + Math.max(20, (kickerTop - navBottom) / 2)
-    // en celular un poco más grande que la proporción, para que el contorno se distinga (sin pasarse del ancho)
-    // y nunca más alto que el espacio libre (pantallas bajas)
-    const size = Math.round(Math.max(22, Math.min(54, Math.max(30, W * 0.04), W * 0.096, (kickerTop - navBottom) * 0.7)))
+    // en celular ese espacio es muy chico: va al centro de la pantalla, con una sombra detrás para que se lea
+    const mobile = W < 861
+    const cx = W / 2, cy = mobile ? H * 0.45 : navBottom + Math.max(20, (kickerTop - navBottom) / 2)
+    // en celular, lo más grande que entra a lo ancho; en compu, nunca más alto que el espacio libre (pantallas bajas)
+    // (en celular va en dos renglones, así las letras pueden ser bastante más grandes)
+    const size = Math.round(mobile ? Math.min(80, W * 0.17) : Math.max(22, Math.min(54, Math.max(30, W * 0.04), (kickerTop - navBottom) * 0.7)))
     const step = 2
     // que no quede "de imprenta": se saltean algunos puntos, se corren un poco, el texto se curva en arco y queda apenas inclinado
     // (en letras chicas, menos desorden: si no, no se leen)
     const loose = Math.min(1, size / 54)
-    const pts = textPoints(`¡FELIZ ${NEW_YEAR}!`, size, step).filter(() => Math.random() > 0.3 * loose)
+    const pts = textPoints(mobile ? ['¡FELIZ', `${NEW_YEAR}!`] : [`¡FELIZ ${NEW_YEAR}!`], size, step).filter(() => Math.random() > 0.3 * loose)
     const half = Math.max(1, ...pts.map(([x]) => Math.abs(x)))
     const tilt = (-3 * Math.PI) / 180
     const dots: Dot[] = pts.map(([x0, y0]) => {
@@ -106,6 +110,17 @@ export function NewYearBurst({ ready }: { ready: boolean }) {
     const frame = (now: number) => {
       const t = now - start
       ctx.clearRect(0, 0, W, H)
+      // en celular, sombra suave detrás del saludo (aparece con la explosión y se va con las letras)
+      if (mobile && t > RISE) {
+        const shade = Math.min(1, (t - RISE) / 400) * Math.max(0, t > FALL ? 1 - (t - FALL) / (END - FALL) : 1)
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, W * 0.7)
+        g.addColorStop(0, `rgba(0,0,16,${0.96 * shade})`)
+        g.addColorStop(0.6, `rgba(0,0,16,${0.88 * shade})`)
+        g.addColorStop(1, 'rgba(0,0,16,0)')
+        ctx.globalAlpha = 1
+        ctx.fillStyle = g
+        ctx.fillRect(0, cy - W * 0.7, W, W * 1.4)
+      }
       ctx.globalCompositeOperation = 'lighter'
 
       if (t < RISE) {
