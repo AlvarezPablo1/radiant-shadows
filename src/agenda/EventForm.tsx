@@ -10,7 +10,8 @@ interface Props {
   event: AgendaEvent | null
   isNew: boolean
   onSave: (e: AgendaEvent) => void
-  onDelete: (e: AgendaEvent) => void
+  /** marcarlo como hecho (o volverlo a pendiente): no se borra nunca */
+  onDone: (e: AgendaEvent, done: boolean) => void
   onClose: () => void
 }
 
@@ -23,9 +24,8 @@ export function EventForm({ event, ...p }: Props) {
   )
 }
 
-function Body({ initial, isNew, onSave, onDelete, onClose }: Omit<Props, 'event'> & { initial: AgendaEvent }) {
+function Body({ initial, isNew, onSave, onDone, onClose }: Omit<Props, 'event'> & { initial: AgendaEvent }) {
   const [draft, setDraft] = useState<Item>({ ...initial })
-  const [confirming, setConfirming] = useState(false)
 
   function submit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -38,27 +38,22 @@ function Body({ initial, isNew, onSave, onDelete, onClose }: Omit<Props, 'event'
       <div>
         <Kicker>Agenda</Kicker>
         <h2 id="agenda-form-title" className="mt-1 font-display text-[36px] leading-none tracking-[0.03em] text-white">
-          {isNew ? 'AGREGAR EVENTO' : 'EDITAR EVENTO'}
+          {isNew ? 'AGREGAR EVENTO' : initial.done ? 'EVENTO COMPLETADO' : 'EDITAR EVENTO'}
         </h2>
       </div>
       {AGENDA_FIELDS.map((f) => (
         <Field key={f.key} field={f} value={getField(draft, f.key)} onChange={(v) => setDraft((d) => setField(d, f.key, v))} />
       ))}
       <div className="sticky -bottom-7.5 -mx-8 mt-2 flex items-center gap-3 border-t border-white/8 bg-night/90 px-8 py-4 backdrop-blur-md max-sm:-mx-5 max-sm:px-5">
+        {/* los eventos no se borran: se marcan como completados (y se pueden volver a pendiente) */}
         {!isNew &&
-          (confirming ? (
-            <span className="mr-auto flex items-center gap-2 text-sm text-fg">
-              ¿Borrar?
-              <button type="button" onClick={() => setConfirming(false)} className="cursor-pointer rounded-full px-3 py-1 text-mist hover:text-white">
-                No
-              </button>
-              <button type="button" onClick={() => onDelete(initial)} className="cursor-pointer rounded-full border border-danger/60 px-3 py-1 text-danger hover:bg-danger/20">
-                Sí, borrar
-              </button>
-            </span>
+          (initial.done ? (
+            <button type="button" onClick={() => onDone(initial, false)} className="mr-auto cursor-pointer rounded-full px-3 py-2 text-sm text-muted hover:text-white">
+              Volver a pendiente
+            </button>
           ) : (
-            <button type="button" onClick={() => setConfirming(true)} className="mr-auto cursor-pointer rounded-full px-3 py-2 text-sm text-muted hover:text-danger">
-              Borrar
+            <button type="button" onClick={() => onDone(initial, true)} className="mr-auto cursor-pointer rounded-full border border-success/50 px-4 py-2 text-sm font-semibold text-success transition-colors hover:bg-success/15">
+              ✓ Marcar como completado
             </button>
           ))}
         <span className={isNew ? 'ml-auto flex gap-3' : 'flex gap-3'}>

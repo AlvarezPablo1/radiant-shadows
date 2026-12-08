@@ -63,7 +63,7 @@ function EventCard({ event, showDate, types, onEdit }: { event: CalendarItem; sh
       style={{ borderColor: type.color }}
       onClick={onEdit && (() => onEdit(event))}
       title={onEdit ? 'Tocá para editar' : undefined}
-      className={'rounded-2xl border-l-4 bg-night/55 p-4 backdrop-blur-sm' + (onEdit ? ' cursor-pointer transition-colors hover:bg-violet/20' : '')}
+      className={'rounded-2xl border-l-4 bg-night/55 p-4 backdrop-blur-sm' + (onEdit ? ' cursor-pointer transition-colors hover:bg-violet/20' : '') + (event.done ? ' opacity-55 grayscale' : '')}
     >
       <div className="flex items-center justify-between gap-3 text-xs">
         <span style={{ color: type.color }} className="font-display text-[15px] tracking-[0.16em]">
@@ -75,7 +75,8 @@ function EventCard({ event, showDate, types, onEdit }: { event: CalendarItem; sh
           {event.time ? `${event.time} hs` : 'Todo el día'}
         </span>
       </div>
-      <p className="mt-1.5 text-[16px] font-semibold text-white">{event.title}</p>
+      <p className={'mt-1.5 text-[16px] font-semibold text-white' + (event.done ? ' line-through decoration-2' : '')}>{event.title}</p>
+      {event.done && <p className="mt-1 font-display text-[14px] tracking-[0.16em] text-success">✓ COMPLETADO</p>}
       {event.description && <p className="mt-1 text-sm text-body">{event.description}</p>}
       {event.link && (
         <a

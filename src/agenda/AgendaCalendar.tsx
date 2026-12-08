@@ -17,19 +17,25 @@ interface Props {
 /**
  * El mismo calendario de la web, para la agenda del staff: tocar un día vacío abre el formulario para agregar
  * un evento ahí; si el día ya tiene eventos, se ven al costado (tocarlos los edita) con el botón para sumar otro.
- * Debajo, los próximos eventos.
+ * Los completados se ven apagados; los de meses anteriores se ocultan, con un botón para volver a verlos.
+ * Debajo, los próximos eventos (sin los completados).
  */
-export function AgendaCalendar({ events, onAdd, onEdit }: Props) {
+export function AgendaCalendar({ events: all, onAdd, onEdit }: Props) {
   const [selected, setSelected] = useState(todayKey)
   const [month, setMonth] = useState(() => addMonths(new Date(), 0))
   const calendar = useRef<HTMLElement>(null)
+  // los completados de meses anteriores se ocultan (no se borran): se pueden volver a ver cuando se quiera
+  const [showOld, setShowOld] = useState(false)
+  const thisMonth = todayKey().slice(0, 8) + '01'
+  const old = all.filter((e) => e.done && e.date < thisMonth)
+  const events = useMemo(() => (showOld ? all : all.filter((e) => !(e.done && e.date < thisMonth))), [all, showOld, thisMonth])
 
   const byDay = useMemo(() => {
     const map = new Map<string, AgendaEvent[]>()
     for (const e of [...events].sort((a, b) => (a.time ?? '').localeCompare(b.time ?? ''))) map.set(e.date, [...(map.get(e.date) ?? []), e])
     return map
   }, [events])
-  const upcoming = useMemo(() => sortByDate(events.filter((e) => e.date >= todayKey())), [events])
+  const upcoming = useMemo(() => sortByDate(events.filter((e) => e.date >= todayKey() && !e.done)), [events])
 
   const select = (key: string) => {
     setSelected(key)
@@ -74,6 +80,11 @@ export function AgendaCalendar({ events, onAdd, onEdit }: Props) {
               </li>
             ))}
           </ul>
+          {old.length > 0 && (
+            <button type="button" onClick={() => setShowOld((v) => !v)} className="mt-4 cursor-pointer text-sm text-lilac underline-offset-4 hover:text-white hover:underline">
+              {showOld ? 'Ocultar los completados de meses anteriores' : `Ver los completados de meses anteriores (${old.length})`}
+            </button>
+          )}
         </div>
         <DayEvents
           selected={selected}

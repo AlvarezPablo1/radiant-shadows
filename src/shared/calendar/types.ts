@@ -11,6 +11,8 @@ export interface CalendarItem {
   opponent?: string
   description?: string
   link?: string
+  /** sólo la agenda del staff: ya se hizo (se ve apagado y, pasado su mes, se oculta) */
+  done?: boolean
 }
 
 /** nombre y color de cada tipo de evento */

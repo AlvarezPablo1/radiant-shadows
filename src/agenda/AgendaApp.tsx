@@ -74,7 +74,7 @@ export function AgendaApp() {
         event={editing?.event ?? null}
         isNew={!!editing?.isNew}
         onSave={save}
-        onDelete={(e) => commit((events ?? []).filter((x) => x.id !== e.id), 'Borrado')}
+        onDone={(e, done) => commit((events ?? []).map((x) => (x.id === e.id ? { ...x, done: done || undefined } : x)), done ? 'Completado' : 'Volvió a pendiente')}
         onClose={() => setEditing(null)}
       />
 

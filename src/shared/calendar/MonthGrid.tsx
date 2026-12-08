@@ -60,7 +60,7 @@ export function MonthGrid({ month, byDay, selected, onSelect, types = DEFAULT_TY
                     <span
                       key={e.title + e.time}
                       style={{ borderColor: styleOf(types, e.type).color }}
-                      className="truncate rounded-md border-l-[3px] bg-white/6 px-1.5 py-0.5 text-[11px] leading-tight text-fg"
+                      className={cx('truncate rounded-md border-l-[3px] bg-white/6 px-1.5 py-0.5 text-[11px] leading-tight text-fg', e.done && 'line-through opacity-40 grayscale')}
                     >
                       {e.time && <span className="text-muted">{e.time} </span>}
                       {e.title}
@@ -70,7 +70,7 @@ export function MonthGrid({ month, byDay, selected, onSelect, types = DEFAULT_TY
                 </span>
                 <span className="hidden gap-1 max-md:flex">
                   {events.map((e) => (
-                    <i key={e.title + e.time} style={{ background: styleOf(types, e.type).color }} className="size-1.5 rounded-full" />
+                    <i key={e.title + e.time} style={{ background: styleOf(types, e.type).color }} className={cx('size-1.5 rounded-full', e.done && 'opacity-35 grayscale')} />
                   ))}
                 </span>
               </button>
