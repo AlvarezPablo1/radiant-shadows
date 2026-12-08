@@ -4,6 +4,7 @@ import { ContactModal } from './components/modals/ContactModal'
 import { Footer } from './components/layout/Footer'
 import { LegalModal } from './components/modals/LegalModal'
 import { Confetti } from './components/newyear/Confetti'
+import { NewYearBurst } from './components/newyear/NewYearBurst'
 import { TreasureHunt } from './components/hunt/TreasureHunt'
 import { MobileMenu } from './components/nav/MobileMenu'
 import { PageTransition } from './components/layout/PageTransition'
@@ -17,6 +18,7 @@ import { useEscape, useScrollLock } from '../shared/lib/hooks'
 import { useReveal } from './lib/useReveal'
 import { CONTACT_PATH, normalizePath, resolvePage } from './lib/route'
 import { useLinkTransition } from './lib/useLinkTransition'
+import { IS_CHRISTMAS } from './lib/season'
 
 const path = normalizePath(location.pathname)
 const page = resolvePage(path)
@@ -52,7 +54,8 @@ export function HomeApp() {
 
   return (
     <>
-      <Background year={year} />
+      {/* en Navidad, nieve en vez de las brasas */}
+      <Background year={year} snow={IS_CHRISTMAS} />
       <Nav sections={SECTIONS} page={page} team={team} ready={ready} menuOpen={menuOpen} onToggleMenu={() => setMenuOpen((o) => !o)} onContact={openContact} />
       {menuOpen && <MobileMenu sections={SECTIONS} page={page} onContact={openContact} />}
       <PageView page={page} isHome={isHome} ready={ready} onContact={openContact} team={team} />
@@ -60,8 +63,9 @@ export function HomeApp() {
       <ContactModal open={contactOpen} onClose={closeContact} onPrivacy={() => setLegal(LEGAL_DOCS.find((d) => d.id === 'privacidad')!)} />
       <LegalModal doc={legal} onClose={() => setLegal(null)} />
       <PageTransition active={leaving} />
-      {/* la primera semana del año, confeti al entrar */}
+      {/* la primera semana del año, al entrar: confeti y "¡Felices <año>!" con un fuego artificial */}
       <Confetti />
+      <NewYearBurst ready={ready} />
       {/* en Navidad, Halloween y Pascuas, la búsqueda del inicio (regalitos, calabacitas o huevitos) */}
       {isHome && <TreasureHunt />}
     </>

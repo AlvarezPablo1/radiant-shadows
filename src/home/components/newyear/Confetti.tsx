@@ -4,13 +4,16 @@ import { IS_NEW_YEAR } from '../../lib/season'
 const COLORS = ['#8e44ff', '#a970ff', '#c7a4ff', '#ffc65c', '#ffe3a3', '#ffffff']
 const DURATION = 4500
 
-// al llegar desde otra sección de la web la página viene "tapada" (clase arriving): ahí no se repite el confeti
+// al llegar desde otra sección de la web la página viene "tapada" (clase arriving): ahí no se repite el festejo
 const enteredFromOutside = !document.documentElement.classList.contains('arriving')
+
+/** el festejo de entrada (confeti y el saludo con fuego artificial): la primera semana del año, al entrar desde afuera de la web */
+export const CELEBRATE_ON_ENTRY = IS_NEW_YEAR && enteredFromOutside && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** Lluvia de papelitos violetas y dorados al entrar a la web (sólo la primera semana del año); dura unos segundos y desaparece */
 export function Confetti() {
   const ref = useRef<HTMLCanvasElement>(null)
-  const [show, setShow] = useState(IS_NEW_YEAR && enteredFromOutside && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [show, setShow] = useState(CELEBRATE_ON_ENTRY)
 
   useEffect(() => {
     if (!show) return

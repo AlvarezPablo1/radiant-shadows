@@ -15,6 +15,7 @@
   --animate-fog-slow: fog 110s linear infinite reverse;
   --animate-sway-soft: sway-soft 2.8s ease-in-out infinite;
   --animate-ear-twitch: ear-twitch 5s ease-in-out infinite;
+  --animate-snowfall: snowfall linear infinite;
   --animate-egg-rock: egg-rock 4.5s ease-in-out infinite;
   --animate-ember: ember 3.2s ease-out infinite;
   --animate-egg-glow: egg-glow 3s ease-in-out infinite;
@@ -178,6 +179,17 @@
     100% {
       opacity: 0;
       translate: 8px -60px;
+    }
+  }
+  /* Navidad: la nieve del fondo cae de arriba a abajo, se corre un poco de costado y gira */
+  @keyframes snowfall {
+    from {
+      translate: 0 0;
+      rotate: 0deg;
+    }
+    to {
+      translate: var(--drift) 115vh;
+      rotate: 200deg;
     }
   }
 }

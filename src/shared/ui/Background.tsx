@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react'
+
 /** Brasas con posiciones y tiempos al azar, calculadas una sola vez al cargar */
 const EMBERS = Array.from({ length: 34 }, () => ({
   gold: Math.random() < 0.25,
@@ -7,8 +9,38 @@ const EMBERS = Array.from({ length: 34 }, () => ({
   animationDelay: -Math.random() * 12 + 's',
 }))
 
-/** Fondo de marca: hexágonos, silueta, neones, brasas, y texto lateral */
-export function Background({ year }: { year: number }) {
+/** Nieve (en lugar de las brasas, en Navidad): puntitos redondos y algunos copos de seis puntas que caen girando */
+const FLAKES = Array.from({ length: 56 }, (_, i) => ({
+  flake: i % 5 === 0,
+  size: i % 5 === 0 ? 13 + Math.random() * 9 : 2.5 + Math.random() * 3.5,
+  style: {
+    left: Math.random() * 100 + 'vw',
+    '--drift': (Math.random() - 0.5) * 120 + 'px',
+    opacity: 0.65 + Math.random() * 0.35,
+    animationDuration: 9 + Math.random() * 10 + 's',
+    animationDelay: -Math.random() * 19 + 's',
+  } as CSSProperties,
+}))
+
+function Snowflake({ size }: { size: number }) {
+  return (
+    <svg viewBox="-12 -12 24 24" width={size} height={size} className="block">
+      <g stroke="#f4efff" strokeWidth="1.6" strokeLinecap="round" fill="none">
+        {[0, 60, 120].map((a) => (
+          <g key={a} transform={`rotate(${a})`}>
+            <path d="M0 -11 V 11 M-3 -8 L 0 -5 L 3 -8 M-3 8 L 0 5 L 3 8" />
+          </g>
+        ))}
+      </g>
+    </svg>
+  )
+}
+
+/**
+ * Fondo de marca: hexágonos, silueta, neones, brasas, y texto lateral.
+ * `snow`: en vez de las brasas que suben, nieve que cae (Navidad; la animación `snowfall` está en seasons.css de la web).
+ */
+export function Background({ year, snow }: { year: number; snow?: boolean }) {
   return (
     <>
       <div aria-hidden="true" className="fixed inset-0 z-0 overflow-hidden bg-brand">
@@ -20,6 +52,19 @@ export function Background({ year }: { year: number }) {
         />
         <Neon className="top-[30%] animate-drift" />
         <Neon className="top-[78%] animate-drift-slow" />
+        {snow ? (
+          <div>
+            {FLAKES.map(({ flake, size, style }, i) => (
+              <i
+                key={i}
+                style={style}
+                className={'absolute -top-6 animate-snowfall ' + (flake ? 'drop-shadow-[0_0_4px_rgb(199_164_255/0.7)]' : 'rounded-full bg-[#f4efff] shadow-[0_0_6px_rgb(199_164_255/0.8)]')}
+              >
+                {flake ? <Snowflake size={size} /> : <span style={{ width: size, height: size }} className="block" />}
+              </i>
+            ))}
+          </div>
+        ) : (
         <div>
           {EMBERS.map(({ gold, ...style }, i) => (
             <i
@@ -34,6 +79,7 @@ export function Background({ year }: { year: number }) {
             />
           ))}
         </div>
+        )}
         {/* velo oscuro encima de todo el fondo: lo apaga un poco para que resalte el contenido */}
         <div className="absolute inset-0 bg-night/35" />
       </div>
