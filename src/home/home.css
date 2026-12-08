@@ -3,3 +3,5 @@
 /* piezas compartidas con /admin (fondo, modal, selects, botones) */
 @source '../shared';
 @import './theme.css';
+/* animaciones de los adornos de cada época */
+@import './seasons.css';

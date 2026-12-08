@@ -1,6 +1,7 @@
 import { Reveal } from '../ui/Reveal'
 import { ActionButton } from '../../../shared/ui/ActionButton'
 import { ContactDecor } from '../newyear/ContactDecor'
+import { HiddenTreat } from '../hunt/HiddenTreat'
 
 /** Llamado final: tryouts, sponsors o prensa, con el botón que abre el formulario de contacto */
 export function JoinCta({ onContact }: { onContact: () => void }) {
@@ -19,6 +20,7 @@ export function JoinCta({ onContact }: { onContact: () => void }) {
           <ContactDecor at="16px" />
           CONTACTANOS
         </ActionButton>
+        <HiddenTreat id="sumate" look={0} className="top-3 left-4" />
       </div>
     </Reveal>
   )

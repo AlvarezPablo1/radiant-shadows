@@ -1,0 +1,183 @@
+/*
+ * Animaciones de los adornos de cada época (Navidad, año nuevo, Halloween y Pascuas).
+ * Se suman al tema (theme.css las importa), así se usan igual que las demás: animate-sway, animate-egg-pop, etc.
+ */
+
+@theme {
+  --animate-sway: sway 2.4s ease-in-out infinite;
+  --animate-sheen: sheen 3.6s ease-in-out infinite;
+  --animate-spider-drop: spider-drop 5s ease-in-out infinite alternate;
+  --animate-spider-thread: spider-thread 5s ease-in-out infinite alternate;
+  --animate-bat-fly: bat-fly 14s linear infinite;
+  --animate-wing-left: wing-left 0.2s ease-in-out infinite alternate;
+  --animate-wing-right: wing-right 0.2s ease-in-out infinite alternate;
+  --animate-fog: fog 70s linear infinite;
+  --animate-fog-slow: fog 110s linear infinite reverse;
+  --animate-sway-soft: sway-soft 2.8s ease-in-out infinite;
+  --animate-ear-twitch: ear-twitch 5s ease-in-out infinite;
+  --animate-egg-rock: egg-rock 4.5s ease-in-out infinite;
+  --animate-ember: ember 3.2s ease-out infinite;
+  --animate-egg-glow: egg-glow 3s ease-in-out infinite;
+  --animate-egg-pop: egg-pop 0.55s var(--ease-out-soft) forwards;
+  --animate-twinkle: twinkle 1.6s ease-in-out infinite;
+
+  /* lucecitas de la guirnalda de Navidad */
+  @keyframes twinkle {
+    50% {
+      opacity: 0.35;
+      filter: saturate(0.6);
+    }
+  }
+  /* serpentinas de año nuevo que se mecen */
+  @keyframes sway {
+    0%,
+    100% {
+      rotate: -7deg;
+    }
+    50% {
+      rotate: 7deg;
+    }
+  }
+  /* destello que cruza el botón dorado de año nuevo (pasa rápido y espera) */
+  @keyframes sheen {
+    0% {
+      translate: 0 0;
+    }
+    45%,
+    100% {
+      translate: 480% 0;
+    }
+  }
+  /* Halloween: la araña baja y sube por su hilo (el hilo se estira igual, desde arriba) */
+  @keyframes spider-drop {
+    from {
+      translate: -50% calc(var(--len) * 0.45);
+    }
+    to {
+      translate: -50% var(--len);
+    }
+  }
+  @keyframes spider-thread {
+    from {
+      scale: 1 0.45;
+    }
+    to {
+      scale: 1 1;
+    }
+  }
+  /* murciélagos: cruzan de izquierda a derecha subiendo un poco y después esperan afuera hasta la próxima pasada */
+  @keyframes bat-fly {
+    0% {
+      translate: 0 0;
+      opacity: 1;
+    }
+    25% {
+      translate: 30vw calc(var(--rise) * -0.6);
+    }
+    55% {
+      translate: calc(100vw + 160px) var(--rise);
+      opacity: 1;
+    }
+    56%,
+    100% {
+      translate: calc(100vw + 160px) var(--rise);
+      opacity: 0;
+    }
+  }
+  /* cada ala gira desde el hombro: arriba y abajo */
+  @keyframes wing-left {
+    from {
+      rotate: 26deg;
+    }
+    to {
+      rotate: -24deg;
+    }
+  }
+  @keyframes wing-right {
+    from {
+      rotate: -26deg;
+    }
+    to {
+      rotate: 24deg;
+    }
+  }
+  /* niebla: la capa (dos mitades iguales) se corre media vuelta y empieza de nuevo sin salto */
+  @keyframes fog {
+    to {
+      translate: -50% 0;
+    }
+  }
+  /* huevitos de Pascua colgando, que se mecen apenas */
+  @keyframes sway-soft {
+    0%,
+    100% {
+      rotate: -5deg;
+    }
+    50% {
+      rotate: 5deg;
+    }
+  }
+  /* oreja de conejo: quieta casi todo el tiempo y cada tanto se mueve */
+  @keyframes ear-twitch {
+    0%,
+    86%,
+    100% {
+      rotate: 0deg;
+    }
+    90% {
+      rotate: -14deg;
+    }
+    94% {
+      rotate: 4deg;
+    }
+  }
+  /* el brillo que late adentro de los huevos de dragón */
+  @keyframes egg-glow {
+    50% {
+      opacity: 0.75;
+    }
+  }
+  /* huevito encontrado: salta y desaparece */
+  @keyframes egg-pop {
+    40% {
+      scale: 1.5;
+      translate: 0 -10px;
+    }
+    100% {
+      scale: 0.4;
+      translate: 0 -24px;
+      opacity: 0;
+    }
+  }
+  /* huevos de dragón del héroe: se mecen apenas, como si algo se moviera adentro */
+  @keyframes egg-rock {
+    0%,
+    70%,
+    100% {
+      translate: 0 0;
+    }
+    76% {
+      translate: -1.5px 0;
+    }
+    82% {
+      translate: 1.5px 0;
+    }
+    88% {
+      translate: -1px 0;
+    }
+  }
+  /* chispitas que suben del nido */
+  @keyframes ember {
+    0% {
+      opacity: 0;
+      translate: 0 0;
+    }
+    20% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      translate: 8px -60px;
+    }
+  }
+}

@@ -16,7 +16,7 @@ export const PRIVACY: LegalText = {
         'Formulario de contacto: tu nombre, tu mail, el motivo y el mensaje que nos escribas. Sólo los recibimos si mandás el formulario.',
         'Estadísticas de uso: qué páginas se visitan, desde qué país aproximado, con qué tipo de dispositivo y navegador, de dónde llegaste y cuánto tarda en cargar el sitio. Las juntamos con Vercel Web Analytics y Speed Insights, que no usan cookies y no nos permiten saber quién sos.',
         'Datos técnicos: como cualquier sitio, el servidor registra datos básicos de cada visita (por ejemplo, la dirección IP y la fecha) por seguridad y para que el sitio funcione.',
-        'En tu navegador: guardamos un único dato temporal que se borra al cerrar la pestaña, para la animación al cambiar de página. No usamos cookies de publicidad ni de seguimiento.',
+        'En tu navegador: guardamos un dato temporal que se borra al cerrar la pestaña, para la animación al cambiar de página, y en Navidad, Halloween y Pascuas, si ya viste el aviso del juego de esa época (para no mostrártelo de nuevo). No usamos cookies de publicidad ni de seguimiento.',
       ],
       after: ['No te pedimos datos sensibles (salud, religión, opiniones políticas, etc.). Por favor, no los incluyas en tu mensaje.'],
     },

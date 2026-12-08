@@ -1,15 +1,19 @@
 import { GiftWrap } from '../xmas/GiftWrap'
 import { GoldShine } from './GoldShine'
+import { PumpkinWrap } from '../halloween/PumpkinWrap'
+import { EggWrap } from '../easter/EggWrap'
 
 /**
- * Adorno de los botones "Contactanos" según la época: envuelto como regalo en Navidad, dorado en año nuevo
- * (cada uno se muestra sólo en sus fechas). `at`: dónde va la cinta del regalo.
+ * Adorno de los botones "Contactanos" según la época: envuelto como regalo en Navidad, dorado en año nuevo, calabaza en Halloween y huevo pintado en Pascuas
+ * (cada uno se muestra sólo en sus fechas). `at`: dónde va la cinta del regalo, la carita de la calabaza o el huevito.
  */
 export function ContactDecor({ at }: { at?: string }) {
   return (
     <>
       <GiftWrap at={at} />
       <GoldShine />
+      <PumpkinWrap at={at} />
+      <EggWrap at={at} />
     </>
   )
 }

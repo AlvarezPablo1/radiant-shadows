@@ -41,9 +41,6 @@
   --animate-ping-soft: ping-soft 1.8s ease-out infinite;
   --animate-float: float 6s ease-in-out infinite;
   --animate-marquee: marquee 30s linear infinite;
-  --animate-twinkle: twinkle 1.6s ease-in-out infinite;
-  --animate-sway: sway 2.4s ease-in-out infinite;
-  --animate-sheen: sheen 3.6s ease-in-out infinite;
   --animate-menu-in: menu-in 0.35s both;
   --animate-pop-in: pop-in 0.28s var(--ease-out-soft);
   --animate-fade-in: fade-in 0.28s ease;
@@ -78,33 +75,6 @@
   @keyframes float {
     50% {
       translate: 0 -14px;
-    }
-  }
-  /* lucecitas de la guirnalda de Navidad */
-  @keyframes twinkle {
-    50% {
-      opacity: 0.35;
-      filter: saturate(0.6);
-    }
-  }
-  /* serpentinas de año nuevo que se mecen */
-  @keyframes sway {
-    0%,
-    100% {
-      rotate: -7deg;
-    }
-    50% {
-      rotate: 7deg;
-    }
-  }
-  /* destello que cruza el botón dorado de año nuevo (pasa rápido y espera) */
-  @keyframes sheen {
-    0% {
-      translate: 0 0;
-    }
-    45%,
-    100% {
-      translate: 480% 0;
     }
   }
   /* carrusel continuo (sponsors): la lista va duplicada, así al llegar a la mitad vuelve a empezar sin salto */

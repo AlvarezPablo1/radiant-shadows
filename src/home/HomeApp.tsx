@@ -4,6 +4,7 @@ import { ContactModal } from './components/modals/ContactModal'
 import { Footer } from './components/layout/Footer'
 import { LegalModal } from './components/modals/LegalModal'
 import { Confetti } from './components/newyear/Confetti'
+import { TreasureHunt } from './components/hunt/TreasureHunt'
 import { MobileMenu } from './components/nav/MobileMenu'
 import { PageTransition } from './components/layout/PageTransition'
 import { Nav } from './components/nav/Nav'
@@ -61,6 +62,8 @@ export function HomeApp() {
       <PageTransition active={leaving} />
       {/* la primera semana del año, confeti al entrar */}
       <Confetti />
+      {/* en Navidad, Halloween y Pascuas, la búsqueda del inicio (regalitos, calabacitas o huevitos) */}
+      {isHome && <TreasureHunt />}
     </>
   )
 }

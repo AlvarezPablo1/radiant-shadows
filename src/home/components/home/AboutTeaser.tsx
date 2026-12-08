@@ -3,11 +3,12 @@ import { PillarIcon } from '../about/PillarIcon'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 import { ActionButton } from '../../../shared/ui/ActionButton'
+import { HiddenTreat } from '../hunt/HiddenTreat'
 
 /** "Quiénes somos" en corto: los tres pilares en una línea cada uno y link a la sección */
 export function AboutTeaser() {
   return (
-    <Reveal label="Quiénes somos" className="px-16 max-lg:px-10 max-md:px-4">
+    <Reveal label="Quiénes somos" className="relative px-16 max-lg:px-10 max-md:px-4">
       <SectionHeading kicker="Quiénes somos" title="MÁS QUE UN JUEGO" />
       <ul className="mx-auto mt-10 grid max-w-5xl grid-cols-3 gap-8 max-md:grid-cols-1 max-md:gap-6">
         {ABOUT_PILLARS.map((p) => (
@@ -25,6 +26,7 @@ export function AboutTeaser() {
           CONOCÉ NUESTRA HISTORIA
         </ActionButton>
       </div>
+      <HiddenTreat id="nosotros" look={2} className="bottom-0 left-[12%] max-md:left-2" />
     </Reveal>
   )
 }

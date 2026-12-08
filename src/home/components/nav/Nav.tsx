@@ -11,6 +11,10 @@ import { SantaHat } from '../xmas/SantaHat'
 import { PartyHat } from '../newyear/PartyHat'
 import { ContactDecor } from '../newyear/ContactDecor'
 import { Streamers } from '../newyear/Streamers'
+import { WitchHat } from '../halloween/WitchHat'
+import { Spiders } from '../halloween/Spiders'
+import { BunnyEars } from '../easter/BunnyEars'
+import { EggGarland } from '../easter/EggGarland'
 import { navCta, navLink, navLinkActive } from './navStyles'
 
 interface Props {
@@ -38,7 +42,7 @@ export function Nav({ sections, page, team, ready, menuOpen, onToggleMenu, onCon
       return (
         <a key={s.path} href={s.path} onClick={open} className={cx(navCta, 'relative isolate')}>
           {/* en diciembre, envuelto como un regalo; en año nuevo, dorado */}
-          <ContactDecor at="13px" />
+          <ContactDecor at="12px" />
           {s.label}
         </a>
       )
@@ -67,6 +71,12 @@ export function Nav({ sections, page, team, ready, menuOpen, onToggleMenu, onCon
       {/* en año nuevo, serpentinas en el mismo lugar */}
       <Streamers swags={9} className="top-full max-md:hidden" />
       <Streamers swags={4} className="top-full md:hidden" />
+      {/* en Halloween, arañitas colgando */}
+      <Spiders className="top-full max-md:hidden" />
+      <Spiders spiders={[{ x: 22, len: 40 }, { x: 74, len: 56 }]} className="top-full md:hidden" />
+      {/* en Pascuas, una guirnalda de huevitos pintados */}
+      <EggGarland swags={9} className="top-full max-md:hidden" />
+      <EggGarland swags={4} sag={10} className="top-full md:hidden" />
       <TopBar />
       <nav
         aria-label="Principal"
@@ -76,7 +86,7 @@ export function Nav({ sections, page, team, ready, menuOpen, onToggleMenu, onCon
 
         <a href="/" aria-label="Radiant Shadows — inicio" className="group grid place-items-center max-md:col-start-2">
           {/* el logo y (en diciembre) su gorrito giran juntos al pasar el mouse */}
-          <span className="relative transition-[rotate,scale] duration-250 group-hover:scale-106 group-hover:-rotate-8">
+          <span className="relative isolate transition-[rotate,scale] duration-250 group-hover:scale-106 group-hover:-rotate-8">
             <img
               src={TEAM_BRAND[team].logo}
               alt=""
@@ -86,6 +96,10 @@ export function Nav({ sections, page, team, ready, menuOpen, onToggleMenu, onCon
             <SantaHat className="-top-5 -left-2.5 w-13 -rotate-30 max-md:-top-3.5 max-md:-left-1 max-md:w-11" />
             {/* en año nuevo, gorrito de cotillón en el mismo lado */}
             <PartyHat className="-top-5 -left-4.5 w-12 -rotate-40 max-md:-top-4 max-md:-left-3 max-md:w-10" />
+            {/* en Halloween, sombrero de bruja en el mismo lado */}
+            <WitchHat className="-top-5.5 -left-3 w-13 -rotate-25 max-md:-top-4 max-md:-left-2 max-md:w-11" />
+            {/* en Pascuas, orejas de conejo asomando por detrás */}
+            <BunnyEars className="-top-6 left-1/2 w-12 -translate-x-1/2 max-md:-top-5 max-md:w-10" />
           </span>
         </a>
 

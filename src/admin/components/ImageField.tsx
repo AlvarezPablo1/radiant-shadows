@@ -1,14 +1,15 @@
 import { useRef, useState } from 'react'
 import { uploadImage } from '../lib/api'
 import { removeBackground, useCutoutStatus } from '../lib/cutout'
+import { removeLogoBackground } from '../lib/logoCutout'
 import { smallBtn } from './styles'
 
 interface Props {
   id: string
   value: string
   onChange: (url: string) => void
-  /** ofrecer quitar el fondo (fotos de personas); viene activado al subir */
-  cutout?: boolean
+  /** ofrecer quitar el fondo (true: fotos de personas; 'logo': logos sobre fondo liso); viene activado al subir */
+  cutout?: boolean | 'logo'
 }
 
 /** Vista previa + subir desde la compu o el celular (con opción de quitar el fondo), quitar fondo a la actual o sacarla */
@@ -18,6 +19,7 @@ export function ImageField({ id, value, onChange, cutout }: Props) {
   const [error, setError] = useState('')
   const [removeBg, setRemoveBg] = useState(!!cutout)
   const tool = useCutoutStatus()
+  const cut = cutout === 'logo' ? removeLogoBackground : removeBackground
 
   async function run(task: () => Promise<string>) {
     setError('')
@@ -34,7 +36,7 @@ export function ImageField({ id, value, onChange, cutout }: Props) {
   const pick = (file: File | undefined) =>
     file &&
     run(async () => {
-      const ready = removeBg ? await removeBackground(file, file.name, setBusy) : file
+      const ready = removeBg ? await cut(file, file.name, setBusy) : file
       setBusy('Subiendo…')
       return uploadImage(ready)
     })
@@ -44,7 +46,7 @@ export function ImageField({ id, value, onChange, cutout }: Props) {
     run(async () => {
       setBusy('Preparando la foto…')
       const blob = await (await fetch(value)).blob()
-      const ready = await removeBackground(blob, value.split('/').pop() ?? 'foto', setBusy)
+      const ready = await cut(blob, value.split('/').pop() ?? 'foto', setBusy)
       setBusy('Subiendo…')
       return uploadImage(ready)
     })
@@ -87,7 +89,7 @@ export function ImageField({ id, value, onChange, cutout }: Props) {
         )}
 
         <p role="status" className="min-h-4 text-xs text-muted">
-          {busy || (error ? '' : cutout && removeBg && tool === 'loading' ? 'Preparando la herramienta para quitar fondos…' : '')}
+          {busy || (error ? '' : cutout === true && removeBg && tool === 'loading' ? 'Preparando la herramienta para quitar fondos…' : '')}
         </p>
         {error && <p className="text-xs text-danger">{error}</p>}
       </div>

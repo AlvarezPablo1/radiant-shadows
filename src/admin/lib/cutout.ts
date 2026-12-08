@@ -60,8 +60,8 @@ async function shrink(blob: Blob, max = 1600): Promise<Blob> {
   return c.convertToBlob({ type: 'image/png' })
 }
 
-/** Recorta los bordes transparentes que quedan alrededor de la persona */
-async function trim(blob: Blob): Promise<Blob> {
+/** Recorta los bordes transparentes que quedan alrededor de la persona (o del logo) */
+export async function trimTransparent(blob: Blob): Promise<Blob> {
   const img = await createImageBitmap(blob)
   const c = new OffscreenCanvas(img.width, img.height)
   const ctx = c.getContext('2d')!
@@ -97,5 +97,5 @@ export async function removeBackground(source: Blob, name: string, onProgress?: 
   })
   setStatus('ready')
   const base = name.replace(/\.[a-z0-9]+$/i, '')
-  return new File([await trim(out)], `${base}-sin-fondo.png`, { type: 'image/png' })
+  return new File([await trimTransparent(out)], `${base}-sin-fondo.png`, { type: 'image/png' })
 }

@@ -14,8 +14,8 @@ export interface FieldDef {
   placeholder?: string
   help?: string
   step?: number
-  /** imágenes de personas: ofrecer quitar el fondo al subir (puede depender del elemento, p. ej. de la categoría) */
-  cutout?: boolean | ((item: Item) => boolean)
+  /** quitar el fondo al subir: true para fotos de personas, 'logo' para logos (puede depender del elemento, p. ej. de la categoría) */
+  cutout?: boolean | 'logo' | ((item: Item) => boolean)
   /** el campo sólo se muestra (y se guarda) cuando esto da true */
   showIf?: (item: Item) => boolean
 }
@@ -228,7 +228,7 @@ export const SCHEMAS: CollectionSchema[] = [
     description: 'Las marcas que nos acompañan. Se ven al principio de la página de inicio, debajo de los botones; si hay más de cuatro, pasan solas como un carrusel. Arrastralas para cambiar el orden.',
     fields: [
       { key: 'name', label: 'Nombre', type: 'text', required: true, placeholder: 'Arena Pro Gaming Club' },
-      { key: 'logo', label: 'Logo', type: 'image', help: 'Mejor si tiene fondo transparente (PNG), así queda bien sobre el fondo oscuro' },
+      { key: 'logo', label: 'Logo', type: 'image', cutout: 'logo', help: 'Al subirlo se le quita el fondo y se recorta justo, así todos los logos se ven del mismo tamaño' },
       { key: 'url', label: 'Link a su página', type: 'url', placeholder: 'https://…', help: 'Opcional. Si lo completás, al tocar el logo se abre su página' },
     ],
     title: (i) => str(i.name),

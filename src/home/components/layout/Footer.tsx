@@ -3,6 +3,9 @@ import { LEGAL_DOCS, type LegalDoc } from '../../data/legal'
 import { SOCIALS } from '../../data/socials'
 import { SocialIcon } from '../socials/SocialIcon'
 import { SnowCap } from '../xmas/SnowCap'
+import { PumpkinRow } from '../halloween/Pumpkins'
+import { EasterGrass } from '../easter/EasterGrass'
+import { ToastRow } from '../newyear/Toast'
 
 /** Pie de página en una sola línea: años y legales a la izquierda, redes a la derecha */
 export function Footer({ onLegal }: { onLegal: (doc: LegalDoc) => void }) {
@@ -12,6 +15,12 @@ export function Footer({ onLegal }: { onLegal: (doc: LegalDoc) => void }) {
         <div className="relative flex items-center justify-between gap-6 border-t border-white/6 py-6 text-[13px] tracking-[0.02em] max-md:flex-col-reverse max-md:py-7 max-md:text-center">
           {/* en diciembre, nieve acumulada sobre la línea */}
           <SnowCap bumps={20} height={16} seed={3} span={0.5} className="inset-x-0" />
+          {/* en Halloween, calabacitas apoyadas sobre la línea */}
+          <PumpkinRow className="left-6" />
+          {/* en Pascuas, pastito con huevitos */}
+          <EasterGrass className="left-4" />
+          {/* en año nuevo, botellas y copas de champán */}
+          <ToastRow className="left-6" />
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[#8a8a92] max-md:flex-col">
             {/* el año de cierre es siempre el actual */}
             <span>2025 - {new Date().getFullYear()} Radiant Shadows</span>

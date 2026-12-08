@@ -5,13 +5,19 @@ import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 import { ActionButton } from '../../../shared/ui/ActionButton'
 import { SnowCap } from '../xmas/SnowCap'
+import { Cobweb } from '../halloween/Cobweb'
+import { PeekBunny } from '../easter/PeekBunny'
+import { HiddenTreat } from '../hunt/HiddenTreat'
 
 /** Vista previa del roster masculino: fotos en fila con rol y rango, y link al equipo completo */
 export function RosterPreview() {
   const players = ofTeam(useContent().players, 'Masculino')
+  // sin jugadores cargados, la sección no se muestra en el inicio
+  if (players.length === 0) return null
   return (
-    <Reveal label="Nuestro roster" className="px-16 max-lg:px-10 max-md:px-4">
+    <Reveal label="Nuestro roster" className="relative px-16 max-lg:px-10 max-md:px-4">
       <SectionHeading kicker="Roster masculino" title="NUESTROS DRAGONES" />
+      <HiddenTreat id="roster" look={1} className="top-2 right-[9%] max-md:right-2" />
       <ul className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(0,1fr))] gap-5 max-md:grid-cols-1">
         {players.map((p, i) => {
           const icon = rankIcon(p.rank)
@@ -19,6 +25,8 @@ export function RosterPreview() {
             <li key={p.name} className="relative">
               {/* la nieve acompaña a la tarjeta cuando sube al pasar el mouse */}
               <SnowCap bumps={4} height={24} seed={20 + i} span={0.5 + (i % 2) * 0.12} align={(['left', 'right', 'center'] as const)[i % 3]} className="inset-x-4 transition-transform duration-200 [li:hover>&]:-translate-y-1" />
+              <Cobweb corner={i % 2 ? 'left' : 'right'} size={70} className="transition-transform duration-200 [li:hover>&]:-translate-y-1" />
+              {i === 1 && <PeekBunny className="right-10 transition-transform duration-200 [li:hover>&]:-translate-y-1" />}
               <a
                 href="/equipo/masculino"
                 className="group relative block h-96 overflow-hidden rounded-3xl border border-violet-hi/25 bg-[linear-gradient(to_bottom,rgb(122_40_226/0.3),rgb(0_0_16/0.6))] transition-[border-color,translate] duration-200 hover:-translate-y-1 hover:border-violet-hi/70 max-md:h-80"

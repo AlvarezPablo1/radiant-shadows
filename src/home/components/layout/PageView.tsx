@@ -24,6 +24,7 @@ interface Props {
 export function PageView({ page, isHome, ready, onContact, team }: Props) {
   const content = useContent()
   if (isHome) return <HomePage page={page} ready={ready} onContact={onContact} team={team} />
+  const soon = <Hero page={page} isHome={isHome} ready={ready} team={team} />
   switch (page.path) {
     case '/quienes-somos':
       return <AboutPage page={page} ready={ready} />
@@ -33,19 +34,19 @@ export function PageView({ page, isHome, ready, onContact, team }: Props) {
       return <NewsPage page={page} ready={ready} onContact={onContact} />
     case '/calendario':
       return <CalendarPage page={page} ready={ready} />
+    // las secciones del equipo sin nadie cargado (o con todos borrados) muestran el "Próximamente"
+    case '/equipo/masculino':
     case '/equipo/game-changers': {
-      // mientras no haya jugadoras cargadas, la página queda con el "Próximamente"
-      const players = ofTeam(content.players, 'Game Changers')
-      const staff = ofTeam(content.coaches, 'Game Changers')
-      if (players.length === 0 && staff.length === 0) return <Hero page={page} isHome={isHome} ready={ready} team={team} />
+      const squad = page.path === '/equipo/masculino' ? 'Masculino' : 'Game Changers'
+      const players = ofTeam(content.players, squad)
+      const staff = ofTeam(content.coaches, squad)
+      if (players.length === 0 && staff.length === 0) return soon
       return <RosterPage page={page} players={players} staff={staff} ready={ready} />
     }
-    case '/equipo/masculino':
-      return <RosterPage page={page} players={ofTeam(content.players, 'Masculino')} staff={ofTeam(content.coaches, 'Masculino')} ready={ready} />
     case '/equipo/staff':
-      return <PeoplePage page={page} people={content.staff} ready={ready} />
+      return content.staff.length === 0 ? soon : <PeoplePage page={page} people={content.staff} ready={ready} />
     case '/equipo/creadores':
-      return <PeoplePage page={page} people={content.creators} ready={ready} />
+      return content.creators.length === 0 ? soon : <PeoplePage page={page} people={content.creators} ready={ready} />
     case '/shop':
       // la tienda: el dragón y la dragona con la camiseta del equipo
       return (

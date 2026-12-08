@@ -3,18 +3,23 @@ import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 import { SocialIcon } from '../socials/SocialIcon'
 import { SnowCap } from '../xmas/SnowCap'
+import { Cobweb } from '../halloween/Cobweb'
+import { PeekBunny } from '../easter/PeekBunny'
+import { HiddenTreat } from '../hunt/HiddenTreat'
 
 /** Franja de redes: Twitch destacado (los partidos en vivo) y el resto de las redes al lado */
 export function FollowBand() {
   const twitch = SOCIALS.find((s) => s.name === 'Twitch')!
   const others = SOCIALS.filter((s) => s !== twitch)
   return (
-    <Reveal label="Seguinos" className="px-16 max-lg:px-10 max-md:px-4">
+    <Reveal label="Seguinos" className="relative px-16 max-lg:px-10 max-md:px-4">
       <SectionHeading kicker="Comunidad" title="SEGUINOS" />
       <div className="mt-10 grid grid-cols-[1.4fr_1fr] gap-5 max-md:grid-cols-1">
         <div className="relative">
           {/* en diciembre, nieve arriba (acompaña a la tarjeta cuando sube) */}
           <SnowCap bumps={7} height={26} seed={31} span={0.5} className="inset-x-4 transition-transform duration-200 [div:hover>&]:-translate-y-1" />
+          <Cobweb corner="right" size={84} className="transition-transform duration-200 [div:hover>&]:-translate-y-1" />
+          <PeekBunny className="right-28 transition-transform duration-200 [div:hover>&]:-translate-y-1" />
           <a
             href={twitch.url}
             target="_blank"
@@ -51,6 +56,7 @@ export function FollowBand() {
           ))}
         </ul>
       </div>
+      <HiddenTreat id="redes" look={4} className="-bottom-11 right-[4%]" />
     </Reveal>
   )
 }
