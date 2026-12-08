@@ -7,7 +7,6 @@ import { ActionButton } from '../../../shared/ui/ActionButton'
 import { SnowCap } from '../xmas/SnowCap'
 import { Cobweb } from '../halloween/Cobweb'
 import { PeekBunny } from '../easter/PeekBunny'
-import { HiddenTreat } from '../hunt/HiddenTreat'
 
 /** Vista previa del roster masculino: fotos en fila con rol y rango, y link al equipo completo */
 export function RosterPreview() {
@@ -15,9 +14,8 @@ export function RosterPreview() {
   // sin jugadores cargados, la sección no se muestra en el inicio
   if (players.length === 0) return null
   return (
-    <Reveal label="Nuestro roster" className="relative px-16 max-lg:px-10 max-md:px-4">
+    <Reveal label="Nuestro roster" className="px-16 max-lg:px-10 max-md:px-4">
       <SectionHeading kicker="Roster masculino" title="NUESTROS DRAGONES" />
-      <HiddenTreat id="roster" look={1} className="top-2 right-[9%] max-md:right-2" />
       <ul className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(0,1fr))] gap-5 max-md:grid-cols-1">
         {players.map((p, i) => {
           const icon = rankIcon(p.rank)

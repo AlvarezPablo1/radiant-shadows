@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { HUNT_TOTAL, useFound } from './huntStore'
+import { useFound, useTotal } from './huntStore'
 import { FAREWELL, HUNT } from './season'
 
 const seenKey = (k: string) => `rs-juego-${k}`
@@ -21,16 +21,17 @@ const close = 'absolute top-2 right-2.5 cursor-pointer text-lg leading-none text
  */
 export function TreasureHunt() {
   const found = useFound().size
+  const total = useTotal()
   const [intro, setIntro] = useState(false)
   const [count, setCount] = useState(false)
   const timer = useRef<number>(undefined)
 
   // el aviso aparece una sola vez por época (se recuerda que ya se vio), un momento después de entrar
   useEffect(() => {
-    if (!HUNT || seenIntro(HUNT.key)) return
+    if (!HUNT || total === 0 || seenIntro(HUNT.key)) return
     const t = setTimeout(() => setIntro(true), 2200)
     return () => clearTimeout(t)
-  }, [])
+  }, [total > 0]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // cada uno que se encuentra muestra el contador unos segundos (el último deja el festejo hasta cerrarlo)
   useEffect(() => {
@@ -38,10 +39,10 @@ export function TreasureHunt() {
     setIntro(false)
     setCount(true)
     clearTimeout(timer.current)
-    if (found < HUNT_TOTAL) timer.current = window.setTimeout(() => setCount(false), 3200)
-  }, [found])
+    if (found < total) timer.current = window.setTimeout(() => setCount(false), 3200)
+  }, [found]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!HUNT) return null
+  if (!HUNT || total === 0) return null
   const h = HUNT
   const [los, todos] = h.feminine ? ['las', 'todas'] : ['los', 'todos']
 
@@ -54,12 +55,12 @@ export function TreasureHunt() {
     }
   }
 
-  if (count && found >= HUNT_TOTAL)
+  if (count && found >= total)
     return (
       <div role="status" className={card}>
         {h.icon}
         <div>
-          <p className="font-display text-[20px] leading-none tracking-[0.06em] text-white">¡ENCONTRASTE {los.toUpperCase()} {HUNT_TOTAL}!</p>
+          <p className="font-display text-[20px] leading-none tracking-[0.06em] text-white">¡ENCONTRASTE {los.toUpperCase()} {total}!</p>
           <p className="mt-1.5 text-sm leading-snug text-body">
             Juntaste {todos} {los} {h.things}. {FAREWELL[h.key]}
           </p>
@@ -75,7 +76,7 @@ export function TreasureHunt() {
       <div role="status" className={card}>
         {h.item(found, 'w-6 shrink-0')}
         <p className="text-[15px] text-white">
-          Encontraste <b>{found}</b> de {HUNT_TOTAL} {h.short}
+          Encontraste <b>{found}</b> de {total} {h.short}
         </p>
       </div>
     )
@@ -87,7 +88,7 @@ export function TreasureHunt() {
         <div>
           <p className="font-display text-[20px] leading-none tracking-[0.06em] text-white">{h.greeting}</p>
           <p className="mt-1.5 text-sm leading-snug text-body">
-            Escondimos {HUNT_TOTAL} {h.things} en esta página. ¿{los === 'las' ? 'Las' : 'Los'} encontrás {todos}?
+            Escondimos {total} {h.things} en esta página. ¿{los === 'las' ? 'Las' : 'Los'} encontrás {todos}?
           </p>
           <button type="button" onClick={closeIntro} className="mt-3 cursor-pointer rounded-full bg-cta px-4 pt-1.5 pb-1 font-display text-[15px] tracking-[0.1em] text-white">
             ¡A BUSCAR!

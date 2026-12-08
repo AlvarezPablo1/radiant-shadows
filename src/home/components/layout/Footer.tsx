@@ -6,9 +6,10 @@ import { SnowCap } from '../xmas/SnowCap'
 import { PumpkinRow } from '../halloween/Pumpkins'
 import { EasterGrass } from '../easter/EasterGrass'
 import { ToastRow } from '../newyear/Toast'
+import { HiddenTreat } from '../hunt/HiddenTreat'
 
 /** Pie de página en una sola línea: años y legales a la izquierda, redes a la derecha */
-export function Footer({ onLegal }: { onLegal: (doc: LegalDoc) => void }) {
+export function Footer({ onLegal, home }: { onLegal: (doc: LegalDoc) => void; home?: boolean }) {
   return (
     <footer className="relative z-2 bg-[#0a0a0c]">
       <div className="mx-auto max-w-page px-16 max-lg:px-10 max-md:px-4">
@@ -21,6 +22,8 @@ export function Footer({ onLegal }: { onLegal: (doc: LegalDoc) => void }) {
           <EasterGrass className="left-4" />
           {/* en año nuevo, botellas y copas de champán */}
           <ToastRow className="left-6" />
+          {/* en el inicio, uno de los escondidos de la búsqueda de la época */}
+          {home && <HiddenTreat id="footer" look={1} className="top-1/2 right-[24%] -translate-y-1/2 max-md:top-3 max-md:right-3 max-md:translate-y-0" />}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[#8a8a92] max-md:flex-col">
             {/* el año de cierre es siempre el actual */}
             <span>2025 - {new Date().getFullYear()} Radiant Shadows</span>

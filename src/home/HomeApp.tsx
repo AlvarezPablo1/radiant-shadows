@@ -56,7 +56,7 @@ export function HomeApp() {
       <Nav sections={SECTIONS} page={page} team={team} ready={ready} menuOpen={menuOpen} onToggleMenu={() => setMenuOpen((o) => !o)} onContact={openContact} />
       {menuOpen && <MobileMenu sections={SECTIONS} page={page} onContact={openContact} />}
       <PageView page={page} isHome={isHome} ready={ready} onContact={openContact} team={team} />
-      <Footer onLegal={setLegal} />
+      <Footer onLegal={setLegal} home={isHome} />
       <ContactModal open={contactOpen} onClose={closeContact} onPrivacy={() => setLegal(LEGAL_DOCS.find((d) => d.id === 'privacidad')!)} />
       <LegalModal doc={legal} onClose={() => setLegal(null)} />
       <PageTransition active={leaving} />
