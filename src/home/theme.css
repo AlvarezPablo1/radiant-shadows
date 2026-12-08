@@ -41,6 +41,7 @@
   --animate-ping-soft: ping-soft 1.8s ease-out infinite;
   --animate-float: float 6s ease-in-out infinite;
   --animate-marquee: marquee 30s linear infinite;
+  --animate-twinkle: twinkle 1.6s ease-in-out infinite;
   --animate-menu-in: menu-in 0.35s both;
   --animate-pop-in: pop-in 0.28s var(--ease-out-soft);
   --animate-fade-in: fade-in 0.28s ease;
@@ -75,6 +76,13 @@
   @keyframes float {
     50% {
       translate: 0 -14px;
+    }
+  }
+  /* lucecitas de la guirnalda de Navidad */
+  @keyframes twinkle {
+    50% {
+      opacity: 0.35;
+      filter: saturate(0.6);
     }
   }
   /* carrusel continuo (sponsors): la lista va duplicada, así al llegar a la mitad vuelve a empezar sin salto */

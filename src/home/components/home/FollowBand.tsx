@@ -2,6 +2,7 @@ import { SOCIALS } from '../../data/socials'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 import { SocialIcon } from '../socials/SocialIcon'
+import { SnowCap } from '../xmas/SnowCap'
 
 /** Franja de redes: Twitch destacado (los partidos en vivo) y el resto de las redes al lado */
 export function FollowBand() {
@@ -11,19 +12,23 @@ export function FollowBand() {
     <Reveal label="Seguinos" className="px-16 max-lg:px-10 max-md:px-4">
       <SectionHeading kicker="Comunidad" title="SEGUINOS" />
       <div className="mt-10 grid grid-cols-[1.4fr_1fr] gap-5 max-md:grid-cols-1">
-        <a
-          href={twitch.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group relative flex min-h-56 flex-col justify-between overflow-hidden rounded-3xl border border-[#9146ff]/50 bg-[linear-gradient(130deg,#9146ff_0%,#4b1fa3_55%,#1a0838)] p-9 transition-[translate,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_24px_60px_-20px_#9146ff] max-md:p-7"
-        >
-          <SocialIcon icon={twitch.icon} className="absolute -right-6 -bottom-8 size-56 text-white/10 transition-transform duration-300 group-hover:scale-105" />
-          <SocialIcon icon={twitch.icon} className="relative size-10 text-white" />
-          <span className="relative">
-            <span className="block font-display text-[clamp(36px,4vw,56px)] leading-none tracking-[0.03em] text-white">MIRÁ LOS PARTIDOS EN VIVO</span>
-            <span className="mt-2 block text-[15px] text-white/80">twitch.tv/{twitch.handle} · Seguir en Twitch →</span>
-          </span>
-        </a>
+        <div className="relative">
+          {/* en diciembre, nieve arriba (acompaña a la tarjeta cuando sube) */}
+          <SnowCap bumps={7} height={26} seed={31} span={0.5} className="inset-x-4 transition-transform duration-200 [div:hover>&]:-translate-y-1" />
+          <a
+            href={twitch.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative flex h-full min-h-56 flex-col justify-between overflow-hidden rounded-3xl border border-[#9146ff]/50 bg-[linear-gradient(130deg,#9146ff_0%,#4b1fa3_55%,#1a0838)] p-9 transition-[translate,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_24px_60px_-20px_#9146ff] max-md:p-7"
+          >
+            <SocialIcon icon={twitch.icon} className="absolute -right-6 -bottom-8 size-56 text-white/10 transition-transform duration-300 group-hover:scale-105" />
+            <SocialIcon icon={twitch.icon} className="relative size-10 text-white" />
+            <span className="relative">
+              <span className="block font-display text-[clamp(36px,4vw,56px)] leading-none tracking-[0.03em] text-white">MIRÁ LOS PARTIDOS EN VIVO</span>
+              <span className="mt-2 block text-[15px] text-white/80">twitch.tv/{twitch.handle} · Seguir en Twitch →</span>
+            </span>
+          </a>
+        </div>
 
         <ul className="grid gap-5">
           {others.map((s) => (

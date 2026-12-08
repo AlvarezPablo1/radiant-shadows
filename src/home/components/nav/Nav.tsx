@@ -6,6 +6,9 @@ import { TEAM_BRAND, type Team } from '../../data/teams'
 import type { Page } from '../../types'
 import { NavDropdown } from './NavDropdown'
 import { TopBar } from './TopBar'
+import { Garland } from '../xmas/Garland'
+import { SantaHat } from '../xmas/SantaHat'
+import { GiftWrap } from '../xmas/GiftWrap'
 import { navCta, navLink, navLinkActive } from './navStyles'
 
 interface Props {
@@ -31,7 +34,9 @@ export function Nav({ sections, page, team, ready, menuOpen, onToggleMenu, onCon
         onContact()
       }
       return (
-        <a key={s.path} href={s.path} onClick={open} className={navCta}>
+        <a key={s.path} href={s.path} onClick={open} className={cx(navCta, 'relative isolate')}>
+          {/* en diciembre, envuelto como un regalo */}
+          <GiftWrap at="13px" />
           {s.label}
         </a>
       )
@@ -61,11 +66,16 @@ export function Nav({ sections, page, team, ready, menuOpen, onToggleMenu, onCon
         <div className={cx(side, 'justify-end')}>{sections.slice(0, 3).map(renderLink)}</div>
 
         <a href="/" aria-label="Radiant Shadows — inicio" className="group grid place-items-center max-md:col-start-2">
-          <img
-            src={TEAM_BRAND[team].logo}
-            alt=""
-            className="size-14.5 drop-shadow-[0_0_14px_rgb(142_68_255/0.6)] transition-[rotate,scale,filter] duration-250 group-hover:scale-106 group-hover:-rotate-8 group-hover:drop-shadow-[0_0_22px_rgb(142_68_255/0.9)] max-md:size-12"
-          />
+          {/* el logo y (en diciembre) su gorrito giran juntos al pasar el mouse */}
+          <span className="relative transition-[rotate,scale] duration-250 group-hover:scale-106 group-hover:-rotate-8">
+            <img
+              src={TEAM_BRAND[team].logo}
+              alt=""
+              className="size-14.5 drop-shadow-[0_0_14px_rgb(142_68_255/0.6)] transition-[filter] duration-250 group-hover:drop-shadow-[0_0_22px_rgb(142_68_255/0.9)] max-md:size-12"
+            />
+            {/* el gorrito cubre la parte de arriba a la izquierda del logo (no la cabeza del dragón) */}
+            <SantaHat className="-top-5 -left-2.5 w-13 -rotate-30 max-md:-top-3.5 max-md:-left-1 max-md:w-11" />
+          </span>
         </a>
 
         <div className={cx(side, 'justify-start')}>{sections.slice(3).map(renderLink)}</div>
@@ -81,6 +91,9 @@ export function Nav({ sections, page, team, ready, menuOpen, onToggleMenu, onCon
           <span className={cx('block h-0.5 w-6 rounded-xs bg-fg transition-transform duration-250', menuOpen && 'translate-y-[-4.5px] -rotate-45')} />
         </button>
       </nav>
+      {/* en diciembre, una guirnalda de luces cuelga debajo del nav (menos curvas en celular) */}
+      <Garland swags={9} className="top-full max-md:hidden" />
+      <Garland swags={4} sag={12} className="top-full md:hidden" />
     </header>
   )
 }

@@ -2,13 +2,16 @@ import { Fragment } from 'react'
 import { LEGAL_DOCS, type LegalDoc } from '../../data/legal'
 import { SOCIALS } from '../../data/socials'
 import { SocialIcon } from '../socials/SocialIcon'
+import { SnowCap } from '../xmas/SnowCap'
 
 /** Pie de página en una sola línea: años y legales a la izquierda, redes a la derecha */
 export function Footer({ onLegal }: { onLegal: (doc: LegalDoc) => void }) {
   return (
     <footer className="relative z-2 bg-[#0a0a0c]">
       <div className="mx-auto max-w-page px-16 max-lg:px-10 max-md:px-4">
-        <div className="flex items-center justify-between gap-6 border-t border-white/6 py-6 text-[13px] tracking-[0.02em] max-md:flex-col-reverse max-md:py-7 max-md:text-center">
+        <div className="relative flex items-center justify-between gap-6 border-t border-white/6 py-6 text-[13px] tracking-[0.02em] max-md:flex-col-reverse max-md:py-7 max-md:text-center">
+          {/* en diciembre, nieve acumulada sobre la línea */}
+          <SnowCap bumps={20} height={16} seed={3} span={0.5} className="inset-x-0" />
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[#8a8a92] max-md:flex-col">
             <span>2025 - 2026 Radiant Shadows</span>
             <nav aria-label="Legales" className="flex items-center gap-2.5 text-[#a5a5ad]">

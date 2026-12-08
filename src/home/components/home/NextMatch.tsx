@@ -5,6 +5,7 @@ import { useContent } from '../../lib/useContent'
 import { useNow } from '../../../shared/lib/hooks'
 import { Reveal } from '../ui/Reveal'
 import { ActionButton } from '../../../shared/ui/ActionButton'
+import { SnowCap } from '../xmas/SnowCap'
 
 /** Franja con el próximo partido y una cuenta regresiva en vivo (sale de los eventos del calendario) */
 export function NextMatch() {
@@ -21,7 +22,8 @@ export function NextMatch() {
   ]
 
   return (
-    <Reveal label="Próximo partido" className="mx-16 max-lg:mx-10 max-md:mx-4">
+    <Reveal label="Próximo partido" className="relative mx-16 max-lg:mx-10 max-md:mx-4">
+      <SnowCap bumps={10} height={26} seed={11} span={0.45} className="inset-x-4" />
       <div className="relative flex items-center justify-between gap-10 overflow-hidden rounded-3xl border border-violet-hi/30 bg-[linear-gradient(110deg,rgb(122_40_226/0.35),rgb(0_0_16/0.65)_60%)] px-12 py-10 backdrop-blur-md max-lg:flex-col max-lg:items-start max-md:items-center max-md:px-6 max-md:py-8 max-md:text-center">
         <div>
           <p className="font-display text-[15px] tracking-[0.3em] text-lilac">PRÓXIMO PARTIDO</p>

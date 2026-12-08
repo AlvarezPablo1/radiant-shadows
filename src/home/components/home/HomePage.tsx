@@ -10,6 +10,7 @@ import { JoinCta } from './JoinCta'
 import { NextMatch } from './NextMatch'
 import { RosterPreview } from './RosterPreview'
 import { TryoutsBanner } from './TryoutsBanner'
+import { SnowCap } from '../xmas/SnowCap'
 
 /** Home: héroe con botones y sponsors y, al bajar, próximo partido (si hay), tryouts (mientras estén abiertos), roster, logros, quiénes somos, redes y contacto */
 export function HomePage({ page, ready, onContact, team }: { page: Page; ready: boolean; onContact: () => void; team?: Team }) {
@@ -23,7 +24,11 @@ export function HomePage({ page, ready, onContact, team }: { page: Page; ready: 
         actions={
           <div className="flex w-full flex-col items-center">
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <ActionButton href="/equipo/masculino">CONOCÉ AL EQUIPO</ActionButton>
+              <ActionButton href="/equipo/masculino" className="relative">
+                {/* en diciembre, nieve arriba del botón */}
+                <SnowCap bumps={5} height={18} seed={41} span={0.75} align="center" className="inset-x-6" />
+                CONOCÉ AL EQUIPO
+              </ActionButton>
               <ActionButton href="/calendario" variant="ghost">
                 VER CALENDARIO
               </ActionButton>

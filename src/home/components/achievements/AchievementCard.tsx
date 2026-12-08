@@ -1,12 +1,14 @@
 import { placeColor, type Achievement } from '../../../shared/content/achievements'
 import { Reveal } from '../ui/Reveal'
+import { SnowCap } from '../xmas/SnowCap'
 
 /** Un logro: el puesto bien grande con su color (oro, plata, bronce) y el torneo, el equipo y quién lo organizó */
 export function AchievementCard({ achievement }: { achievement: Achievement }) {
   const { place, result, tournament, organizer, team, when } = achievement
   const color = placeColor(place)
   return (
-    <Reveal as="div" className="h-full">
+    <Reveal as="div" className="relative h-full">
+      <SnowCap bumps={7} height={24} span={0.5} align={place % 2 ? 'left' : 'right'} seed={place * 5 + tournament.length} className="inset-x-4" />
       <article
         style={{ borderColor: `${color}55` }}
         className="relative flex h-full items-center gap-8 overflow-hidden rounded-3xl border bg-[linear-gradient(120deg,rgb(122_40_226/0.28),rgb(0_0_16/0.65)_65%)] p-9 backdrop-blur-md max-md:flex-col max-md:gap-4 max-md:p-7 max-md:text-center"
