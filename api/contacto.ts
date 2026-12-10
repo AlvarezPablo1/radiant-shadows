@@ -9,7 +9,7 @@ import { contactEmail } from '../server/emails/contact.js'
 const TO = process.env.CONTACT_TO ?? 'radiantshadowscontacto@gmail.com'
 // sin dominio propio Resend sólo deja enviar desde su dirección de prueba
 const FROM = process.env.CONTACT_FROM ?? 'Radiant Shadows <onboarding@resend.dev>'
-const EMAIL_ASSET_ORIGIN = 'https://radiantshadows.vercel.app'
+const EMAIL_ASSET_ORIGIN = 'https://radiantshadows.com.ar'
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 interface Message {
