@@ -61,6 +61,8 @@ export const SITE: Record<string, string> = {
   'PRÓXIMO PARTIDO': 'NEXT MATCH',
   'Roster masculino': "Men's roster",
   'NUESTROS DRAGONES': 'OUR DRAGONS',
+  'Roster Game Changers': 'Game Changers roster',
+  'NUESTRAS DRAGONAS': 'OUR DRAGONESSES',
   'VER EQUIPO COMPLETO': 'SEE THE FULL TEAM',
   'Logros destacados': 'Top achievements',
   'NUESTRO CAMINO': 'OUR JOURNEY',

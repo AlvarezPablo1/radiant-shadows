@@ -13,7 +13,7 @@ import { TryoutsBanner } from './TryoutsBanner'
 import { SnowCap } from '../seasons/xmas/SnowCap'
 import { tr } from '../../../shared/i18n/tr'
 
-/** Home: héroe con botones y sponsors y, al bajar, próximo partido (si hay), tryouts (mientras estén abiertos), roster, logros, quiénes somos, redes y contacto */
+/** Home: héroe con botones y sponsors y, al bajar, próximo partido (si hay), tryouts (mientras estén abiertos), los dos rosters, logros, quiénes somos, redes y contacto */
 export function HomePage({ page, ready, onContact, team }: { page: Page; ready: boolean; onContact: () => void; team?: Team }) {
   return (
     <>
@@ -43,7 +43,8 @@ export function HomePage({ page, ready, onContact, team }: { page: Page; ready: 
         {/* si hay un partido en el calendario, va primero, justo debajo del héroe */}
         <NextMatch />
         <TryoutsBanner onContact={onContact} />
-        <RosterPreview />
+        <RosterPreview team="Masculino" />
+        <RosterPreview team="Game Changers" />
         <AchievementsHighlight />
         <AboutTeaser />
         <FollowBand />
