@@ -20,11 +20,14 @@ const path = (key: CollectionKey) => `content/${key}.json`
  * sin esto, al recargar el admin (o el sitio) justo después de guardar se veía la versión anterior.
  * La web pública igual queda cubierta por la caché corta de /api/content (ver api/content.ts).
  */
-export async function readCollection(key: CollectionKey): Promise<unknown[] | null> {
-  const res = await fetch(`${storeUrl()}/${path(key)}?v=${Date.now()}`, { cache: 'no-store' })
+export const readCollection = (key: CollectionKey) => readJson<unknown[]>(path(key))
+
+/** Un JSON del almacenamiento, o null si no existe */
+export async function readJson<T>(file: string): Promise<T | null> {
+  const res = await fetch(`${storeUrl()}/${file}?v=${Date.now()}`, { cache: 'no-store' })
   if (res.status === 404) return null
-  if (!res.ok) throw new Error(`No se pudo leer ${key}: ${res.status}`)
-  return (await res.json()) as unknown[]
+  if (!res.ok) throw new Error(`No se pudo leer ${file}: ${res.status}`)
+  return (await res.json()) as T
 }
 
 /** Todas las secciones guardadas (las que nunca se guardaron no aparecen) */
@@ -33,8 +36,10 @@ export async function readAll() {
   return Object.fromEntries(entries.filter(([, v]) => v !== null))
 }
 
-export async function writeCollection(key: CollectionKey, items: unknown[]) {
-  await put(path(key), JSON.stringify(items), {
+export const writeCollection = (key: CollectionKey, items: unknown[]) => writeJson(path(key), items)
+
+export async function writeJson(file: string, value: unknown) {
+  await put(file, JSON.stringify(value), {
     access: 'public',
     addRandomSuffix: false,
     allowOverwrite: true,

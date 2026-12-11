@@ -1,6 +1,9 @@
 import { requireSession } from '../../server/auth.js'
 import { writeCollection } from '../../server/content.js'
+import { waitUntil } from '@vercel/functions'
 import { isCollectionKey } from '../../src/shared/content/collections.js'
+import { textsOf } from '../../src/shared/content/translatable.js'
+import { translateMissing } from '../../server/translate.js'
 
 const MAX_BYTES = 500_000
 
@@ -26,6 +29,8 @@ export async function PUT(request: Request) {
 
   try {
     await writeCollection(key, items)
+    // lo nuevo se traduce al inglés con la IA después de responder (si falla, el guardado ya quedó hecho)
+    waitUntil(translateMissing(textsOf(key, items)).catch((e) => console.error('No se pudo traducir', e)))
     return Response.json({ ok: true })
   } catch (e) {
     console.error(e)

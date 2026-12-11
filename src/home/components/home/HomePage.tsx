@@ -11,6 +11,7 @@ import { NextMatch } from './NextMatch'
 import { RosterPreview } from './RosterPreview'
 import { TryoutsBanner } from './TryoutsBanner'
 import { SnowCap } from '../seasons/xmas/SnowCap'
+import { tr } from '../../../shared/i18n/tr'
 
 /** Home: héroe con botones y sponsors y, al bajar, próximo partido (si hay), tryouts (mientras estén abiertos), roster, logros, quiénes somos, redes y contacto */
 export function HomePage({ page, ready, onContact, team }: { page: Page; ready: boolean; onContact: () => void; team?: Team }) {
@@ -27,10 +28,10 @@ export function HomePage({ page, ready, onContact, team }: { page: Page; ready: 
               <ActionButton href="/equipo/masculino" className="relative">
                 {/* en diciembre, nieve arriba del botón */}
                 <SnowCap bumps={5} height={18} seed={41} span={0.75} align="left" className="inset-x-4" />
-                CONOCÉ AL EQUIPO
+                {tr('CONOCÉ AL EQUIPO')}
               </ActionButton>
               <ActionButton href="/calendario" variant="ghost">
-                VER CALENDARIO
+                {tr('VER CALENDARIO')}
               </ActionButton>
             </div>
             {/* los sponsors, chicos, debajo de los botones */}

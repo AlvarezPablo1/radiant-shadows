@@ -5,6 +5,10 @@ import { createRoot } from 'react-dom/client'
 import { HomeApp } from './HomeApp'
 import { ContentProvider } from './lib/content'
 import './home.css'
+import { initLang } from '../shared/i18n/lang'
+
+// el idioma que eligió la persona la vez anterior (si no eligió, español)
+initLang()
 
 createRoot(document.getElementById('app')!).render(
   <StrictMode>

@@ -4,6 +4,7 @@ import { useInView } from '../../../shared/lib/hooks'
 import type { Page } from '../../types'
 import { PageHeader } from '../ui/PageHeader'
 import { PillarIcon } from './PillarIcon'
+import { tr } from '../../../shared/i18n/tr'
 
 /** "Quiénes somos": párrafo de presentación, tres pilares en columnas y cierre con "El fuego sigue" */
 export function AboutPage({ page, ready }: { page: Page; ready: boolean }) {
@@ -39,9 +40,9 @@ function PillarCard({ pillar, delay }: { pillar: Pillar; delay: number }) {
         <PillarIcon id={pillar.id} className="size-7" />
       </span>
       <h2 className="mt-6 font-brand-title text-[22px] text-white">
-        {pillar.title.toUpperCase()}
+        {tr(pillar.title).toUpperCase()}
       </h2>
-      <p className="mt-3 text-[16px] leading-[1.6] text-body">{pillar.text}</p>
+      <p className="mt-3 text-[16px] leading-[1.6] text-body">{tr(pillar.text)}</p>
     </li>
   )
 }
@@ -52,7 +53,7 @@ function Closing() {
   return (
     <section
       ref={ref}
-      aria-label="El fuego sigue"
+      aria-label={tr('El fuego sigue')}
       className={cx(
         'mt-28 px-4 text-center max-md:mt-20',
         'transition-[opacity,translate] duration-700 ease-out-soft',
@@ -60,10 +61,10 @@ function Closing() {
       )}
     >
       <p className="mx-auto max-w-150 text-[18px] leading-[1.6] font-medium text-white [text-shadow:0_2px_14px_var(--color-night)] max-md:text-base">
-        {ABOUT_CLOSING}
+        {tr(ABOUT_CLOSING)}
       </p>
       <p className="mt-8 font-brand-title text-[clamp(35px,5.5vw,82px)] text-white">
-        EL FUEGO <span className="text-lilac">SIGUE</span>
+        {tr('EL FUEGO')} <span className="text-lilac">{tr('SIGUE')}</span>
       </p>
       <p className="mt-4 inline-block -rotate-3 font-script text-[clamp(18px,2vw,26px)] text-ember">#SomosDRAGONES</p>
     </section>

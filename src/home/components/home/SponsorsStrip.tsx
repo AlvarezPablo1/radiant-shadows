@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Sponsor } from '../../../shared/content/sponsors'
 import { useContent } from '../../lib/useContent'
+import { tr } from '../../../shared/i18n/tr'
 
 /** a partir de cuántos sponsors el renglón pasa a ser un carrusel que se mueve solo */
 const SLIDE_FROM = 5
@@ -47,7 +48,7 @@ export function SponsorsStrip() {
 
   return (
     <div aria-label="Sponsors" className="mt-12 flex w-full flex-col items-center gap-3 [--logo:44px] max-md:mt-9 max-md:[--logo:36px]">
-      <p className="font-display text-[13px] tracking-[0.35em] text-muted">NOS ACOMPAÑAN</p>
+      <p className="font-display text-[13px] tracking-[0.35em] text-muted">{tr('NOS ACOMPAÑAN')}</p>
       {slide ? (
         <div className="group w-[min(100%,640px)] overflow-hidden mask-x-from-85% mask-x-to-100% motion-reduce:overflow-x-auto">
           <ul className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none" style={{ animationDuration: `${sponsors.length * 5}s` }}>

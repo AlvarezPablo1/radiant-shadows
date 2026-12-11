@@ -8,6 +8,8 @@ interface Props {
   onClick?: () => void
   variant?: 'primary' | 'ghost'
   className?: string
+  /** sólo para el botón (sin href): apagado mientras no se puede usar */
+  disabled?: boolean
 }
 
 const styles = {
@@ -16,10 +18,11 @@ const styles = {
 }
 
 /** Botón grande redondeado de las secciones de la home */
-export function ActionButton({ children, href, onClick, variant = 'primary', className }: Props) {
+export function ActionButton({ children, href, onClick, variant = 'primary', className, disabled }: Props) {
   const cls = cx(
     'inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-7 pt-3 pb-2.5 font-display text-[20px] tracking-[0.1em] transition-[background-color,border-color,color,box-shadow,filter,translate] duration-200 hover:-translate-y-0.5',
     styles[variant],
+    'disabled:pointer-events-none disabled:opacity-45',
     className,
   )
   const arrow = (
@@ -33,7 +36,7 @@ export function ActionButton({ children, href, onClick, variant = 'primary', cla
       {arrow}
     </a>
   ) : (
-    <button type="button" onClick={onClick} className={cls}>
+    <button type="button" onClick={onClick} disabled={disabled} className={cls}>
       {children}
       {arrow}
     </button>

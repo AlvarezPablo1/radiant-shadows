@@ -8,6 +8,7 @@ import { ActionButton } from '../../../shared/ui/ActionButton'
 import { SnowCap } from '../seasons/xmas/SnowCap'
 import { Cobweb } from '../seasons/halloween/Cobweb'
 import { PeekBunny } from '../seasons/easter/PeekBunny'
+import { pick, tr } from '../../../shared/i18n/tr'
 
 /** Franja con el próximo partido y una cuenta regresiva en vivo (sale de los eventos del calendario) */
 export function NextMatch() {
@@ -17,10 +18,10 @@ export function NextMatch() {
   const color = EVENT_TYPES[next.type].color
   const left = Math.max(0, eventStart(next).getTime() - now)
   const parts: [number, string][] = [
-    [Math.floor(left / 86_400_000), 'días'],
-    [Math.floor(left / 3_600_000) % 24, 'horas'],
+    [Math.floor(left / 86_400_000), tr('días')],
+    [Math.floor(left / 3_600_000) % 24, tr('horas')],
     [Math.floor(left / 60_000) % 60, 'min'],
-    [Math.floor(left / 1000) % 60, 'seg'],
+    [Math.floor(left / 1000) % 60, tr('seg')],
   ]
 
   return (
@@ -30,7 +31,7 @@ export function NextMatch() {
       <PeekBunny className="left-12" />
       <div className="relative flex items-center justify-between gap-10 overflow-hidden rounded-3xl border border-violet-hi/30 bg-[linear-gradient(110deg,rgb(122_40_226/0.35),rgb(0_0_16/0.65)_60%)] px-12 py-10 backdrop-blur-md max-lg:flex-col max-lg:items-start max-md:items-center max-md:px-6 max-md:py-8 max-md:text-center">
         <div>
-          <p className="font-display text-[15px] tracking-[0.3em] text-lilac">PRÓXIMO PARTIDO</p>
+          <p className="font-display text-[15px] tracking-[0.3em] text-lilac">{tr('PRÓXIMO PARTIDO')}</p>
           <p className="mt-2 font-brand-title text-[clamp(20px,2.2vw,33px)] text-white">
             {next.opponent ? (
               <>
@@ -42,13 +43,13 @@ export function NextMatch() {
           </p>
           <p className="mt-3 text-[15px] text-body">
             <span style={{ color }} className="font-semibold">
-              {EVENT_TYPES[next.type].label}
+              {tr(EVENT_TYPES[next.type].label)}
             </span>
             {next.team && ` · ${next.team}`}
             {next.opponent && ` · ${next.title}`}
             <br />
             {dayLabel(next.date)}
-            {next.time && ` · ${next.time} hs (ARG)`}
+            {next.time && ` · ${next.time} ${pick('hs (ARG)', '(Argentina time)')}`}
           </p>
         </div>
 
@@ -62,7 +63,7 @@ export function NextMatch() {
             ))}
           </ol>
           <ActionButton href="/calendario" variant="ghost">
-            VER CALENDARIO
+            {tr('VER CALENDARIO')}
           </ActionButton>
         </div>
       </div>

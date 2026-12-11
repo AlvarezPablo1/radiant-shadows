@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { tr } from '../i18n/tr'
 
 /** Brasas con posiciones y tiempos al azar, calculadas una sola vez al cargar */
 const EMBERS = Array.from({ length: 34 }, () => ({
@@ -88,7 +89,7 @@ export function Background({ year, snow }: { year: number; snow?: boolean }) {
         aria-hidden="true"
         className="pointer-events-none fixed top-1/2 right-7.5 z-3 -translate-y-1/2 font-display text-[13px] tracking-[0.4em] whitespace-nowrap text-lilac/40 [writing-mode:vertical-rl] max-md:hidden"
       >
-        RADIANT SHADOWS · VALORANT · TEMPORADA {year}
+        RADIANT SHADOWS · VALORANT · {tr('TEMPORADA')} {year}
       </div>
     </>
   )

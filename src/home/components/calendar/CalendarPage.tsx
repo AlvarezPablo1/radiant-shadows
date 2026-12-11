@@ -10,6 +10,7 @@ import { PageHeader } from '../ui/PageHeader'
 import { DayEvents } from '../../../shared/calendar/DayEvents'
 import { MonthGrid } from '../../../shared/calendar/MonthGrid'
 import { UpcomingMatches } from '../../../shared/calendar/UpcomingEvents'
+import { tr } from '../../../shared/i18n/tr'
 
 /** Calendario mensual con los eventos de data/events.ts (al tocar un día se ve su detalle) y debajo los próximos partidos */
 export function CalendarPage({ page, ready }: { page: Page; ready: boolean }) {
@@ -50,7 +51,7 @@ export function CalendarPage({ page, ready }: { page: Page; ready: boolean }) {
 
       <section
         ref={calendar}
-        aria-label="Calendario de eventos"
+        aria-label={tr('Calendario de eventos')}
         className={cx(
           'mx-16 mt-12 grid scroll-mt-[calc(var(--header-h)+16px)] grid-cols-[minmax(0,1fr)_340px] gap-8 rounded-3xl border border-violet-hi/25 bg-[linear-gradient(to_bottom,rgb(122_40_226/0.18),rgb(0_0_16/0.6))] p-8 backdrop-blur-md',
           'max-lg:mx-10 max-lg:grid-cols-1 max-md:mx-3 max-md:mt-8 max-md:p-4',
@@ -62,12 +63,12 @@ export function CalendarPage({ page, ready }: { page: Page; ready: boolean }) {
             <h2 className="font-display text-[40px] leading-none tracking-[0.03em] text-white max-md:text-[30px]">{monthLabel(month).toUpperCase()}</h2>
             <div className="flex items-center gap-2">
               <button type="button" onClick={goToday} className={navBtn + ' px-4'}>
-                HOY
+                {tr('HOY')}
               </button>
-              <button type="button" aria-label="Mes anterior" onClick={() => setMonth((m) => addMonths(m, -1))} className={navBtn + ' w-10'}>
+              <button type="button" aria-label={tr('Mes anterior')} onClick={() => setMonth((m) => addMonths(m, -1))} className={navBtn + ' w-10'}>
                 <Arrow className="rotate-180" />
               </button>
-              <button type="button" aria-label="Mes siguiente" onClick={() => setMonth((m) => addMonths(m, 1))} className={navBtn + ' w-10'}>
+              <button type="button" aria-label={tr('Mes siguiente')} onClick={() => setMonth((m) => addMonths(m, 1))} className={navBtn + ' w-10'}>
                 <Arrow />
               </button>
             </div>
@@ -102,7 +103,7 @@ function Legend() {
       {Object.values(EVENT_TYPES).map((t) => (
         <li key={t.label} className="flex items-center gap-2">
           <i style={{ background: t.color }} className="size-2.5 rounded-full" />
-          {t.label}
+          {tr(t.label)}
         </li>
       ))}
     </ul>

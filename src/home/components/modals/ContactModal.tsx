@@ -4,6 +4,7 @@ import { cx } from '../../../shared/lib/cx'
 import { Kicker } from '../../../shared/ui/Kicker'
 import { Modal } from '../../../shared/ui/Modal'
 import { Select } from '../../../shared/ui/Select'
+import { tr } from '../../../shared/i18n/tr'
 
 interface Props {
   open: boolean
@@ -38,7 +39,7 @@ export function ContactModal({ open, onClose, onPrivacy }: Props) {
       setChecked(true)
       const bad = form.querySelector<HTMLInputElement>(':invalid')
       bad?.focus()
-      const text = bad?.type === 'email' && bad.value ? 'Revisá el mail, parece que le falta algo.' : 'Completá los campos marcados.'
+      const text = bad?.type === 'email' && bad.value ? tr('Revisá el mail, parece que le falta algo.') : tr('Completá los campos marcados.')
       setStatus({ text, kind: 'error' })
       return
     }
@@ -55,9 +56,9 @@ export function ContactModal({ open, onClose, onPrivacy }: Props) {
       setSubject('')
       setConsent(false)
       setChecked(false)
-      setStatus({ text: '¡Gracias! Recibimos tu mensaje y te vamos a responder pronto.', kind: 'ok' })
+      setStatus({ text: tr('¡Gracias! Recibimos tu mensaje y te vamos a responder pronto.'), kind: 'ok' })
     } catch {
-      setStatus({ text: 'No pudimos enviar el mensaje. Probá de nuevo en un rato.', kind: 'error' })
+      setStatus({ text: tr('No pudimos enviar el mensaje. Probá de nuevo en un rato.'), kind: 'error' })
     } finally {
       setSending(false)
     }
@@ -71,29 +72,29 @@ export function ContactModal({ open, onClose, onPrivacy }: Props) {
 
   return (
     <Modal open={open} onClose={close} labelledBy="contact-title">
-      <form noValidate onSubmit={submit} aria-label="Formulario de contacto" className="flex flex-col gap-3.5">
-        <Kicker>Hablemos</Kicker>
-        <p className="-mt-1 mb-1.5 text-[15px] text-muted">Dejanos tus datos y te respondemos por mail.</p>
+      <form noValidate onSubmit={submit} aria-label={tr('Formulario de contacto')} className="flex flex-col gap-3.5">
+        <Kicker>{tr('Hablemos')}</Kicker>
+        <p className="-mt-1 mb-1.5 text-[15px] text-muted">{tr('Dejanos tus datos y te respondemos por mail.')}</p>
 
-        <Field label="Nombre">
+        <Field label={tr('Nombre')}>
           <input name="name" autoComplete="name" required maxLength={80} className={input} />
         </Field>
-        <Field label="Mail">
+        <Field label={tr('Mail')}>
           <input name="email" type="email" autoComplete="email" required maxLength={120} className={input} />
         </Field>
-        <Field label="Motivo">
+        <Field label={tr('Motivo')}>
           <Select
             name="subject"
             required
             invalid={checked}
             value={subject}
             onChange={setSubject}
-            placeholder="Elegí por qué nos escribís"
-            options={CONTACT_SUBJECTS.map((o) => ({ value: o, label: o }))}
+            placeholder={tr('Elegí por qué nos escribís')}
+            options={CONTACT_SUBJECTS.map((o) => ({ value: o, label: tr(o) }))}
           />
         </Field>
-        <Field label="Mensaje" hint="(opcional)">
-          <textarea name="message" rows={4} maxLength={2000} placeholder="Contanos un poco más" className={cx(input, 'h-24 resize-none')} />
+        <Field label={tr('Mensaje')} hint={tr('(opcional)')}>
+          <textarea name="message" rows={4} maxLength={2000} placeholder={tr('Contanos un poco más')} className={cx(input, 'h-24 resize-none')} />
         </Field>
         {/* consentimiento para usar los datos (Ley 25.326): obligatorio */}
         <label className="mt-0.5 flex cursor-pointer items-start gap-2.5 text-[13.5px] leading-snug text-mist">
@@ -107,7 +108,7 @@ export function ContactModal({ open, onClose, onPrivacy }: Props) {
             className="mt-0.5 size-4.5 shrink-0 cursor-pointer accent-violet-hi"
           />
           <span>
-            Leí y acepto la{' '}
+            {tr('Leí y acepto la')}{' '}
             <button
               type="button"
               onClick={() => {
@@ -116,9 +117,9 @@ export function ContactModal({ open, onClose, onPrivacy }: Props) {
               }}
               className="cursor-pointer font-semibold text-lilac underline underline-offset-2 hover:text-white"
             >
-              política de privacidad
+              {tr('política de privacidad')}
             </button>
-            , y que usen mis datos para responder mi consulta.
+            {tr(', y que usen mis datos para responder mi consulta.')}
           </span>
         </label>
         {/* trampa para bots: las personas no lo ven */}
@@ -131,10 +132,10 @@ export function ContactModal({ open, onClose, onPrivacy }: Props) {
           type="submit"
           disabled={sending || !consent}
           aria-busy={sending}
-          title={consent ? undefined : 'Aceptá la política de privacidad para enviar'}
+          title={consent ? undefined : tr('Aceptá la política de privacidad para enviar')}
           className="mt-0.5 cursor-pointer rounded-full bg-cta pt-3.5 pb-2.75 font-display text-2xl tracking-[0.08em] text-white shadow-[0_8px_26px_rgb(122_40_226/0.45)] transition-[filter,translate] duration-150 not-disabled:hover:-translate-y-px not-disabled:hover:brightness-112 disabled:cursor-not-allowed disabled:opacity-45 aria-busy:cursor-wait"
         >
-          {sending ? 'Enviando…' : 'Enviar'}
+          {tr(sending ? 'Enviando…' : 'Enviar')}
         </button>
       </form>
     </Modal>

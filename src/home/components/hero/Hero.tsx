@@ -6,6 +6,7 @@ import type { Page } from '../../types'
 import { Dragon } from './Dragon'
 import { Kicker } from '../../../shared/ui/Kicker'
 import { Soon } from '../ui/Soon'
+import { tr } from '../../../shared/i18n/tr'
 
 interface Props {
   page: Page
@@ -24,7 +25,7 @@ export function Hero({ page, isHome, ready, actions, art, team }: Props) {
     <main className="relative z-2 mx-auto grid min-h-svh max-w-page items-center gap-8 px-16 pt-[calc(var(--header-h)+40px)] pb-30 max-md:min-h-0 max-md:grid-cols-1 max-md:content-start max-md:gap-2 max-md:px-4 max-md:pt-[calc(var(--header-h)+16px)] max-md:pb-8 max-md:text-center grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
       <div className="relative z-1">
         <div className={enter(ready, 'delay-0')}>
-          <Kicker>{page.kicker}</Kicker>
+          <Kicker>{tr(page.kicker)}</Kicker>
         </div>
         <h1
           className={cx(
@@ -44,14 +45,14 @@ export function Hero({ page, isHome, ready, actions, art, team }: Props) {
               <span className="mr-[-0.26em] text-[#9b5cff] [text-shadow:0_0_24px_rgb(142_68_255/0.45)]">SHADOWS</span>
             </>
           ) : (
-            page.title
+            tr(page.title)
           )}
         </h1>
         <div className={enter(ready, 'delay-160')}>
-          <span className="mt-4.5 ml-1.5 inline-block -rotate-5 font-script text-[clamp(20px,2.4vw,30px)] text-ember">{page.script}</span>
+          <span className="mt-4.5 ml-1.5 inline-block -rotate-5 font-script text-[clamp(20px,2.4vw,30px)] text-ember">{tr(page.script)}</span>
         </div>
         <p className={cx('mt-6.5 max-w-130 text-[17px] leading-[1.6] text-body max-md:mx-auto max-md:text-[15px]', enter(ready, 'delay-240'))}>
-          {page.text}
+          {tr(page.text)}
         </p>
         <div className={enter(ready, 'delay-320')}>
           {actions ?? <Soon className="mt-7.5" />}

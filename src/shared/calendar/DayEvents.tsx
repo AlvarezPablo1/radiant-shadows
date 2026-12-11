@@ -1,5 +1,6 @@
 import { DEFAULT_TYPES, styleOf, type CalendarItem, type TypeStyles } from './types'
 import { dayLabel, shortDayLabel } from './dates'
+import { pick, tr } from '../i18n/tr'
 
 interface Props {
   selected: string
@@ -18,16 +19,16 @@ export function DayEvents({ selected, events, upcoming, types = DEFAULT_TYPES, o
   return (
     <aside aria-live="polite" className="flex flex-col gap-4">
       <div>
-        <p className="font-display text-sm tracking-[0.3em] text-lilac">{empty ? 'SIN EVENTOS' : 'EVENTOS DEL DÍA'}</p>
+        <p className="font-display text-sm tracking-[0.3em] text-lilac">{tr(empty ? 'SIN EVENTOS' : 'EVENTOS DEL DÍA')}</p>
         <h2 className="mt-1 font-display text-[34px] leading-none tracking-[0.03em] text-white">{dayLabel(selected).toUpperCase()}</h2>
       </div>
 
       {empty ? (
         <>
-          <p className="text-sm text-muted">No hay nada programado para este día.</p>
+          <p className="text-sm text-muted">{tr('No hay nada programado para este día.')}</p>
           {upcoming.length > 0 && (
             <>
-              <p className="mt-2 font-display text-sm tracking-[0.3em] text-lilac">PRÓXIMOS</p>
+              <p className="mt-2 font-display text-sm tracking-[0.3em] text-lilac">{tr('PRÓXIMOS')}</p>
               <ul className="flex flex-col gap-3">
                 {upcoming.map((e) => (
                   <EventCard key={e.date + e.title} event={e} showDate types={types} />
@@ -67,12 +68,12 @@ function EventCard({ event, showDate, types, onEdit }: { event: CalendarItem; sh
     >
       <div className="flex items-center justify-between gap-3 text-xs">
         <span style={{ color: type.color }} className="font-display text-[15px] tracking-[0.16em]">
-          {type.label.toUpperCase()}
+          {tr(type.label).toUpperCase()}
           {event.team && <span className="text-muted"> · {event.team.toUpperCase()}</span>}
         </span>
         <span className="font-semibold text-fg">
           {showDate && <span className="text-muted">{shortDayLabel(event.date)} · </span>}
-          {event.time ? `${event.time} hs` : 'Todo el día'}
+          {event.time ? `${event.time}${pick(' hs', '')}` : tr('Todo el día')}
         </span>
       </div>
       <p className={'mt-1.5 text-[16px] font-semibold text-white' + (event.done ? ' line-through decoration-2' : '')}>{event.title}</p>
@@ -85,7 +86,7 @@ function EventCard({ event, showDate, types, onEdit }: { event: CalendarItem; sh
           rel="noopener noreferrer"
           className="mt-2.5 inline-flex items-center gap-1.5 text-sm font-semibold text-lilac transition-colors hover:text-white"
         >
-          Ver más
+          {tr('Ver más')}
           <svg viewBox="0 0 24 24" aria-hidden="true" className="size-3.5 fill-none stroke-current stroke-[2.5]">
             <path d="M7 17 17 7M8 7h9v9" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

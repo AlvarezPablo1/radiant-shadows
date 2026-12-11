@@ -3,6 +3,7 @@ import { cx } from '../../../shared/lib/cx'
 import { Reveal } from '../ui/Reveal'
 import { NewsAction } from './NewsAction'
 import { NewsVisual } from './NewsVisual'
+import { tr } from '../../../shared/i18n/tr'
 
 interface Props {
   item: NewsItem
@@ -48,7 +49,7 @@ export function NewsCard({ item, variant = 'card', stretch, onContact }: Props) 
         <div className={cx('flex flex-col', variant === 'banner' ? 'flex-1 justify-center p-10 max-md:p-6' : variant === 'hero' ? 'flex-1 p-8 max-md:p-6' : stretch ? 'flex-1 p-6 lg:flex-none' : 'flex-1 p-6')}>
           <p className="flex items-center gap-2 text-xs">
             <span style={{ color: cat.color, borderColor: `${cat.color}66` }} className="rounded-full border px-2.5 pt-1 pb-0.5 font-display text-[14px] tracking-[0.16em]">
-              {cat.label.toUpperCase()}
+              {tr(cat.label).toUpperCase()}
             </span>
             {item.date && <span className="text-muted">{item.date}</span>}
           </p>

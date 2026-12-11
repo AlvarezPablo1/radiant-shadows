@@ -10,3 +10,13 @@ export async function loadContent(): Promise<Content> {
     return DEFAULT_CONTENT
   }
 }
+
+/** Las traducciones al inglés del contenido (texto en español → inglés). Sin conexión o sin API, ninguna. */
+export async function loadTranslations(): Promise<Record<string, string>> {
+  try {
+    const r = await fetch('/api/translations')
+    return r.ok ? ((await r.json()) as Record<string, string>) : {}
+  } catch {
+    return {}
+  }
+}

@@ -1,6 +1,7 @@
 import { DEFAULT_TYPES, styleOf, type CalendarItem, type TypeStyles } from './types'
 import { WEEKDAYS, monthWeeks, todayKey } from './dates'
 import { cx } from '../lib/cx'
+import { pick, tr } from '../i18n/tr'
 
 interface Props {
   month: Date
@@ -16,11 +17,11 @@ interface Props {
 export function MonthGrid({ month, byDay, selected, onSelect, types = DEFAULT_TYPES }: Props) {
   const today = todayKey()
   return (
-    <div role="grid" aria-label="Calendario" className="flex flex-col gap-1.5 max-md:gap-1">
+    <div role="grid" aria-label={tr('Calendario')} className="flex flex-col gap-1.5 max-md:gap-1">
       <div role="row" className="grid grid-cols-[repeat(7,minmax(0,1fr))] gap-1.5 max-md:gap-1">
         {WEEKDAYS.map((d) => (
           <span key={d} role="columnheader" className="pb-2 text-center font-display text-[15px] tracking-[0.18em] text-muted max-md:text-[12px] max-md:tracking-[0.08em]">
-            {d.toUpperCase()}
+            {tr(d).toUpperCase()}
           </span>
         ))}
       </div>
@@ -37,7 +38,7 @@ export function MonthGrid({ month, byDay, selected, onSelect, types = DEFAULT_TY
                 type="button"
                 role="gridcell"
                 aria-selected={isSelected}
-                aria-label={`${date.getDate()}${events.length ? `, ${events.length} evento${events.length > 1 ? 's' : ''}` : ''}`}
+                aria-label={`${date.getDate()}${events.length ? `, ${events.length} ${pick('evento', 'event')}${events.length > 1 ? 's' : ''}` : ''}`}
                 onClick={() => onSelect(key)}
                 className={cx(
                   'flex min-h-28 min-w-0 cursor-pointer flex-col gap-1.5 rounded-xl border p-2 text-left transition-colors duration-150 max-md:min-h-14 max-md:items-center max-md:p-1.5',

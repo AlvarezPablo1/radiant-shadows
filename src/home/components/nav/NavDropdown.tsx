@@ -4,6 +4,7 @@ import { useEscape } from '../../../shared/lib/hooks'
 import type { Page } from '../../types'
 import { Chevron } from '../../../shared/ui/Chevron'
 import { navLink, navLinkActive } from './navStyles'
+import { tr } from '../../../shared/i18n/tr'
 
 interface Props {
   section: Page
@@ -38,7 +39,7 @@ export function NavDropdown({ section, page, active }: Props) {
         onClick={(e) => setOpen((o) => (e.nativeEvent as PointerEvent).pointerType === 'mouse' || !o)}
         className={cx(navLink, 'inline-flex cursor-pointer items-center gap-2', active && navLinkActive)}
       >
-        {section.label}
+        {tr(section.label)}
         <Chevron open={open} />
       </button>
 
@@ -61,7 +62,7 @@ export function NavDropdown({ section, page, active }: Props) {
               c === page ? 'text-lilac' : 'text-mist',
             )}
           >
-            {c.label}
+            {tr(c.label)}
           </a>
         ))}
       </div>

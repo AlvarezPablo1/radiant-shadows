@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { NEW_YEAR } from '../../../lib/season'
 import { CELEBRATE_ON_ENTRY } from './Confetti'
+import { pick } from '../../../../shared/i18n/tr'
 
 const RISE = 700 // el cohete sube
 const FORM = 900 // las chispas viajan hasta formar las letras
@@ -68,7 +69,7 @@ export function NewYearBurst({ ready }: { ready: boolean }) {
     // que no quede "de imprenta": se saltean algunos puntos, se corren un poco, el texto se curva en arco y queda apenas inclinado
     // (en letras chicas, menos desorden: si no, no se leen)
     const loose = Math.min(1, size / 54)
-    const pts = textPoints(mobile ? ['¡FELIZ', `${NEW_YEAR}!`] : [`¡FELIZ ${NEW_YEAR}!`], size, step).filter(() => Math.random() > 0.3 * loose)
+    const pts = textPoints(mobile ? [pick('¡FELIZ', 'HAPPY'), `${NEW_YEAR}!`] : [`${pick('¡FELIZ', 'HAPPY')} ${NEW_YEAR}!`], size, step).filter(() => Math.random() > 0.3 * loose)
     const half = Math.max(1, ...pts.map(([x]) => Math.abs(x)))
     const tilt = (-3 * Math.PI) / 180
     const dots: Dot[] = pts.map(([x0, y0]) => {
@@ -199,7 +200,7 @@ export function NewYearBurst({ ready }: { ready: boolean }) {
     <>
       <canvas ref={ref} aria-hidden="true" className="pointer-events-none fixed inset-0 z-30 size-full" />
       <p role="status" className="sr-only">
-        ¡Felices {NEW_YEAR}!
+        {pick('¡Felices', 'Happy')} {NEW_YEAR}!
       </p>
     </>
   )

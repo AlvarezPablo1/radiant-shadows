@@ -8,6 +8,7 @@ import { EasterGrass } from '../seasons/easter/EasterGrass'
 import { ToastRow } from '../seasons/newyear/Toast'
 import { FlagLine } from '../seasons/patria/FlagLine'
 import { HiddenTreat } from '../seasons/hunt/HiddenTreat'
+import { tr } from '../../../shared/i18n/tr'
 
 /** Pie de página en una sola línea: años y legales a la izquierda, redes a la derecha */
 export function Footer({ onLegal, home }: { onLegal: (doc: LegalDoc) => void; home?: boolean }) {
@@ -30,26 +31,26 @@ export function Footer({ onLegal, home }: { onLegal: (doc: LegalDoc) => void; ho
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[#8a8a92] max-md:flex-col">
             {/* el año de cierre es siempre el actual */}
             <span>2025 - {new Date().getFullYear()} Radiant Shadows</span>
-            <nav aria-label="Legales" className="flex items-center gap-2.5 text-[#a5a5ad]">
+            <nav aria-label={tr('Legales')} className="flex items-center gap-2.5 text-[#a5a5ad]">
               {LEGAL_DOCS.map((d, i) => (
                 <Fragment key={d.id}>
                   {i > 0 && <span aria-hidden="true">·</span>}
                   <button type="button" onClick={() => onLegal(d)} className="cursor-pointer transition-colors duration-150 hover:text-white">
-                    {d.label}
+                    {tr(d.label)}
                   </button>
                 </Fragment>
               ))}
             </nav>
           </div>
 
-          <ul aria-label="Redes sociales" className="flex items-center gap-2">
+          <ul aria-label={tr('Redes sociales')} className="flex items-center gap-2">
             {SOCIALS.map((s) => (
               <li key={s.name}>
                 <a
                   href={s.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${s.name}: ${s.handle} (se abre en otra pestaña)`}
+                  aria-label={`${s.name}: ${s.handle} ${tr('(se abre en otra pestaña)')}`}
                   title={s.name}
                   className="grid size-10 place-items-center rounded-full border border-white/8 bg-white/3 text-[#c8c8ce] transition-colors duration-150 hover:border-white/20 hover:bg-white/8 hover:text-white"
                 >

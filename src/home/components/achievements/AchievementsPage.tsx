@@ -2,6 +2,7 @@ import { useContent } from '../../lib/useContent'
 import type { Page } from '../../types'
 import { PageHeader } from '../ui/PageHeader'
 import { AchievementCard } from './AchievementCard'
+import { tr } from '../../../shared/i18n/tr'
 
 /** "Logros": un casillero por resultado, del más destacado al menos */
 export function AchievementsPage({ page, ready }: { page: Page; ready: boolean }) {
@@ -16,7 +17,7 @@ export function AchievementsPage({ page, ready }: { page: Page; ready: boolean }
           </li>
         ))}
       </ul>
-      <p className="mt-12 px-4 text-center font-script text-[clamp(18px,2vw,24px)] text-ember">y vamos por más…</p>
+      <p className="mt-12 px-4 text-center font-script text-[clamp(18px,2vw,24px)] text-ember">{tr('y vamos por más…')}</p>
     </main>
   )
 }

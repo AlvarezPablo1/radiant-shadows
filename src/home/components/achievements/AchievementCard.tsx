@@ -3,6 +3,7 @@ import { Reveal } from '../ui/Reveal'
 import { SnowCap } from '../seasons/xmas/SnowCap'
 import { Cobweb } from '../seasons/halloween/Cobweb'
 import { PeekBunny } from '../seasons/easter/PeekBunny'
+import { tr } from '../../../shared/i18n/tr'
 
 /** Un logro: el puesto bien grande con su color (oro, plata, bronce) y el torneo, el equipo y quién lo organizó */
 export function AchievementCard({ achievement }: { achievement: Achievement }) {
@@ -36,7 +37,7 @@ export function AchievementCard({ achievement }: { achievement: Achievement }) {
           </h2>
           <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-body max-md:justify-center">
             <span className="rounded-full bg-violet/30 px-3 pt-1 pb-0.5 font-display text-[15px] tracking-[0.12em] text-lilac">{team.toUpperCase()}</span>
-            {organizer && <span>Organizado por {organizer}</span>}
+            {organizer && <span>{tr('Organizado por')} {organizer}</span>}
             {when && <span className="text-muted">· {when}</span>}
           </p>
         </div>

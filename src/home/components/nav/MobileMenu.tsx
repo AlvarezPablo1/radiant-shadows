@@ -4,6 +4,8 @@ import { CONTACT_PATH, isActive } from '../../lib/route'
 import type { Page } from '../../types'
 import { Chevron } from '../../../shared/ui/Chevron'
 import { ContactDecor } from '../seasons/ContactDecor'
+import { LangToggle } from './LangToggle'
+import { tr } from '../../../shared/i18n/tr'
 
 interface Props {
   sections: Page[]
@@ -23,7 +25,7 @@ export function MobileMenu({ sections, page, onContact }: Props) {
       id="menu"
       className="fixed inset-0 z-19 hidden flex-col overflow-y-auto overscroll-contain bg-night px-8 pt-[calc(var(--header-h)+16px)] pb-[calc(32px+env(safe-area-inset-bottom,0px))] max-md:flex"
     >
-      <nav aria-label="Menú" className="my-auto flex flex-col gap-1">
+      <nav aria-label={tr('Menú')} className="my-auto flex flex-col gap-1">
         {sections.map((s, i) => {
           if (s.children) return <MenuGroup key={s.path} section={s} page={page} index={i} />
           if (s.path === CONTACT_PATH) {
@@ -41,16 +43,17 @@ export function MobileMenu({ sections, page, onContact }: Props) {
               >
                 {/* en diciembre, envuelto como un regalo; en año nuevo, dorado (como en el nav de compu) */}
                 <ContactDecor at="20%" />
-                {s.label}
+                {tr(s.label)}
               </a>
             )
           }
           return (
             <a key={s.path} href={s.path} style={delay(i)} className={cx(item, 'border-b border-violet-hi/15', s === page ? 'text-lilac' : 'text-mist')}>
-              {s.label}
+              {tr(s.label)}
             </a>
           )
         })}
+        <LangToggle large className="mt-6 animate-menu-in self-center" />
       </nav>
     </div>
   )
@@ -68,14 +71,14 @@ function MenuGroup({ section, page, index }: { section: Page; page: Page; index:
         style={delay(index)}
         className={cx(item, 'flex w-full cursor-pointer items-center justify-between border-b border-violet-hi/15 text-left', active ? 'text-lilac' : 'text-mist')}
       >
-        {section.label}
+        {tr(section.label)}
         <Chevron open={open} className="size-3 border-r-3 border-b-3" />
       </button>
       {open && (
         <div className="flex flex-col border-l-2 border-violet-hi/40 pt-1 pb-2 pl-4">
           {section.children!.map((c) => (
             <a key={c.path} href={c.path} className={cx('py-1 font-display text-[clamp(17px,min(5vw,3.2vh),22px)] tracking-[0.06em]', c === page ? 'text-lilac' : 'text-haze')}>
-              {c.label}
+              {tr(c.label)}
             </a>
           ))}
         </div>

@@ -1,3 +1,5 @@
+import { locale } from '../i18n/tr'
+
 /* Utilidades de fechas para el calendario. Todo en fechas locales (sin zonas horarias). */
 
 /** "AAAA-MM-DD" de una fecha local */
@@ -33,15 +35,16 @@ export function monthWeeks(month: Date) {
 
 export const WEEKDAYS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
 
-const monthFmt = new Intl.DateTimeFormat('es-AR', { month: 'long', year: 'numeric' })
-const dayFmt = new Intl.DateTimeFormat('es-AR', { weekday: 'long', day: 'numeric', month: 'long' })
-const shortFmt = new Intl.DateTimeFormat('es-AR', { weekday: 'short', day: 'numeric', month: 'short' })
+// en el idioma de la web (el panel y la agenda siempre en español)
+const monthFmt = () => new Intl.DateTimeFormat(locale(), { month: 'long', year: 'numeric' })
+const dayFmt = () => new Intl.DateTimeFormat(locale(), { weekday: 'long', day: 'numeric', month: 'long' })
+const shortFmt = () => new Intl.DateTimeFormat(locale(), { weekday: 'short', day: 'numeric', month: 'short' })
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 /** "Noviembre de 2026" */
-export const monthLabel = (d: Date) => capitalize(monthFmt.format(d))
+export const monthLabel = (d: Date) => capitalize(monthFmt().format(d))
 /** "Miércoles 18 de noviembre" */
-export const dayLabel = (key: string) => capitalize(dayFmt.format(fromKey(key)))
+export const dayLabel = (key: string) => capitalize(dayFmt().format(fromKey(key)))
 /** "mié 18 nov" */
-export const shortDayLabel = (key: string) => shortFmt.format(fromKey(key)).replace(/\./g, '')
+export const shortDayLabel = (key: string) => shortFmt().format(fromKey(key)).replace(/\./g, '')

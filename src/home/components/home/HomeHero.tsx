@@ -14,6 +14,7 @@ import { DragonEggs } from '../seasons/easter/DragonEggs'
 import { HiddenTreat } from '../seasons/hunt/HiddenTreat'
 import { MalvinasBackdrop } from '../seasons/patria/Malvinas'
 import { PatriaGreeting } from '../seasons/patria/PatriaGreeting'
+import { pick, tr } from '../../../shared/i18n/tr'
 
 /**
  * Héroe de la home: todo centrado sobre el video del dragón.
@@ -44,7 +45,7 @@ export function HomeHero({ page, ready, actions, team }: { page: Page; ready: bo
       {/* en las fechas patrias, el saludo de la fecha arriba de todo */}
       <PatriaGreeting className={enter(ready, 'delay-0')} />
       <div className={cx('relative', enter(ready, 'delay-0'))}>
-        <Kicker>{page.kicker}</Kicker>
+        <Kicker>{tr(page.kicker)}</Kicker>
       </div>
       <h1
         className={cx(
@@ -89,10 +90,10 @@ export function HomeHero({ page, ready, actions, team }: { page: Page; ready: bo
           glowClassName="text-[#ffd27a] [text-shadow:0_0_4px_#ffd08a,0_0_14px_#ffa23a,0_0_30px_#ff7a10,0_0_60px_#ff5200,0_0_100px_rgb(255_70_0/0.65)]"
         >
           {/* la primera semana del año: "el fuego sigue en 2027" */}
-          {IS_NEW_YEAR ? `${page.script} en ${NEW_YEAR}` : page.script}
+          {IS_NEW_YEAR ? `${tr(page.script)} ${pick('en', 'in')} ${NEW_YEAR}` : tr(page.script)}
         </GlowText>
       </div>
-      <p className={cx('relative mt-6 max-w-150 text-[17px] leading-[1.6] text-body max-md:text-[15px]', enter(ready, 'delay-240'))}>{page.text}</p>
+      <p className={cx('relative mt-6 max-w-150 text-[17px] leading-[1.6] text-body max-md:text-[15px]', enter(ready, 'delay-240'))}>{tr(page.text)}</p>
       <div className={cx('relative flex justify-center', enter(ready, 'delay-320'))}>{actions}</div>
     </main>
   )

@@ -19,6 +19,8 @@ import { useReveal } from './lib/useReveal'
 import { CONTACT_PATH, normalizePath, resolvePage } from './lib/route'
 import { useLinkTransition } from './lib/useLinkTransition'
 import { IS_CHRISTMAS } from './lib/season'
+import { useLang } from '../shared/i18n/lang'
+import { tr } from '../shared/i18n/tr'
 
 const path = normalizePath(location.pathname)
 const page = resolvePage(path)
@@ -28,6 +30,8 @@ const year = new Date().getFullYear()
 /** Sitio público de Radiant Shadows: arma la página y maneja el menú y los modales */
 export function HomeApp() {
   const ready = useReveal()
+  // al cambiar de idioma se vuelve a dibujar toda la web con los textos nuevos
+  const lang = useLang()
   const team = activeTeam(page, isHome, useContent().events)
   const leaving = useLinkTransition()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -40,8 +44,8 @@ export function HomeApp() {
   useScrollLock(menuOpen)
 
   useEffect(() => {
-    document.title = isHome ? 'Radiant Shadows · Esports de Valorant' : `${page.label} · Radiant Shadows`
-  }, [])
+    document.title = isHome ? tr('Radiant Shadows · Esports de Valorant') : `${tr(page.label)} · Radiant Shadows`
+  }, [lang])
 
   const openContact = () => {
     setMenuOpen(false)

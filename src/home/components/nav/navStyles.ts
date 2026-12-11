@@ -7,6 +7,6 @@ export const navLink =
 
 export const navLinkActive = 'text-white after:scale-x-100'
 
-/** Contactanos: botón propio, empujado al borde derecho y separado de los links */
+/** Contactanos: botón propio, en el borde derecho (lo empuja el selector de idioma que va antes) */
 export const navCta =
-  'ml-auto rounded-full bg-cta px-5.5 pt-2.5 pb-2 font-display text-[21px] tracking-[0.08em] whitespace-nowrap text-white shadow-cta transition-[translate,box-shadow,filter] duration-150 hover:-translate-y-px hover:brightness-112 hover:shadow-cta-hover max-lg:text-lg'
+  'rounded-full bg-cta px-5.5 pt-2.5 pb-2 font-display text-[21px] tracking-[0.08em] whitespace-nowrap text-white shadow-cta transition-[translate,box-shadow,filter] duration-150 hover:-translate-y-px hover:brightness-112 hover:shadow-cta-hover max-lg:text-lg'

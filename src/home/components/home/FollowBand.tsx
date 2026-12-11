@@ -6,14 +6,15 @@ import { SnowCap } from '../seasons/xmas/SnowCap'
 import { Cobweb } from '../seasons/halloween/Cobweb'
 import { PeekBunny } from '../seasons/easter/PeekBunny'
 import { HiddenTreat } from '../seasons/hunt/HiddenTreat'
+import { tr } from '../../../shared/i18n/tr'
 
 /** Franja de redes: Twitch destacado (los partidos en vivo) y el resto de las redes al lado */
 export function FollowBand() {
   const twitch = SOCIALS.find((s) => s.name === 'Twitch')!
   const others = SOCIALS.filter((s) => s !== twitch)
   return (
-    <Reveal label="Seguinos" className="relative px-16 max-lg:px-10 max-md:px-4">
-      <SectionHeading kicker="Comunidad" title="SEGUINOS" />
+    <Reveal label={tr('Seguinos')} className="relative px-16 max-lg:px-10 max-md:px-4">
+      <SectionHeading kicker={tr('Comunidad')} title={tr('SEGUINOS')} />
       <div className="mt-10 grid grid-cols-[1.4fr_1fr] gap-5 max-md:grid-cols-1">
         <div className="relative">
           {/* en diciembre, nieve arriba (acompaña a la tarjeta cuando sube) */}
@@ -29,8 +30,8 @@ export function FollowBand() {
             <SocialIcon icon={twitch.icon} className="absolute -right-6 -bottom-8 size-56 text-white/10 transition-transform duration-300 group-hover:scale-105" />
             <SocialIcon icon={twitch.icon} className="relative size-10 text-white" />
             <span className="relative">
-              <span className="block font-display text-[clamp(36px,4vw,56px)] leading-none tracking-[0.03em] text-white">MIRÁ LOS PARTIDOS EN VIVO</span>
-              <span className="mt-2 block text-[15px] text-white/80">twitch.tv/{twitch.handle} · Seguir en Twitch →</span>
+              <span className="block font-display text-[clamp(36px,4vw,56px)] leading-none tracking-[0.03em] text-white">{tr('MIRÁ LOS PARTIDOS EN VIVO')}</span>
+              <span className="mt-2 block text-[15px] text-white/80">twitch.tv/{twitch.handle} · {tr('Seguir en Twitch →')}</span>
             </span>
           </a>
         </div>

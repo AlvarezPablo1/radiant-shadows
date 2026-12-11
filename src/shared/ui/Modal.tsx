@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { cx } from '../lib/cx'
 import { useScrollLock } from '../lib/hooks'
+import { tr } from '../i18n/tr'
 
 interface Props {
   open: boolean
@@ -51,7 +52,7 @@ export function Modal({ open, onClose, labelledBy, children, className, wide }: 
         <button
           type="button"
           onClick={onClose}
-          aria-label="Cerrar"
+          aria-label={tr('Cerrar')}
           className="absolute top-3.5 right-3.5 z-1 size-9.5 cursor-pointer rounded-full bg-white/6 text-2xl leading-none text-fg transition-colors duration-150 hover:bg-violet-hi/30"
         >
           ×

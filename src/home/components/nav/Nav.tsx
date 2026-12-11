@@ -1,4 +1,4 @@
-import type { MouseEvent } from 'react'
+import { Fragment, type MouseEvent } from 'react'
 import { cx } from '../../../shared/lib/cx'
 import { useScrolled } from '../../../shared/lib/hooks'
 import { CONTACT_PATH, isActive } from '../../lib/route'
@@ -18,6 +18,8 @@ import { EggGarland } from '../seasons/easter/EggGarland'
 import { Bunting } from '../seasons/patria/Bunting'
 import { Cockade } from '../seasons/patria/Cockade'
 import { navCta, navLink, navLinkActive } from './navStyles'
+import { LangToggle } from './LangToggle'
+import { tr } from '../../../shared/i18n/tr'
 
 interface Props {
   sections: Page[]
@@ -42,16 +44,20 @@ export function Nav({ sections, page, team, ready, menuOpen, onToggleMenu, onCon
         onContact()
       }
       return (
-        <a key={s.path} href={s.path} onClick={open} className={cx(navCta, 'relative isolate')}>
+        <Fragment key={s.path}>
+          {/* antes de Contactanos: cambiar el idioma de la web (empuja a los dos al borde derecho) */}
+          <LangToggle className="ml-auto" />
+          <a href={s.path} onClick={open} className={cx(navCta, 'relative isolate')}>
           {/* en diciembre, envuelto como un regalo; en año nuevo, dorado */}
           <ContactDecor at="12px" />
-          {s.label}
-        </a>
+          {tr(s.label)}
+          </a>
+        </Fragment>
       )
     }
     return (
       <a key={s.path} href={s.path} aria-current={s === page ? 'page' : undefined} className={cx(navLink, s === page && navLinkActive)}>
-        {s.label}
+        {tr(s.label)}
       </a>
     )
   }
@@ -84,12 +90,12 @@ export function Nav({ sections, page, team, ready, menuOpen, onToggleMenu, onCon
       <Bunting swags={3} flags={4} className="top-full md:hidden" />
       <TopBar />
       <nav
-        aria-label="Principal"
+        aria-label={tr('Principal')}
         className="mx-auto grid h-(--nav-h) max-w-page grid-cols-[1fr_auto_1fr] items-center gap-10 px-16 max-lg:gap-6 max-lg:px-10 max-md:grid-cols-[44px_1fr_44px] max-md:px-4"
       >
         <div className={cx(side, 'justify-end')}>{sections.slice(0, 3).map(renderLink)}</div>
 
-        <a href="/" aria-label="Radiant Shadows — inicio" className="group grid place-items-center max-md:col-start-2">
+        <a href="/" aria-label={tr('Radiant Shadows — inicio')} className="group grid place-items-center max-md:col-start-2">
           {/* el logo y (en diciembre) su gorrito giran juntos al pasar el mouse */}
           <span className="relative isolate transition-[rotate,scale] duration-250 group-hover:scale-106 group-hover:-rotate-8">
             <img
@@ -114,7 +120,7 @@ export function Nav({ sections, page, team, ready, menuOpen, onToggleMenu, onCon
 
         <button
           onClick={onToggleMenu}
-          aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+          aria-label={tr(menuOpen ? 'Cerrar menú' : 'Abrir menú')}
           aria-expanded={menuOpen}
           aria-controls="menu"
           className="hidden size-11 cursor-pointer place-content-center gap-1.75 rounded-[10px] max-md:col-start-3 max-md:grid"

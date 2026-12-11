@@ -5,6 +5,7 @@ import { useInView } from '../../../shared/lib/hooks'
 import { Kicker } from '../../../shared/ui/Kicker'
 import { Silhouette } from '../roster/Silhouette'
 import { SocialIcon } from '../socials/SocialIcon'
+import { pick, tr } from '../../../shared/i18n/tr'
 
 interface Props {
   person: Person
@@ -74,7 +75,7 @@ function InfoPanel({ person, reversed }: { person: Person; reversed: boolean }) 
           {person.nick.toUpperCase()}
         </h2>
         <p className="mt-3 text-[19px] font-semibold text-fg">
-          {person.name} <span className="font-normal text-muted">· {person.age} años</span>
+          {person.name} <span className="font-normal text-muted">· {person.age} {pick('años', 'years old')}</span>
         </p>
       </div>
 
@@ -86,7 +87,7 @@ function InfoPanel({ person, reversed }: { person: Person; reversed: boolean }) 
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${icon.title} de ${person.nick}: ${handleFromUrl(url)} (se abre en otra pestaña)`}
+                aria-label={`${icon.title} ${pick('de', 'of')} ${person.nick}: ${handleFromUrl(url)} ${tr('(se abre en otra pestaña)')}`}
                 className="flex items-center gap-2.5 rounded-full border border-violet-hi/35 bg-night/50 py-2.5 pr-5 pl-3.5 text-sm text-mist transition-colors duration-150 hover:border-violet-hi hover:bg-violet/30 hover:text-white"
               >
                 <SocialIcon icon={icon} className="size-4" />

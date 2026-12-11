@@ -2,6 +2,7 @@ import { DEFAULT_TYPES, styleOf, type CalendarItem, type TypeStyles } from './ty
 import { fromKey, todayKey } from './dates'
 import { useInView } from '../lib/hooks'
 import { cx } from '../lib/cx'
+import { locale, pick, tr } from '../i18n/tr'
 
 interface Props {
   matches: CalendarItem[]
@@ -12,18 +13,18 @@ interface Props {
   empty?: string
 }
 
-const monthFmt = new Intl.DateTimeFormat('es-AR', { month: 'short' })
-const weekdayFmt = new Intl.DateTimeFormat('es-AR', { weekday: 'long' })
-const relative = new Intl.RelativeTimeFormat('es-AR', { numeric: 'auto' })
+// en el idioma de la web (el panel y la agenda siempre en español)
+const monthFmt = () => new Intl.DateTimeFormat(locale(), { month: 'short' })
+const weekdayFmt = () => new Intl.DateTimeFormat(locale(), { weekday: 'long' })
 
 /** "hoy", "mañana", "en 4 días" */
 function whenLabel(key: string) {
   const days = Math.round((fromKey(key).getTime() - fromKey(todayKey()).getTime()) / 86_400_000)
-  return relative.format(days, 'day')
+  return new Intl.RelativeTimeFormat(locale(), { numeric: 'auto' }).format(days, 'day')
 }
 
 /** Sección debajo del calendario con los próximos partidos (o eventos) en tarjetas */
-export function UpcomingMatches({ matches, onPick, types = DEFAULT_TYPES, title = 'PRÓXIMOS PARTIDOS', empty = 'Todavía no hay partidos programados. ¡Atentos a las redes!' }: Props) {
+export function UpcomingMatches({ matches, onPick, types = DEFAULT_TYPES, title = tr('PRÓXIMOS PARTIDOS'), empty = tr('Todavía no hay partidos programados. ¡Atentos a las redes!') }: Props) {
   const [ref, visible] = useInView<HTMLElement>(0.1)
   return (
     <section
@@ -61,7 +62,7 @@ function MatchCard({ match, onPick, types }: { match: CalendarItem; onPick: (dat
     <button
       type="button"
       onClick={() => onPick(match.date)}
-      aria-label={`${match.title}, ${weekdayFmt.format(date)} ${date.getDate()}${match.time ? ` a las ${match.time}` : ''}. Ver en el calendario`}
+      aria-label={`${match.title}, ${weekdayFmt().format(date)} ${date.getDate()}${match.time ? ` ${pick('a las', 'at')} ${match.time}` : ''}. ${pick('Ver en el calendario', 'See it in the calendar')}`}
       className="group flex h-full w-full cursor-pointer items-stretch overflow-hidden rounded-3xl border border-violet-hi/25 bg-night/55 text-left backdrop-blur-md transition-[border-color,translate,box-shadow] duration-200 hover:-translate-y-1 hover:border-violet-hi/70 hover:shadow-[0_18px_40px_-18px_rgb(142_68_255/0.7)]"
     >
       {/* bloque de la fecha */}
@@ -69,7 +70,7 @@ function MatchCard({ match, onPick, types }: { match: CalendarItem; onPick: (dat
         style={{ background: `linear-gradient(to bottom, ${color}55, ${color}18)` }}
         className="flex w-24 shrink-0 flex-col items-center justify-center border-r border-white/8 py-5"
       >
-        <span className="font-display text-[15px] tracking-[0.2em] text-mist">{monthFmt.format(date).replace('.', '').toUpperCase()}</span>
+        <span className="font-display text-[15px] tracking-[0.2em] text-mist">{monthFmt().format(date).replace('.', '').toUpperCase()}</span>
         <span className="font-display text-[52px] leading-none text-white">{date.getDate()}</span>
         <span className="mt-1.5 px-2 text-center text-[10px] leading-tight font-semibold tracking-wide text-mist/80 uppercase">{whenLabel(match.date)}</span>
       </span>
@@ -77,7 +78,7 @@ function MatchCard({ match, onPick, types }: { match: CalendarItem; onPick: (dat
       <span className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 px-5 py-5">
         <span className="flex flex-wrap items-center gap-2 text-xs">
           <span style={{ color }} className="font-display text-[15px] tracking-[0.16em]">
-            {styleOf(types, match.type).label.toUpperCase()}
+            {tr(styleOf(types, match.type).label).toUpperCase()}
           </span>
           {match.team && <span className="rounded-full bg-violet/30 px-2 pt-0.5 font-display text-[13px] tracking-[0.12em] text-lilac">{match.team.toUpperCase()}</span>}
         </span>
@@ -93,8 +94,8 @@ function MatchCard({ match, onPick, types }: { match: CalendarItem; onPick: (dat
 
         <span className="flex items-center gap-1.5 text-sm text-mist">
           <ClockIcon />
-          {match.time ? `${match.time} hs` : 'Horario a confirmar'}
-          <span className="ml-auto text-xs text-muted transition-colors group-hover:text-lilac">Ver en el calendario →</span>
+          {match.time ? `${match.time}${pick(' hs', '')}` : tr('Horario a confirmar')}
+          <span className="ml-auto text-xs text-muted transition-colors group-hover:text-lilac">{tr('Ver en el calendario →')}</span>
         </span>
       </span>
     </button>

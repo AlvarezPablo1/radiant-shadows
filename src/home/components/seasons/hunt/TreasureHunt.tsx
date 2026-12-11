@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useFound, useTotal } from './huntStore'
 import { FAREWELL, HUNT } from './season'
+import { tr } from '../../../../shared/i18n/tr'
+import { getLang } from '../../../../shared/i18n/lang'
 
 const seenKey = (k: string) => `rs-juego-${k}`
 
@@ -45,6 +47,7 @@ export function TreasureHunt() {
   if (!HUNT || total === 0) return null
   const h = HUNT
   const [los, todos] = h.feminine ? ['las', 'todas'] : ['los', 'todos']
+  const en = getLang() === 'en'
 
   const closeIntro = () => {
     setIntro(false)
@@ -60,12 +63,12 @@ export function TreasureHunt() {
       <div role="status" className={card}>
         {h.icon}
         <div>
-          <p className="font-display text-[20px] leading-none tracking-[0.06em] text-white">¡ENCONTRASTE {los.toUpperCase()} {total}!</p>
+          <p className="font-display text-[20px] leading-none tracking-[0.06em] text-white">{en ? `YOU FOUND ALL ${total}!` : `¡ENCONTRASTE ${los.toUpperCase()} ${total}!`}</p>
           <p className="mt-1.5 text-sm leading-snug text-body">
-            Juntaste {todos} {los} {h.things}. {FAREWELL[h.key]}
+            {en ? `You collected all the ${tr(h.things)}.` : `Juntaste ${todos} ${los} ${h.things}.`} {tr(FAREWELL[h.key])}
           </p>
         </div>
-        <button type="button" onClick={() => setCount(false)} aria-label="Cerrar" className={close}>
+        <button type="button" onClick={() => setCount(false)} aria-label={tr('Cerrar')} className={close}>
           ×
         </button>
       </div>
@@ -76,25 +79,25 @@ export function TreasureHunt() {
       <div role="status" className={card}>
         {h.item(found, 'w-6 shrink-0')}
         <p className="text-[15px] text-white">
-          Encontraste <b>{found}</b> de {total} {h.short}
+          {en ? 'You found' : 'Encontraste'} <b>{found}</b> {en ? 'of' : 'de'} {total} {tr(h.short)}
         </p>
       </div>
     )
 
   if (intro)
     return (
-      <div role="dialog" aria-label={`Búsqueda de ${h.things}`} className={card}>
+      <div role="dialog" aria-label={en ? `Hunt for ${tr(h.things)}` : `Búsqueda de ${h.things}`} className={card}>
         {h.icon}
         <div>
-          <p className="font-display text-[20px] leading-none tracking-[0.06em] text-white">{h.greeting}</p>
+          <p className="font-display text-[20px] leading-none tracking-[0.06em] text-white">{tr(h.greeting)}</p>
           <p className="mt-1.5 text-sm leading-snug text-body">
-            Escondimos {total} {h.things} en esta página. ¿{los === 'las' ? 'Las' : 'Los'} encontrás {todos}?
+            {en ? `We hid ${total} ${tr(h.things)} on this page. Can you find them all?` : `Escondimos ${total} ${h.things} en esta página. ¿${los === 'las' ? 'Las' : 'Los'} encontrás ${todos}?`}
           </p>
           <button type="button" onClick={closeIntro} className="mt-3 cursor-pointer rounded-full bg-cta px-4 pt-1.5 pb-1 font-display text-[15px] tracking-[0.1em] text-white">
-            ¡A BUSCAR!
+            {tr('¡A BUSCAR!')}
           </button>
         </div>
-        <button type="button" onClick={closeIntro} aria-label="Cerrar" className={close}>
+        <button type="button" onClick={closeIntro} aria-label={tr('Cerrar')} className={close}>
           ×
         </button>
       </div>

@@ -7,6 +7,8 @@ import { ActionButton } from '../../../shared/ui/ActionButton'
 import { SnowCap } from '../seasons/xmas/SnowCap'
 import { Cobweb } from '../seasons/halloween/Cobweb'
 import { PeekBunny } from '../seasons/easter/PeekBunny'
+import { tr } from '../../../shared/i18n/tr'
+import { trRank } from '../../../shared/i18n/tr'
 
 /** Vista previa del roster masculino: fotos en fila con rol y rango, y link al equipo completo */
 export function RosterPreview() {
@@ -15,7 +17,7 @@ export function RosterPreview() {
   if (players.length === 0) return null
   return (
     <Reveal label="Nuestro roster" className="px-16 max-lg:px-10 max-md:px-4">
-      <SectionHeading kicker="Roster masculino" title="NUESTROS DRAGONES" />
+      <SectionHeading kicker={tr('Roster masculino')} title={tr('NUESTROS DRAGONES')} />
       <ul className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(0,1fr))] gap-5 max-md:grid-cols-1">
         {players.map((p, i) => {
           const icon = rankIcon(p.rank)
@@ -44,7 +46,7 @@ export function RosterPreview() {
                   <span className="mt-2 flex items-center gap-2 text-sm font-semibold text-mist">
                     {p.role}
                     {icon && <img loading="lazy" decoding="async" src={icon} alt="" className="size-5" />}
-                    <span className="text-muted">{p.rank}</span>
+                    <span className="text-muted">{p.rank && trRank(p.rank)}</span>
                   </span>
                 </span>
               </a>
@@ -54,7 +56,7 @@ export function RosterPreview() {
       </ul>
       <div className="mt-8 text-center">
         <ActionButton href="/equipo/masculino" variant="ghost">
-          VER EQUIPO COMPLETO
+          {tr('VER EQUIPO COMPLETO')}
         </ActionButton>
       </div>
     </Reveal>

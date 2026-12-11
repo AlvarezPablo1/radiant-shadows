@@ -4,6 +4,7 @@ import type { Page } from '../../types'
 import { Kicker } from '../../../shared/ui/Kicker'
 import { PageHeader } from '../ui/PageHeader'
 import { MemberRow } from './MemberRow'
+import { tr } from '../../../shared/i18n/tr'
 
 interface Props {
   page: Page
@@ -19,18 +20,18 @@ export function RosterPage({ page, players, staff, ready }: Props) {
       <PageHeader page={page} ready={ready} />
 
       {players.length > 0 && (
-        <MemberRow members={players} label="Jugadores" heightClass="mt-8 h-[min(68vh,660px,calc(165vw/var(--n)))] min-h-80 max-md:h-[62vh]" className={enter(ready, 'delay-240')} />
+        <MemberRow members={players} label={tr('Jugadores')} heightClass="mt-8 h-[min(68vh,660px,calc(165vw/var(--n)))] min-h-80 max-md:h-[62vh]" className={enter(ready, 'delay-240')} />
       )}
 
       {staff.length > 0 && (
         <section aria-labelledby="staff-title" className="mt-24 max-md:mt-16">
           <div className="text-center">
-            <Kicker>Cuerpo técnico</Kicker>
+            <Kicker>{tr('Cuerpo técnico')}</Kicker>
             <h2 id="staff-title" className="mt-2 font-brand-title text-[clamp(22px,2.5vw,35px)]">
               STAFF
             </h2>
           </div>
-          <MemberRow members={staff} label="Cuerpo técnico" heightClass="mx-auto mt-8 h-[min(56vh,540px)] min-h-80 max-w-5xl max-md:h-[56vh]" />
+          <MemberRow members={staff} label={tr('Cuerpo técnico')} heightClass="mx-auto mt-8 h-[min(56vh,540px)] min-h-80 max-w-5xl max-md:h-[56vh]" />
         </section>
       )}
     </main>

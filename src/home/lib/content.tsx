@@ -1,15 +1,31 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { DEFAULT_CONTENT, type Content } from '../../shared/content/content'
-import { loadContent } from '../../shared/content/load'
+import { COLLECTION_KEYS } from '../../shared/content/collections'
+import { loadContent, loadTranslations } from '../../shared/content/load'
+import { translateItems } from '../../shared/content/translatable'
 import { todayKey } from '../../shared/calendar/dates'
+import { useLang } from '../../shared/i18n/lang'
+import { EN } from '../../shared/i18n/en'
 import { ContentContext } from './useContent'
 
 /** las noticias con fecha de cierre ya pasada dejan de mostrarse en todo el sitio */
 const withoutClosedNews = (c: Content): Content => ({ ...c, news: c.news.filter((n) => !n.until || n.until >= todayKey()) })
 
-/** Contenido del sitio: arranca con el del código (sin esperar) y lo reemplaza por lo guardado desde /admin */
+/** El contenido en inglés: lo traducido al guardar desde el panel y, si falta, el diccionario de la web (roles, etc.) */
+function inEnglish(c: Content, map: Record<string, string>): Content {
+  const tr = (es: string) => map[es] ?? EN[es] ?? es
+  return Object.fromEntries(COLLECTION_KEYS.map((k) => [k, translateItems<unknown>(k, c[k], tr)])) as unknown as Content
+}
+
+/**
+ * Contenido del sitio: arranca con el del código (sin esperar) y lo reemplaza por lo guardado desde /admin.
+ * En inglés, las traducciones se piden la primera vez que se elige ese idioma.
+ */
 export function ContentProvider({ children }: { children: ReactNode }) {
   const [content, setContent] = useState<Content>(() => withoutClosedNews(DEFAULT_CONTENT))
+  const [translations, setTranslations] = useState<Record<string, string> | null>(null)
+  const lang = useLang()
+
   useEffect(() => {
     let cancelled = false
     loadContent().then((c) => !cancelled && setContent(withoutClosedNews(c)))
@@ -17,5 +33,11 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       cancelled = true
     }
   }, [])
-  return <ContentContext.Provider value={content}>{children}</ContentContext.Provider>
+
+  useEffect(() => {
+    if (lang === 'en' && !translations) loadTranslations().then(setTranslations)
+  }, [lang, translations])
+
+  const value = useMemo(() => (lang === 'en' ? inEnglish(content, translations ?? {}) : content), [content, lang, translations])
+  return <ContentContext.Provider value={value}>{children}</ContentContext.Provider>
 }

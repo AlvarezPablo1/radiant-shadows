@@ -1,21 +1,21 @@
 import { useState } from 'react'
-import type { CollectionKey } from '../shared/content/collections'
 import type { Content } from '../shared/content/content'
 import { useScrollLock } from '../shared/lib/hooks'
 import { CollectionEditor } from './components/CollectionEditor'
-import { PanelLinks, SectionNav } from './components/SectionNav'
+import { PanelLinks, SectionNav, type PanelSection } from './components/SectionNav'
+import { TranslationsEditor } from './components/TranslationsEditor'
 import type { Item } from './lib/item'
 import { SCHEMAS } from './schemas'
 
 /** Panel: en escritorio, menú de secciones a la izquierda; en celular, barra arriba con menú desplegable */
 export function Dashboard({ initial }: { initial: Content }) {
   const [content, setContent] = useState(initial)
-  const [active, setActive] = useState<CollectionKey>('news')
+  const [active, setActive] = useState<PanelSection>('news')
   const [menuOpen, setMenuOpen] = useState(false)
-  const schema = SCHEMAS.find((s) => s.key === active)!
+  const schema = SCHEMAS.find((s) => s.key === active)
   useScrollLock(menuOpen)
 
-  const pick = (k: CollectionKey) => {
+  const pick = (k: PanelSection) => {
     setActive(k)
     setMenuOpen(false)
     scrollTo({ top: 0 })
@@ -36,7 +36,7 @@ export function Dashboard({ initial }: { initial: Content }) {
       {/* celular: barra fija con la sección actual y el menú */}
       <header className="sticky top-0 z-30 hidden items-center justify-between gap-3 border-b border-violet-hi/20 bg-night/90 px-4 py-3 backdrop-blur-md max-md:flex">
         <img src="/brand/logos/rs-positive.webp" alt="" className="size-9" />
-        <span className="min-w-0 flex-1 truncate font-brand-title text-[18px] text-white">{schema.label.toUpperCase()}</span>
+        <span className="min-w-0 flex-1 truncate font-brand-title text-[18px] text-white">{schema ? schema.label.toUpperCase() : 'INGLÉS'}</span>
         <button
           type="button"
           onClick={() => setMenuOpen((o) => !o)}
@@ -64,7 +64,11 @@ export function Dashboard({ initial }: { initial: Content }) {
         </aside>
 
         <main className="min-w-0">
-          <CollectionEditor key={active} schema={schema} items={content[active] as unknown as Item[]} onSaved={(items) => setContent((c) => ({ ...c, [active]: items }))} />
+          {schema ? (
+            <CollectionEditor key={active} schema={schema} items={content[schema.key] as unknown as Item[]} onSaved={(items) => setContent((c) => ({ ...c, [schema.key]: items }))} />
+          ) : (
+            <TranslationsEditor content={content} />
+          )}
         </main>
       </div>
     </>
