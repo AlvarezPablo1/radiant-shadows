@@ -2,12 +2,12 @@ import { Fragment } from 'react'
 import { LEGAL_DOCS, type LegalDoc } from '../../data/legal'
 import { SOCIALS } from '../../data/socials'
 import { SocialIcon } from '../socials/SocialIcon'
-import { SnowCap } from '../xmas/SnowCap'
-import { PumpkinRow } from '../halloween/Pumpkins'
-import { EasterGrass } from '../easter/EasterGrass'
-import { ToastRow } from '../newyear/Toast'
-import { FlagLine } from '../patria/FlagLine'
-import { HiddenTreat } from '../hunt/HiddenTreat'
+import { SnowCap } from '../seasons/xmas/SnowCap'
+import { PumpkinRow } from '../seasons/halloween/Pumpkins'
+import { EasterGrass } from '../seasons/easter/EasterGrass'
+import { ToastRow } from '../seasons/newyear/Toast'
+import { FlagLine } from '../seasons/patria/FlagLine'
+import { HiddenTreat } from '../seasons/hunt/HiddenTreat'
 
 /** Pie de página en una sola línea: años y legales a la izquierda, redes a la derecha */
 export function Footer({ onLegal, home }: { onLegal: (doc: LegalDoc) => void; home?: boolean }) {

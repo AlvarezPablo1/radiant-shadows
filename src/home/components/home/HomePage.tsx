@@ -10,7 +10,7 @@ import { JoinCta } from './JoinCta'
 import { NextMatch } from './NextMatch'
 import { RosterPreview } from './RosterPreview'
 import { TryoutsBanner } from './TryoutsBanner'
-import { SnowCap } from '../xmas/SnowCap'
+import { SnowCap } from '../seasons/xmas/SnowCap'
 
 /** Home: héroe con botones y sponsors y, al bajar, próximo partido (si hay), tryouts (mientras estén abiertos), roster, logros, quiénes somos, redes y contacto */
 export function HomePage({ page, ready, onContact, team }: { page: Page; ready: boolean; onContact: () => void; team?: Team }) {

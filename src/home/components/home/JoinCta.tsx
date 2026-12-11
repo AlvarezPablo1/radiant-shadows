@@ -1,7 +1,7 @@
 import { Reveal } from '../ui/Reveal'
 import { ActionButton } from '../../../shared/ui/ActionButton'
-import { ContactDecor } from '../newyear/ContactDecor'
-import { HiddenTreat } from '../hunt/HiddenTreat'
+import { ContactDecor } from '../seasons/ContactDecor'
+import { HiddenTreat } from '../seasons/hunt/HiddenTreat'
 
 /** Llamado final: tryouts, sponsors o prensa, con el botón que abre el formulario de contacto */
 export function JoinCta({ onContact }: { onContact: () => void }) {

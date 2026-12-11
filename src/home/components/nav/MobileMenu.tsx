@@ -3,7 +3,7 @@ import { cx } from '../../../shared/lib/cx'
 import { CONTACT_PATH, isActive } from '../../lib/route'
 import type { Page } from '../../types'
 import { Chevron } from '../../../shared/ui/Chevron'
-import { ContactDecor } from '../newyear/ContactDecor'
+import { ContactDecor } from '../seasons/ContactDecor'
 
 interface Props {
   sections: Page[]

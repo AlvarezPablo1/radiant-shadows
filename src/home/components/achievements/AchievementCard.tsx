@@ -1,8 +1,8 @@
 import { placeColor, type Achievement } from '../../../shared/content/achievements'
 import { Reveal } from '../ui/Reveal'
-import { SnowCap } from '../xmas/SnowCap'
-import { Cobweb } from '../halloween/Cobweb'
-import { PeekBunny } from '../easter/PeekBunny'
+import { SnowCap } from '../seasons/xmas/SnowCap'
+import { Cobweb } from '../seasons/halloween/Cobweb'
+import { PeekBunny } from '../seasons/easter/PeekBunny'
 
 /** Un logro: el puesto bien grande con su color (oro, plata, bronce) y el torneo, el equipo y quién lo organizó */
 export function AchievementCard({ achievement }: { achievement: Achievement }) {

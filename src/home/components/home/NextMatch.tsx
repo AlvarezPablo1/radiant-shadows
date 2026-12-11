@@ -5,9 +5,9 @@ import { useContent } from '../../lib/useContent'
 import { useNow } from '../../../shared/lib/hooks'
 import { Reveal } from '../ui/Reveal'
 import { ActionButton } from '../../../shared/ui/ActionButton'
-import { SnowCap } from '../xmas/SnowCap'
-import { Cobweb } from '../halloween/Cobweb'
-import { PeekBunny } from '../easter/PeekBunny'
+import { SnowCap } from '../seasons/xmas/SnowCap'
+import { Cobweb } from '../seasons/halloween/Cobweb'
+import { PeekBunny } from '../seasons/easter/PeekBunny'
 
 /** Franja con el próximo partido y una cuenta regresiva en vivo (sale de los eventos del calendario) */
 export function NextMatch() {

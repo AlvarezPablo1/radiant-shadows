@@ -4,9 +4,9 @@ import { useContent } from '../../lib/useContent'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 import { ActionButton } from '../../../shared/ui/ActionButton'
-import { SnowCap } from '../xmas/SnowCap'
-import { Cobweb } from '../halloween/Cobweb'
-import { PeekBunny } from '../easter/PeekBunny'
+import { SnowCap } from '../seasons/xmas/SnowCap'
+import { Cobweb } from '../seasons/halloween/Cobweb'
+import { PeekBunny } from '../seasons/easter/PeekBunny'
 
 /** Vista previa del roster masculino: fotos en fila con rol y rango, y link al equipo completo */
 export function RosterPreview() {

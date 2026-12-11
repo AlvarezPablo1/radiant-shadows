@@ -3,7 +3,7 @@ import { PillarIcon } from '../about/PillarIcon'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 import { ActionButton } from '../../../shared/ui/ActionButton'
-import { HiddenTreat } from '../hunt/HiddenTreat'
+import { HiddenTreat } from '../seasons/hunt/HiddenTreat'
 
 /** "Quiénes somos" en corto: los tres pilares en una línea cada uno y link a la sección */
 export function AboutTeaser() {

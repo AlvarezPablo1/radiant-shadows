@@ -2,10 +2,10 @@ import { SOCIALS } from '../../data/socials'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 import { SocialIcon } from '../socials/SocialIcon'
-import { SnowCap } from '../xmas/SnowCap'
-import { Cobweb } from '../halloween/Cobweb'
-import { PeekBunny } from '../easter/PeekBunny'
-import { HiddenTreat } from '../hunt/HiddenTreat'
+import { SnowCap } from '../seasons/xmas/SnowCap'
+import { Cobweb } from '../seasons/halloween/Cobweb'
+import { PeekBunny } from '../seasons/easter/PeekBunny'
+import { HiddenTreat } from '../seasons/hunt/HiddenTreat'
 
 /** Franja de redes: Twitch destacado (los partidos en vivo) y el resto de las redes al lado */
 export function FollowBand() {
