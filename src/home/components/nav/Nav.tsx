@@ -15,6 +15,8 @@ import { WitchHat } from '../halloween/WitchHat'
 import { Spiders } from '../halloween/Spiders'
 import { BunnyEars } from '../easter/BunnyEars'
 import { EggGarland } from '../easter/EggGarland'
+import { Bunting } from '../patria/Bunting'
+import { Cockade } from '../patria/Cockade'
 import { navCta, navLink, navLinkActive } from './navStyles'
 
 interface Props {
@@ -77,6 +79,9 @@ export function Nav({ sections, page, team, ready, menuOpen, onToggleMenu, onCon
       {/* en Pascuas, una guirnalda de huevitos pintados */}
       <EggGarland swags={9} className="top-full max-md:hidden" />
       <EggGarland swags={4} sag={10} className="top-full md:hidden" />
+      {/* en las fechas patrias, banderines celestes y blancos */}
+      <Bunting swags={8} className="top-full max-md:hidden" />
+      <Bunting swags={3} flags={4} className="top-full md:hidden" />
       <TopBar />
       <nav
         aria-label="Principal"
@@ -100,6 +105,8 @@ export function Nav({ sections, page, team, ready, menuOpen, onToggleMenu, onCon
             <WitchHat className="-top-5.5 -left-3 w-13 -rotate-25 max-md:-top-4 max-md:-left-2 max-md:w-11" />
             {/* en Pascuas, orejas de conejo asomando por detrás */}
             <BunnyEars className="-top-6 left-1/2 w-12 -translate-x-1/2 max-md:-top-5 max-md:w-10" />
+            {/* en las fechas patrias, escarapela prendida arriba a la izquierda */}
+            <Cockade className="-top-2.5 -left-2.5 w-8.5 max-md:-top-2 max-md:-left-2 max-md:w-7" />
           </span>
         </a>
 

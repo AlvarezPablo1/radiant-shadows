@@ -6,12 +6,15 @@ import { SnowCap } from '../xmas/SnowCap'
 import { PumpkinRow } from '../halloween/Pumpkins'
 import { EasterGrass } from '../easter/EasterGrass'
 import { ToastRow } from '../newyear/Toast'
+import { FlagLine } from '../patria/FlagLine'
 import { HiddenTreat } from '../hunt/HiddenTreat'
 
 /** Pie de página en una sola línea: años y legales a la izquierda, redes a la derecha */
 export function Footer({ onLegal, home }: { onLegal: (doc: LegalDoc) => void; home?: boolean }) {
   return (
     <footer className="relative z-2 bg-[#0a0a0c]">
+      {/* en las fechas patrias, la bandera de punta a punta sobre la línea del footer */}
+      <FlagLine className="inset-x-0" />
       <div className="mx-auto max-w-page px-16 max-lg:px-10 max-md:px-4">
         <div className="relative flex items-center justify-between gap-6 border-t border-white/6 py-6 text-[13px] tracking-[0.02em] max-md:flex-col-reverse max-md:py-7 max-md:text-center">
           {/* en diciembre, nieve acumulada sobre la línea */}

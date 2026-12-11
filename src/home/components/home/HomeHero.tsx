@@ -7,11 +7,12 @@ import type { Page } from '../../types'
 import { GlowText, type GlowHandle } from './GlowText'
 import { HeroVideo } from './HeroVideo'
 import { Fireworks } from '../newyear/Fireworks'
-import { IS_HALLOWEEN, IS_NEW_YEAR, NEW_YEAR } from '../../lib/season'
+import { IS_HALLOWEEN, IS_NEW_YEAR, NEW_YEAR, PATRIA } from '../../lib/season'
 import { Bats } from '../halloween/Bats'
 import { Fog } from '../halloween/Fog'
 import { DragonEggs } from '../easter/DragonEggs'
 import { HiddenTreat } from '../hunt/HiddenTreat'
+import { PatriaGreeting } from '../patria/PatriaGreeting'
 
 /**
  * Héroe de la home: todo centrado sobre el video del dragón.
@@ -37,6 +38,8 @@ export function HomeHero({ page, ready, actions, team }: { page: Page; ready: bo
       {/* sombra suave detrás de los textos para que se lean sobre el dragón */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_55%,rgb(0_0_0/0.45),transparent_75%)]" />
 
+      {/* en las fechas patrias, el saludo de la fecha arriba de todo */}
+      <PatriaGreeting className={enter(ready, 'delay-0')} />
       <div className={cx('relative', enter(ready, 'delay-0'))}>
         <Kicker>{page.kicker}</Kicker>
       </div>
@@ -50,9 +53,11 @@ export function HomeHero({ page, ready, actions, team }: { page: Page; ready: bo
         <GlowText
           ref={radiant}
           className="inline-block text-[#ece6f6] max-lg:block"
-          // en Halloween el neón del título se enciende naranja calabaza
+          // en Halloween el neón del título se enciende naranja calabaza; en las fechas patrias (menos el 17 de agosto), celeste
           glowClassName={
-            IS_HALLOWEEN
+            PATRIA?.festive
+              ? 'text-white [text-shadow:0_0_6px_rgb(255_255_255/0.95),0_0_22px_rgb(190_225_250/0.9),0_0_60px_rgb(116_172_223/0.9),0_0_110px_rgb(70_140_210/0.7)]'
+              : IS_HALLOWEEN
               ? 'text-white [text-shadow:0_0_6px_rgb(255_240_220/0.95),0_0_22px_rgb(255_170_80/0.9),0_0_60px_rgb(255_120_20/0.9),0_0_110px_rgb(230_80_0/0.7)]'
               : 'text-white [text-shadow:0_0_6px_rgb(255_255_255/0.95),0_0_22px_rgb(210_180_255/0.9),0_0_60px_rgb(142_68_255/0.9),0_0_110px_rgb(122_40_226/0.7)]'
           }
@@ -63,7 +68,9 @@ export function HomeHero({ page, ready, actions, team }: { page: Page; ready: bo
           ref={shadows}
           className="mr-[-0.18em] inline-block text-[#9b5cff] max-lg:mr-[-0.24em] max-lg:block"
           glowClassName={
-            IS_HALLOWEEN
+            PATRIA?.festive
+              ? 'text-[#a9d4f5] [text-shadow:0_0_6px_rgb(230_244_255/0.95),0_0_24px_rgb(150_200_240/0.95),0_0_70px_rgb(116_172_223/0.95),0_0_140px_rgb(70_140_210/0.8)]'
+              : IS_HALLOWEEN
               ? 'text-[#ffb15c] [text-shadow:0_0_6px_rgb(255_230_200/0.95),0_0_24px_rgb(255_150_50/0.95),0_0_70px_rgb(255_110_10/0.95),0_0_140px_rgb(220_70_0/0.8)]'
               : 'text-[#c7a4ff] [text-shadow:0_0_6px_rgb(235_220_255/0.95),0_0_24px_rgb(175_120_255/0.95),0_0_70px_rgb(142_68_255/0.95),0_0_140px_rgb(122_40_226/0.8)]'
           }
