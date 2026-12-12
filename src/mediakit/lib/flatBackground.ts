@@ -1,12 +1,15 @@
-import { loadImage, storeBlob } from './images'
+import { loadImage, storeBlob, trimTransparent } from './images'
+
+// tolerancia para decidir si el borde es de un solo color (un poco más que la del recorte)
+const SOFT_CHECK = 46
 
 /**
  * Quita el fondo de un logo (fondo liso: blanco, negro o de color) sin IA: toma el color de los bordes y borra
  * todo lo de ese color (lo conectado con el borde y los huecos encerrados, como el de una R), con los bordes suavizados y sin halo. Para logos funciona mucho mejor
  * que el recorte con IA (que está pensado para personas y a veces se come partes del logo).
- * Si el logo ya tiene transparencia, no lo toca.
+ * Si el logo ya tiene transparencia, no lo toca. Si el fondo no es liso (p. ej. una foto), devuelve null.
  */
-export async function removeFlatBackground(src: string): Promise<string> {
+export async function removeFlatBackground(src: string): Promise<string | null> {
   const img = await loadImage(src)
   const c = document.createElement('canvas')
   c.width = img.naturalWidth
@@ -42,9 +45,14 @@ export async function removeFlatBackground(src: string): Promise<string> {
   }
   const bg = [...counts.values()].sort((a, b) => b.n - a.n)[0].rgb
   const dist = (i: number) => Math.max(Math.abs(px[i] - bg[0]), Math.abs(px[i + 1] - bg[1]), Math.abs(px[i + 2] - bg[2]))
+  // fondo liso: más de la mitad del borde es de ese color (igual que en el panel); si no, no es para este método
+  const edge: number[] = []
+  for (let x = 0; x < W; x += 2) edge.push(x, (H - 1) * W + x)
+  for (let y = 0; y < H; y += 2) edge.push(y * W, y * W + W - 1)
+  if (edge.filter((p) => dist(p * 4) <= SOFT_CHECK).length / edge.length < 0.55) return null
 
   // zonas del color del fondo: las conectadas con el borde y también las encerradas por el logo
-  // (el hueco de una R, una O, una A…) si no son un puntito suelto
+  // (lo de adentro de las letras: el hueco de una R, una O, una U…) si no son un puntito suelto
   const HARD = 28,
     SOFT = 70
   const minHole = Math.max(12, Math.round(W * H * 0.00004))
@@ -99,5 +107,15 @@ export async function removeFlatBackground(src: string): Promise<string> {
   }
   ctx.putImageData(d, 0, 0)
   const blob = await new Promise<Blob>((res) => c.toBlob((b) => res(b!), 'image/png'))
-  return storeBlob(blob, 'logo')
+  // recortado justo al dibujo, así todos los logos se ven del mismo tamaño
+  return storeBlob(await trimTransparent(blob), 'logo')
+}
+
+/**
+ * Quitar el fondo de un logo, como en el panel: si el fondo es liso se borra ese color (no se borronea el logo);
+ * si es una foto, se usa el recorte con IA (`ai`).
+ */
+export async function removeLogoBackground(src: string, ai: (src: string) => Promise<string | undefined>): Promise<string | undefined> {
+  const flat = await removeFlatBackground(src)
+  return flat ?? ai(src)
 }

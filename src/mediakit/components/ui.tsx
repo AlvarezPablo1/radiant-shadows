@@ -3,6 +3,7 @@ import { Ctx, type AskOpt } from './uiContext'
 import { PALETTE } from '../brand'
 import { Icon } from './icons'
 import { normalizeImage, pickFile, removeBackground, storeBlob } from '../lib/images'
+import { removeLogoBackground } from '../lib/flatBackground'
 
 /* ---------- primitivas ---------- */
 
@@ -143,6 +144,38 @@ export function UIProvider({ children }: { children: ReactNode }) {
     [busy, toast],
   )
 
+  const cutoutLogo = useCallback(
+    async (src: string) => {
+      busy('Quitando el fondo…')
+      try {
+        return await removeLogoBackground(src, (s) => (busy(null), cutout(s)))
+      } catch (e) {
+        console.error(e)
+        toast('No se pudo quitar el fondo. Probá con otro logo o subí un PNG sin fondo.', 'warn')
+        return undefined
+      } finally {
+        busy(null)
+      }
+    },
+    [busy, cutout, toast],
+  )
+
+  const uploadLogo = useCallback(async () => {
+    const file = await pickFile()
+    if (!file) return
+    const ref = await storeBlob(await normalizeImage(file, 1200), 'logo')
+    const removeBg = await ask<boolean>({
+      title: '¿Le quitamos el fondo al logo?',
+      body: 'Si el logo viene sobre un fondo liso (blanco, negro o de color), lo quitamos para que quede limpio sobre la placa.',
+      options: [
+        { label: 'No, dejalo así', value: false },
+        { label: 'Sí, quitale el fondo', value: true, primary: true },
+      ],
+    })
+    if (removeBg === undefined) return
+    return removeBg ? ((await cutoutLogo(ref)) ?? ref) : ref
+  }, [ask, cutoutLogo])
+
   const uploadPhoto = useCallback(
     async (opts: { askPng?: boolean } = {}) => {
       const file = await pickFile()
@@ -166,7 +199,7 @@ export function UIProvider({ children }: { children: ReactNode }) {
   )
 
   return (
-    <Ctx.Provider value={{ ask, toast, busy, uploadPhoto, cutout }}>
+    <Ctx.Provider value={{ ask, toast, busy, uploadPhoto, cutout, cutoutLogo, uploadLogo }}>
       {children}
       {dialog && (
         <div className="modal-back" onMouseDown={() => (dialog.resolve(undefined), setDialog(null))}>

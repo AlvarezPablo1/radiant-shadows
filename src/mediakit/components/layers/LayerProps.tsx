@@ -9,6 +9,8 @@ import { AlignGrid } from './align'
 import { ImageProps, ShapeProps, TextProps } from './KindProps'
 
 const TYPE_LABEL = { text: 'Texto', image: 'Imagen', shape: 'Forma' }
+/** logos (el nuestro, el del rival, el del sponsor): se les quita el fondo como en el panel, sin borronearlos */
+const isLogo = (l: Layer) => !!l.bind?.startsWith('logo:') || /logo|isotipo/i.test(l.name)
 const safeOf = (fmt: string) => (fmt === 'story' ? { top: 210, bottom: 250 } : { top: 0, bottom: 0 })
 
 /** Propiedades del elemento elegido: arriba lo de siempre, el resto en "Opciones avanzadas" */
@@ -63,11 +65,11 @@ export function LayerProps({ s, l, values }: { s: AppState; l: Layer; values: Re
         up={up}
         part={part}
         onReplace={async () => {
-          const ref = await ui.uploadPhoto()
+          const ref = await (isLogo(l) ? ui.uploadLogo() : ui.uploadPhoto())
           if (ref) up({ src: ref, bind: undefined } as Partial<ImageLayer>)
         }}
         onCutout={async (src) => {
-          const ref = await ui.cutout(src)
+          const ref = await (isLogo(l) ? ui.cutoutLogo(src) : ui.cutout(src))
           if (ref) up({ src: ref, bind: undefined } as Partial<ImageLayer>)
         }}
       />

@@ -1,6 +1,4 @@
 import { useState } from 'react'
-import { removeFlatBackground } from '../../lib/flatBackground'
-import { normalizeImage, pickFile, storeBlob } from '../../lib/images'
 import { Icon } from '../icons'
 import { Thumb } from '../Thumb'
 import { useUI } from '../uiContext'
@@ -42,19 +40,9 @@ export function LogoField({ value, onChange }: { value?: string; onChange: (ref:
   }
 
   const upload = async () => {
-    const file = await pickFile()
-    if (!file) return
-    const ref = await storeBlob(await normalizeImage(file, 1200), 'logo')
-    const removeBg = await ui.ask<boolean>({
-      title: '¿Le quitamos el fondo al logo?',
-      body: 'Si el logo viene sobre un fondo liso (blanco, negro o de color), lo quitamos para que quede limpio sobre la placa.',
-      options: [
-        { label: 'No, dejalo así', value: false },
-        { label: 'Sí, quitale el fondo', value: true, primary: true },
-      ],
-    })
-    if (removeBg === undefined) return
-    const final = removeBg ? await removeFlatBackground(ref).catch(() => ref) : ref
+    // mismo criterio que el panel: fondo liso sin IA; si es una foto, con IA
+    const final = await ui.uploadLogo()
+    if (!final) return
     remember(final)
     onChange(final)
   }

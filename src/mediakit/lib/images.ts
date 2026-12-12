@@ -148,7 +148,7 @@ export async function removeBackground(src: string, onProgress?: (p: number, lab
 }
 
 /** Recorta los bordes transparentes de un PNG. */
-async function trimTransparent(blob: Blob): Promise<Blob> {
+export async function trimTransparent(blob: Blob): Promise<Blob> {
   const bmp = await createImageBitmap(blob)
   const c = document.createElement('canvas')
   c.width = bmp.width
