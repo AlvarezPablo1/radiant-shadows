@@ -56,10 +56,3 @@ export const HUNT: HuntSeason | null = IS_EASTER
           icon: <Pumpkin className={ICON} />,
         }
       : null
-
-/** cómo se despide al juntar todos */
-export const FAREWELL: Record<string, string> = {
-  pascuas: '¡Felices Pascuas de parte de Radiant Shadows!',
-  navidad: '¡Feliz Navidad de parte de Radiant Shadows!',
-  halloween: '¡Feliz Halloween de parte de Radiant Shadows!',
-}

@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import type { Sponsor } from '../../../shared/content/sponsors'
 import { useContent } from '../../lib/useContent'
-import { tr } from '../../../shared/i18n/tr'
+import { pick, tr } from '../../../shared/i18n/tr'
 
 /** a partir de cuántos sponsors el renglón pasa a ser un carrusel que se mueve solo */
 const SLIDE_FROM = 5
 
 /**
- * Logo de un sponsor: si tiene página, es un link (se abre en otra pestaña).
+ * Logo de un sponsor: si tiene página, es un link (se abre en otra pestaña). Para que se note que se puede tocar
+ * (también en celular, donde no hay mouse) lleva una flechita ↗ en la esquina; al pasar el mouse el logo se ilumina y crece un poco.
  * Todos ocupan más o menos la misma superficie (--logo × --logo): los cuadrados quedan más altos y los alargados más anchos y bajos,
  * así ninguno se ve más chico que otro. La proporción se lee al cargar la imagen.
  */
@@ -24,12 +25,24 @@ function Logo({ s, hidden }: { s: Sponsor; hidden?: boolean }) {
       draggable={false}
       style={size}
       onLoad={(e) => e.currentTarget.naturalHeight && setRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)}
-      className="max-w-none object-contain opacity-80 transition-opacity duration-200 group-hover/logo:opacity-100"
+      className="max-w-none object-contain opacity-80 transition duration-200 group-hover/logo:scale-108 group-hover/logo:opacity-100 group-hover/logo:drop-shadow-[0_0_10px_rgb(142_68_255/0.7)] group-focus-visible/logo:opacity-100"
     />
   )
+  const visit = pick(`Visitar ${s.name}`, `Visit ${s.name}`)
   return s.url ? (
-    <a href={s.url} target="_blank" rel="noopener noreferrer" tabIndex={hidden ? -1 : undefined} aria-label={hidden ? undefined : s.name} className="group/logo grid h-full place-items-center">
+    <a
+      href={s.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabIndex={hidden ? -1 : undefined}
+      title={visit}
+      aria-label={hidden ? undefined : `${visit} ${pick('(se abre en otra pestaña)', '(opens in a new tab)')}`}
+      className="group/logo relative grid h-full place-items-center"
+    >
       {img}
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="absolute -top-1 -right-3.5 size-3.5 fill-none stroke-lilac stroke-[2.5] opacity-70 transition duration-200 group-hover/logo:translate-x-0.5 group-hover/logo:-translate-y-0.5 group-hover/logo:opacity-100">
+        <path d="M7 17 17 7M8 7h9v9" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
     </a>
   ) : (
     <span className="group/logo grid h-full place-items-center">{img}</span>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { useFound, useTotal } from './huntStore'
-import { FAREWELL, HUNT } from './season'
+import { useFound, useHuntDone, useTotal } from './huntStore'
+import { HUNT } from './season'
+import { Coupon } from './Coupon'
 import { tr } from '../../../../shared/i18n/tr'
 import { getLang } from '../../../../shared/i18n/lang'
 
@@ -19,21 +20,25 @@ const close = 'absolute top-2 right-2.5 cursor-pointer text-lg leading-none text
 
 /**
  * Búsqueda de la época en el inicio (huevitos en Pascuas, regalitos en Navidad, calabacitas en Halloween):
- * la primera vez de cada época avisa del juego, al encontrar uno muestra el contador un ratito y al juntar todos, el festejo.
+ * la primera vez de cada época avisa del juego, al encontrar uno muestra el contador un ratito y al juntar todos, el festejo
+ * con el cupón. El progreso queda guardado: completada, sólo queda un botoncito para volver a ver el cupón.
  */
 export function TreasureHunt() {
   const found = useFound().size
   const total = useTotal()
+  const done = useHuntDone()
   const [intro, setIntro] = useState(false)
-  const [dismissed, setDismissed] = useState(0)
+  // lo encontrado en visitas anteriores no muestra el contador al entrar
+  const [dismissed, setDismissed] = useState(found)
+  const [reopened, setReopened] = useState(false)
   const count = found > dismissed
 
   // el aviso aparece una sola vez por época (se recuerda que ya se vio), un momento después de entrar
   useEffect(() => {
-    if (!HUNT || found > 0 || total === 0 || seenIntro(HUNT.key)) return
+    if (!HUNT || found > 0 || done || total === 0 || seenIntro(HUNT.key)) return
     const t = setTimeout(() => setIntro(true), 2200)
     return () => clearTimeout(t)
-  }, [total, found])
+  }, [total, found, done])
 
   // cada uno que se encuentra muestra el contador unos segundos (el último deja el festejo hasta cerrarlo)
   useEffect(() => {
@@ -56,20 +61,39 @@ export function TreasureHunt() {
     }
   }
 
-  if (count && found >= total)
+  const closePrize = () => {
+    setDismissed(found)
+    setReopened(false)
+  }
+
+  if ((count && found >= total) || reopened)
     return (
       <div role="status" className={card}>
         {h.icon}
         <div>
           <p className="font-display text-[20px] leading-none tracking-[0.06em] text-white">{en ? `YOU FOUND ALL ${total}!` : `¡ENCONTRASTE ${los.toUpperCase()} ${total}!`}</p>
           <p className="mt-1.5 text-sm leading-snug text-body">
-            {en ? `You collected all the ${tr(h.things)}.` : `Juntaste ${todos} ${los} ${h.things}.`} {tr(FAREWELL[h.key])}
+            {en ? `You collected all the ${tr(h.things)}.` : `Juntaste ${todos} ${los} ${h.things}.`}
           </p>
+          <Coupon en={en} />
         </div>
-        <button type="button" onClick={() => setDismissed(found)} aria-label={tr('Cerrar')} className={close}>
+        <button type="button" onClick={closePrize} aria-label={tr('Cerrar')} className={close}>
           ×
         </button>
       </div>
+    )
+
+  if (done)
+    return (
+      <button
+        type="button"
+        onClick={() => setReopened(true)}
+        aria-label={en ? 'See your ExitLag coupon' : 'Ver tu cupón de ExitLag'}
+        title={en ? 'Your coupon' : 'Tu cupón'}
+        className="fixed right-5 bottom-24 z-30 grid size-12 animate-pop-in cursor-pointer place-items-center rounded-full border border-violet-hi/35 bg-night/92 shadow-[0_12px_30px_-10px_rgb(0_0_0/0.8)] backdrop-blur-md transition-transform hover:scale-110 max-md:right-4 max-md:bottom-4"
+      >
+        {h.item(0, 'w-6')}
+      </button>
     )
 
   if (count)

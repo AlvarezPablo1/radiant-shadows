@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { cx } from '../../../../shared/lib/cx'
-import { findTreat, registerTreat, useFound } from './huntStore'
+import { findTreat, registerTreat, useFound, useHuntDone } from './huntStore'
 import { HUNT } from './season'
 import { tr } from '../../../../shared/i18n/tr'
 
@@ -10,10 +10,12 @@ import { tr } from '../../../../shared/i18n/tr'
  */
 export function HiddenTreat({ id, look = 0, className }: { id: string; look?: number; className?: string }) {
   const found = useFound()
+  const done = useHuntDone()
   const [popping, setPopping] = useState(false)
   // se anota en el total de la búsqueda mientras está en la página
   useEffect(() => (HUNT ? registerTreat(id) : undefined), [id])
-  if (!HUNT || (found.has(id) && !popping)) return null
+  // ya encontrado, o la búsqueda de esta época ya se completó (el último sigue visible mientras salta)
+  if (!HUNT || ((found.has(id) || done) && !popping)) return null
   const pick = () => {
     if (popping) return
     setPopping(true)

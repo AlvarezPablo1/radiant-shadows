@@ -33,7 +33,10 @@ try {
     return route.fulfill({ path })
   })
 
-  if (process.argv.includes('--motion')) {
+  if (process.argv.includes('--hunt')) {
+    const { checkHunt } = await import('./hunt.mjs')
+    await checkHunt(context)
+  } else if (process.argv.includes('--motion')) {
     await checkMotion(page)
     assert.deepEqual(errors, [])
   } else await checkSite()
