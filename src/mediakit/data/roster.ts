@@ -1,6 +1,7 @@
 import type { Content } from '../../shared/content/content'
 import { ofTeam, type Member } from '../../shared/content/rosters'
 import type { Person, Roster, RosterId } from '../types'
+import { DEFAULT_SPONSORS, type KitSponsor } from '../lib/sponsors'
 
 export const STAFF_ROLES = ['COACH', 'ASSISTANT', 'PERFCOACH', 'TEAM MANAGER']
 
@@ -50,13 +51,14 @@ const placeholders = (rid: RosterId, tweaks: LocalTweaks): Person[] =>
     return { id, name: `Jugador ${i}`, role: 'Jugador', ig: '', x: '', photo: tweaks[id]?.photo, active: true }
   })
 
-/** Los rosters del mediakit salen de lo cargado en /admin (jugadores y cuerpo técnico de cada equipo) */
-export function rostersFrom(content: Content, tweaks: LocalTweaks): Record<RosterId, Roster> {
+/** Los rosters del mediakit salen de lo cargado en /admin (jugadores y cuerpo técnico de cada equipo); los sponsors, de Marca */
+export function rostersFrom(content: Content, tweaks: LocalTweaks, kitSponsors: KitSponsor[] = DEFAULT_SPONSORS): Record<RosterId, Roster> {
+  const sponsors = kitSponsors.map(({ name, logo }) => ({ name, logo }))
   const build = (rid: RosterId): Roster => {
     const { team, label } = TEAMS[rid]
     const players = ofTeam(content.players, team).map((m, i) => person(rid, m, m.role || 'Jugador', i < 5, tweaks))
     const staff = ofTeam(content.coaches, team).map((m) => person(rid, m, staffRole(m.role), true, tweaks))
-    return { id: rid, label, players: players.length ? players : placeholders(rid, tweaks), staff }
+    return { id: rid, label, players: players.length ? players : placeholders(rid, tweaks), staff, sponsors }
   }
   return { main: build('main'), gc: build('gc') }
 }

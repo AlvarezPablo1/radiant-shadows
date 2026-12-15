@@ -25,15 +25,13 @@ export function CanvasBar({ s, feedOk, storyOk, goFormat, guides, setGuides, gui
   return (
     <div className="canvas-bar">
       <nav className="formats" aria-label="Formato">
-        {FORMAT_IDS.filter((f) => f !== 'story' || storyOk).map((f) => {
-          const off = f === 'feed' && !feedOk
-          return (
-            <button key={f} aria-pressed={format === f} aria-disabled={off} className={(format === f ? 'on ' : '') + (off ? 'off' : '')} onClick={() => goFormat(f)} title={off ? 'Las publicaciones no tan relevantes no van en este formato' : `${FORMATS[f].w}×${FORMATS[f].h}`}>
-              <i className={'ratio r-' + f} />
-              {FORMATS[f].label}
-            </button>
-          )
-        })}
+        {/* sólo los formatos en los que se publica este tipo (p. ej. lo poco relevante no va al Feed IG) */}
+        {FORMAT_IDS.filter((f) => (f !== 'story' || storyOk) && (f !== 'feed' || feedOk)).map((f) => (
+          <button key={f} aria-pressed={format === f} className={format === f ? 'on' : ''} onClick={() => goFormat(f)} title={`${FORMATS[f].w}×${FORMATS[f].h}`}>
+            <i className={'ratio r-' + f} />
+            {FORMATS[f].label}
+          </button>
+        ))}
       </nav>
       <div className="canvas-tools">
         <div className="guides-wrap">

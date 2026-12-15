@@ -121,3 +121,49 @@
 .logo-row img {
   width: 100%;
 }
+
+/* sponsors (Marca) */
+.sponsor-list li {
+  gap: 6px;
+}
+.sponsor-thumb {
+  flex: none;
+  width: 52px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff08;
+  overflow: hidden;
+  cursor: pointer;
+}
+.sponsor-thumb:hover {
+  border-color: var(--violet, #8e44ff);
+}
+.sponsor-thumb img,
+.sponsor-thumb .thumb-empty {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+}
+.sponsor-name {
+  flex: 1;
+  min-width: 0;
+}
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}
+.ico:disabled {
+  opacity: 0.3;
+  cursor: default;
+}

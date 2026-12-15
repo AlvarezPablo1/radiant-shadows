@@ -11,7 +11,6 @@ import { MascotPicker } from './post/MascotPicker'
 import { PeoplePicker } from './post/PeoplePicker'
 import { PostFields } from './post/PostFields'
 import { Advanced, Field, Seg } from './ui'
-import { useUI } from './uiContext'
 
 export function Step({ n, title, aside, children, defaultOpen = true }: { n?: number; title: string; aside?: ReactNode; children: ReactNode; defaultOpen?: boolean }) {
   const [open, setOpen] = useState(defaultOpen)
@@ -56,7 +55,6 @@ const MVP_DESIGNS = [
 
 export function PostPanel({ s }: { s: AppState }) {
   const { doc } = s
-  const ui = useUI()
   const t = postType(doc.type)
   const cat = categoryOf(doc)
   // sólo los diseños que tiene esta publicación (en ese orden; el primero es el de por defecto)
@@ -70,9 +68,9 @@ export function PostPanel({ s }: { s: AppState }) {
 
   const warnFeed = (next: PostDoc) => {
     const nt = postType(next.type)
+    // si el tipo nuevo no va al Feed IG, esa opción desaparece: se pasa a historia
     if (s.format === 'feed' && !nt.feed(next)) {
       s.setFormat('story')
-      ui.toast('Recordá que las publicaciones no tan relevantes no van en el Feed de IG.', 'warn')
     } else if (s.format === 'story' && nt.story && !nt.story(next)) {
       // bienvenidas y despedidas no se suben a historias
       s.setFormat('feed')

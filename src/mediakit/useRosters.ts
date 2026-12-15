@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { DEFAULT_CONTENT, type Content } from '../shared/content/content'
 import { loadContent } from '../shared/content/load'
 import { rostersFrom, type LocalTweaks } from './data/roster'
+import { useKitSponsors } from './lib/sponsors'
 
 const LS_TWEAKS = 'rs-roster-tweaks-v1'
 
@@ -29,7 +30,8 @@ export function useRosters(initial: LocalTweaks) {
       cancelled = true
     }
   }, [])
-  const rosters = useMemo(() => rostersFrom(content, tweaks), [content, tweaks])
+  const sponsors = useKitSponsors()
+  const rosters = useMemo(() => rostersFrom(content, tweaks, sponsors), [content, tweaks, sponsors])
   /** cambia (o, con `undefined`, vuelve al de /admin) un dato local de una persona */
   const tweakPerson = useCallback(
     (id: string, patch: LocalTweaks[string]) =>

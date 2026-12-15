@@ -5,6 +5,7 @@ import { addCustomFont, customFonts, fileFontName, fontFamily, hasOfficial, remo
 import { pickFile } from '../lib/images'
 import { Icon } from './icons'
 import { Field } from './ui'
+import { SponsorsSection } from './SponsorsSection'
 import { useUI } from './uiContext'
 
 const FONT_FILES = '.otf,.ttf,.woff,.woff2'
@@ -82,6 +83,8 @@ export function BrandPanel() {
           ))}
         </div>
       </section>
+
+      <SponsorsSection />
 
       <section>
         <h2>Logos</h2>

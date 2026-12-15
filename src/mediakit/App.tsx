@@ -66,11 +66,7 @@ export default function App({ project, open }: { project: Project; open: (p: Pro
   const scale = Math.max(0.05, Math.min((box.w - 40) / W, (box.h - 40) / H))
 
   const goFormat = (f: FormatId) => {
-    if (f === 'feed' && !feedOk) {
-      ui.toast('Recordá que las publicaciones no tan relevantes no van en este formato (Feed IG).', 'warn')
-      return
-    }
-    if (f === 'story' && !storyOk) return
+    if ((f === 'feed' && !feedOk) || (f === 'story' && !storyOk)) return
     s.setSelected(null)
     s.setFormat(f)
   }

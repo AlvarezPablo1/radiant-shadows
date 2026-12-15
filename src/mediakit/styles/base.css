@@ -120,10 +120,6 @@ textarea {
 .formats button.on em {
   color: #e8d9ff;
 }
-.formats button.off {
-  color: var(--muted);
-  cursor: not-allowed;
-}
 .ratio {
   display: inline-block;
   border: 2px solid currentColor;

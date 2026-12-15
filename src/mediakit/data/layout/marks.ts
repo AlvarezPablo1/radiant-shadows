@@ -1,6 +1,7 @@
 import { C } from '../../brand'
 import type { Layer, TextLayer } from '../../types'
 import { I, T, type Ctx } from './core'
+import { sponsorRow } from './sponsorRow'
 
 /** nombre de la tipografía del "Stream ON" (subida desde la pestaña Marca) */
 export const STREAM_FONT = 'Deep Shadows'
@@ -14,6 +15,7 @@ const TITLE_BINDS = new Set(['title', 'neonTitle', 'neon1', 'neon2', 'panelTitle
  *    como protagonista) no se repite; en Stream ON no va (queda sólo el isotipo del fondo).
  *  - "VALORANT" va arriba a la derecha, chico, y siempre detrás de los jugadores.
  *  - el titular del Stream ON usa su tipografía propia.
+ *  - los sponsors del panel van en fila chica, donde no tapen nada (ver sponsorRow).
  */
 export function brandMarks(c: Ctx, layers: Layer[]): Layer[] {
   const { W, u, d } = c
@@ -40,5 +42,5 @@ export function brandMarks(c: Ctx, layers: Layer[]): Layer[] {
   out.splice(firstPhoto < 0 ? out.length : firstPhoto, 0, tag)
 
   if (stream) out = out.map((l) => (l.type === 'text' && l.bind && TITLE_BINDS.has(l.bind) ? { ...l, font: STREAM_FONT } : l))
-  return out
+  return [...out, ...sponsorRow(c, out)]
 }

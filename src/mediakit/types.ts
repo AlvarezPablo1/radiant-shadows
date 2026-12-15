@@ -156,6 +156,8 @@ export interface Roster {
   label: string
   players: Person[]
   staff: Person[]
+  /** los sponsors cargados en el panel (van chicos en las plantillas) */
+  sponsors: { name: string; logo: string }[]
 }
 
 export interface PostDoc {
