@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 
 /*
  * Quitar el fondo de una foto, en el navegador (sin servidor): misma herramienta y modelo que usa el mediakit.
- * El modelo pesa unos MB: se descarga en segundo plano al entrar al admin y queda en la caché del navegador.
+ * El modelo pesa unos MB: se descarga al pedir un recorte y queda en la caché del navegador.
  */
 
 export type CutoutStatus = 'idle' | 'loading' | 'ready' | 'error'
@@ -31,24 +31,6 @@ const config = () => ({
   device: ('gpu' in navigator ? 'gpu' : 'cpu') as 'gpu' | 'cpu',
   output: { format: 'image/png' as const },
 })
-
-let preloading: Promise<void> | null = null
-
-/** Descarga el modelo en segundo plano (se llama al entrar al admin) */
-export function preloadCutout() {
-  if (!preloading) {
-    setStatus('loading')
-    preloading = import('@imgly/background-removal')
-      .then(({ preload }) => preload(config()))
-      .then(() => setStatus('ready'))
-      .catch((e) => {
-        console.warn('No se pudo preparar la herramienta para quitar fondos', e)
-        setStatus('error')
-        preloading = null
-      })
-  }
-  return preloading
-}
 
 /** Achica la foto (no hace falta más de 1600 px) para que el recorte sea rápido */
 async function shrink(blob: Blob, max = 1600): Promise<Blob> {
@@ -84,18 +66,20 @@ export async function trimTransparent(blob: Blob): Promise<Blob> {
 
 /** Devuelve la foto sin fondo, como PNG transparente recortado a la persona */
 export async function removeBackground(source: Blob, name: string, onProgress?: (text: string) => void): Promise<File> {
-  const { removeBackground: rb } = await import('@imgly/background-removal')
-  if (status === 'loading') {
-    onProgress?.('Terminando de preparar la herramienta…')
-    await preloading
+  setStatus('loading')
+  try {
+    const { removeBackground: rb } = await import('@imgly/background-removal')
+    onProgress?.('Quitando el fondo…')
+    const out = await rb(await shrink(source), {
+      ...config(),
+      progress: (key: string, cur: number, total: number) =>
+        onProgress?.(key.startsWith('fetch') ? `Descargando la herramienta… ${total ? Math.round((cur / total) * 100) : 0}%` : 'Quitando el fondo…'),
+    })
+    setStatus('ready')
+    const base = name.replace(/\.[a-z0-9]+$/i, '')
+    return new File([await trimTransparent(out)], `${base}-sin-fondo.png`, { type: 'image/png' })
+  } catch (error) {
+    setStatus('error')
+    throw error
   }
-  onProgress?.('Quitando el fondo…')
-  const out = await rb(await shrink(source), {
-    ...config(),
-    progress: (key: string, cur: number, total: number) =>
-      onProgress?.(key.startsWith('fetch') ? `Descargando la herramienta… ${total ? Math.round((cur / total) * 100) : 0}%` : 'Quitando el fondo…'),
-  })
-  setStatus('ready')
-  const base = name.replace(/\.[a-z0-9]+$/i, '')
-  return new File([await trimTransparent(out)], `${base}-sin-fondo.png`, { type: 'image/png' })
 }

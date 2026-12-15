@@ -3,7 +3,7 @@ import { cx } from '../shared/lib/cx'
 import { Background } from '../shared/ui/Background'
 import { Kicker } from '../shared/ui/Kicker'
 import { AgendaCalendar } from './AgendaCalendar'
-import { loadAgenda, saveAgenda } from './api'
+import { loadAgenda, saveAgenda, type Agenda } from './api'
 import { EventForm } from './EventForm'
 import type { AgendaEvent } from './types'
 
@@ -14,14 +14,15 @@ type Status = { kind: 'idle' | 'saving' | 'ok' | 'error'; text?: string }
 
 /** /agenda: calendario de contenido del staff (sólo con la sesión del admin; no se comparte con la web) */
 export function AgendaApp() {
-  const [events, setEvents] = useState<AgendaEvent[] | null>(null)
+  const [agenda, setAgenda] = useState<Agenda | null>(null)
+  const events = agenda?.items ?? null
   const [error, setError] = useState('')
   const [editing, setEditing] = useState<{ event: AgendaEvent; isNew: boolean } | null>(null)
   const [status, setStatus] = useState<Status>({ kind: 'idle' })
 
   useEffect(() => {
     loadAgenda()
-      .then((list) => (list === null ? location.replace('/admin') : setEvents(list)))
+      .then((list) => (list === null ? location.replace('/admin') : setAgenda(list)))
       .catch((e: Error) => setError(e.message))
   }, [])
   useEffect(() => {
@@ -31,18 +32,23 @@ export function AgendaApp() {
   }, [status])
 
   async function commit(next: AgendaEvent[], done: string) {
-    setEditing(null)
+    if (!agenda || status.kind === 'saving') return
     setStatus({ kind: 'saving' })
     try {
-      await saveAgenda(next)
-      setEvents(next)
+      const version = await saveAgenda(next, agenda.version)
+      setAgenda({ items: next, version })
+      setEditing(null)
       setStatus({ kind: 'ok', text: done })
     } catch (e) {
       setStatus({ kind: 'error', text: (e as Error).message })
     }
   }
 
-  const add = (date: string) => setEditing({ event: { id: Date.now().toString(36), date, title: '', type: 'publicacion' }, isNew: true })
+  const edit = (event: AgendaEvent, isNew = false) => {
+    setStatus({ kind: 'idle' })
+    setEditing({ event, isNew })
+  }
+  const add = (date: string) => edit({ id: Date.now().toString(36), date, title: '', type: 'publicacion' }, true)
   const save = (e: AgendaEvent) => {
     const list = events ?? []
     const isNew = !list.some((x) => x.id === e.id)
@@ -66,11 +72,13 @@ export function AgendaApp() {
         ) : events === null ? (
           <p className="mt-24 text-center font-display text-[24px] tracking-[0.2em] text-muted">CARGANDO…</p>
         ) : (
-          <AgendaCalendar events={events} onAdd={add} onEdit={(e) => setEditing({ event: e, isNew: false })} />
+          <AgendaCalendar events={events} onAdd={add} onEdit={edit} />
         )}
       </main>
 
       <EventForm
+        saving={status.kind === 'saving'}
+        error={status.kind === 'error' ? status.text : undefined}
         event={editing?.event ?? null}
         isNew={!!editing?.isNew}
         onSave={save}
@@ -78,7 +86,7 @@ export function AgendaApp() {
         onClose={() => setEditing(null)}
       />
 
-      {status.kind !== 'idle' && (
+      {!editing && status.kind !== 'idle' && (
         <p
           role="status"
           className={cx(

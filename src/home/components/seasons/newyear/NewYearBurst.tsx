@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { NEW_YEAR } from '../../../lib/season'
-import { CELEBRATE_ON_ENTRY } from './Confetti'
+import { CELEBRATE_ON_ENTRY } from './celebration'
 import { pick } from '../../../../shared/i18n/tr'
 
 const RISE = 700 // el cohete sube

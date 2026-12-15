@@ -4,7 +4,7 @@ import { cx } from '../../../../shared/lib/cx'
 const SHELL = 'M10 1 C 4.5 1, 1 11, 1 16 C 1 22, 5 25, 10 25 C 15 25, 19 22, 19 16 C 19 11, 15.5 1, 10 1 Z'
 
 /** colores de los huevitos pintados: fondo, franja y detalles */
-export const EGG_LOOKS = [
+const EGG_LOOKS = [
   { base: '#a970ff', band: '#ffc65c', dot: '#ffffff' },
   { base: '#ffc65c', band: '#8e44ff', dot: '#ff8fcf' },
   { base: '#ff8fcf', band: '#ffffff', dot: '#8e44ff' },

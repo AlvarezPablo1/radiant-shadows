@@ -1,7 +1,7 @@
 import type { CalendarEvent } from '../../shared/content/events'
 import type { Team } from '../data/teams'
 import type { Page } from '../types'
-import { upcomingMatches } from '../../shared/calendar/events'
+import { featuredMatch } from '../../shared/calendar/events'
 
 /**
  * Qué equipo "manda" en la pantalla (logo del nav y mascota del héroe):
@@ -11,6 +11,6 @@ import { upcomingMatches } from '../../shared/calendar/events'
  */
 export function activeTeam(page: Page, isHome: boolean, events: CalendarEvent[]): Team {
   if (page.path.startsWith('/equipo/game-changers')) return 'gc'
-  if (isHome) return upcomingMatches(events, 1)[0]?.team === 'Game Changers' ? 'gc' : 'main'
+  if (isHome) return featuredMatch(events)?.team === 'Game Changers' ? 'gc' : 'main'
   return 'main'
 }

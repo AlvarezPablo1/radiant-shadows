@@ -5,7 +5,7 @@ import { rostersFrom, type LocalTweaks } from './data/roster'
 
 const LS_TWEAKS = 'rs-roster-tweaks-v1'
 
-function readTweaks(): LocalTweaks {
+export function readTweaks(): LocalTweaks {
   try {
     return JSON.parse(localStorage.getItem(LS_TWEAKS) ?? '{}') as LocalTweaks
   } catch {
@@ -14,10 +14,10 @@ function readTweaks(): LocalTweaks {
 }
 
 /** Jugadores y staff desde /admin + los ajustes locales (titulares, fotos cambiadas para una placa) */
-export function useRosters() {
+export function useRosters(initial: LocalTweaks) {
   const [content, setContent] = useState<Content>(DEFAULT_CONTENT)
   const [ready, setReady] = useState(false)
-  const [tweaks, setTweaks] = useState<LocalTweaks>(readTweaks)
+  const [tweaks, setTweaks] = useState<LocalTweaks>(initial)
   useEffect(() => {
     let cancelled = false
     loadContent().then((c) => {
@@ -29,14 +29,6 @@ export function useRosters() {
       cancelled = true
     }
   }, [])
-  useEffect(() => {
-    try {
-      localStorage.setItem(LS_TWEAKS, JSON.stringify(tweaks))
-    } catch {
-      /* sin almacenamiento: los ajustes duran hasta cerrar la pestaña */
-    }
-  }, [tweaks])
-
   const rosters = useMemo(() => rostersFrom(content, tweaks), [content, tweaks])
   /** cambia (o, con `undefined`, vuelve al de /admin) un dato local de una persona */
   const tweakPerson = useCallback(

@@ -1,13 +1,38 @@
+import { COLLECTION_KEYS } from './collections'
 import { DEFAULT_CONTENT, type Content } from './content'
 
-/** Lo guardado desde /admin, completado con el contenido del código. Sin conexión o sin API (npm run dev) devuelve el del código. */
-export async function loadContent(): Promise<Content> {
+const CACHE = 'rs-public-content-v1'
+
+function cached(): Partial<Content> {
   try {
-    const r = await fetch('/api/content')
-    if (!r.ok) return DEFAULT_CONTENT
-    return { ...DEFAULT_CONTENT, ...((await r.json()) as Partial<Content>) }
+    const data = JSON.parse(localStorage.getItem(CACHE) ?? '{}')
+    return Object.fromEntries(COLLECTION_KEYS.filter((key) => Array.isArray(data[key])).map((key) => [key, data[key]]))
   } catch {
-    return DEFAULT_CONTENT
+    return {}
+  }
+}
+
+/** Sólo contenido público. Una lista vacía o eliminada explícitamente reemplaza la copia vieja. */
+export async function loadContent(): Promise<Content> {
+  const previous = cached()
+  try {
+    const response = await fetch('/api/content')
+    if (!response.ok) throw new Error('Contenido no disponible')
+    const data = await response.json()
+    const missing = new Set(response.headers.get('X-Missing-Collections')?.split(','))
+    const next: Partial<Content> = {}
+    for (const key of COLLECTION_KEYS) {
+      const value = missing.has(key) ? previous[key] : data[key]
+      if (Array.isArray(value)) Object.assign(next, { [key]: value })
+    }
+    try {
+      localStorage.setItem(CACHE, JSON.stringify(next))
+    } catch {
+      // La cuota del navegador no debería impedir mostrar el contenido actualizado.
+    }
+    return { ...DEFAULT_CONTENT, ...next }
+  } catch {
+    return { ...DEFAULT_CONTENT, ...previous }
   }
 }
 

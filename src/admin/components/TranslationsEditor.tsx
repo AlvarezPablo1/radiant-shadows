@@ -5,6 +5,7 @@ import { textsOf } from '../../shared/content/translatable'
 import { ActionButton } from '../../shared/ui/ActionButton'
 import { cx } from '../../shared/lib/cx'
 import { loadTranslations, saveTranslations, translateTexts } from '../lib/api'
+import { useUnsaved } from '../lib/useUnsaved'
 import { SCHEMAS } from '../schemas'
 import { inputCls } from './styles'
 
@@ -14,7 +15,7 @@ type Status = { kind: 'idle' | 'busy' | 'ok' | 'error'; text?: string }
  * Web en inglés: lo que se carga en el panel se traduce solo al guardarlo. Acá se ve cada texto con su traducción
  * para corregir la que no quede bien, y se puede pedir que se traduzca lo que haya quedado sin traducir.
  */
-export function TranslationsEditor({ content }: { content: Content }) {
+export function TranslationsEditor({ content, onDirty }: { content: Content; onDirty: (dirty: boolean) => void }) {
   const [map, setMap] = useState<Record<string, string> | null>(null)
   const [edits, setEdits] = useState<Record<string, string>>({})
   const [status, setStatus] = useState<Status>({ kind: 'idle' })
@@ -25,10 +26,14 @@ export function TranslationsEditor({ content }: { content: Content }) {
 
   // los textos de cada sección que hoy se muestran en la web (lo viejo que ya no está no aparece)
   const groups = COLLECTION_KEYS.map((k) => ({ key: k, label: SCHEMAS.find((s) => s.key === k)!.label, texts: textsOf(k, content[k]) })).filter((g) => g.texts.length)
-  const all = groups.flatMap((g) => g.texts)
-  const missing = map ? all.filter((t) => !(t in map)) : []
+  const [onlyMissing, setOnlyMissing] = useState(false)
+  const all = [...new Set(groups.flatMap((g) => g.texts))]
+  const missing = map ? all.filter((t) => !Object.hasOwn(map, t) || !map[t].trim()) : []
   const changed = Object.keys(edits).length > 0
   const busy = status.kind === 'busy'
+
+  useUnsaved(changed || busy)
+  useEffect(() => onDirty(changed || busy), [changed, busy, onDirty])
 
   async function run(task: () => Promise<Record<string, string>>, done: string) {
     setStatus({ kind: 'busy' })
@@ -54,7 +59,7 @@ export function TranslationsEditor({ content }: { content: Content }) {
         </div>
         <div className="flex flex-wrap gap-2">
           {missing.length > 0 && (
-            <ActionButton variant="ghost" onClick={() => run(() => translateTexts(missing), 'Traducido')} disabled={busy}>
+            <ActionButton variant="ghost" onClick={() => run(() => translateTexts(missing), 'Traducido')} disabled={busy || changed}>
               TRADUCIR LO QUE FALTA ({missing.length})
             </ActionButton>
           )}
@@ -64,9 +69,14 @@ export function TranslationsEditor({ content }: { content: Content }) {
         </div>
       </header>
 
+      {map && <label className="flex cursor-pointer items-center gap-2 text-sm text-mist">
+        <input type="checkbox" checked={onlyMissing} onChange={(e) => setOnlyMissing(e.target.checked)} />
+        Solo pendientes ({missing.length} de {all.length} textos únicos)
+      </label>}
       {!map && status.kind !== 'error' && <p className="text-muted">Cargando…</p>}
       {map &&
-        groups.map((g) => (
+        groups.map((g) => onlyMissing ? { ...g, texts: g.texts.filter((text) => missing.includes(text)) } : g)
+          .filter((g) => g.texts.length).map((g) => (
           <div key={g.key} className="flex flex-col gap-2.5">
             <h2 className="mt-2 font-display text-[15px] tracking-[0.3em] text-muted">{g.label.toUpperCase()}</h2>
             <ul className="flex flex-col gap-2.5">
@@ -76,6 +86,7 @@ export function TranslationsEditor({ content }: { content: Content }) {
                   <li key={es} className="grid grid-cols-2 items-center gap-4 rounded-2xl border border-violet-hi/20 bg-night/50 p-3.5 max-md:grid-cols-1 max-md:gap-2">
                     <p className="text-[14px] text-body">{es}</p>
                     <input
+                      disabled={busy}
                       value={value}
                       placeholder="Sin traducir"
                       aria-label={`En inglés: ${es}`}

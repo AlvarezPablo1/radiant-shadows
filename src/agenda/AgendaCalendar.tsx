@@ -22,7 +22,7 @@ interface Props {
  */
 export function AgendaCalendar({ events: all, onAdd, onEdit }: Props) {
   const [selected, setSelected] = useState(todayKey)
-  const [month, setMonth] = useState(() => addMonths(new Date(), 0))
+  const [month, setMonth] = useState(() => addMonths(fromKey(todayKey()), 0))
   const calendar = useRef<HTMLElement>(null)
   // los completados de meses anteriores se ocultan (no se borran): se pueden volver a ver cuando se quiera
   const [showOld, setShowOld] = useState(false)
@@ -60,7 +60,7 @@ export function AgendaCalendar({ events: all, onAdd, onEdit }: Props) {
           <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-display text-[40px] leading-none tracking-[0.03em] text-white max-md:text-[30px]">{monthLabel(month).toUpperCase()}</h2>
             <div className="flex items-center gap-2">
-              <button type="button" onClick={() => (setSelected(todayKey()), setMonth(addMonths(new Date(), 0)))} className={navBtn + ' px-4'}>
+              <button type="button" onClick={() => (setSelected(todayKey()), setMonth(addMonths(fromKey(todayKey()), 0)))} className={navBtn + ' px-4'}>
                 HOY
               </button>
               <button type="button" aria-label="Mes anterior" onClick={() => setMonth((m) => addMonths(m, -1))} className={navBtn + ' w-10'}>

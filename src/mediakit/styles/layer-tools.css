@@ -1,0 +1,138 @@
+/* barra agregar */
+.add-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+.tool {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 2px 6px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: none;
+  cursor: pointer;
+  font-size: 10px;
+  color: var(--muted);
+}
+.tool:hover {
+  background: var(--panel-2);
+  border-color: var(--line-2);
+  color: var(--text);
+}
+.tool b {
+  font-size: 17px;
+  line-height: 20px;
+  height: 20px;
+  color: var(--text);
+}
+.tool b.serif {
+  font-family: Fraunces, serif;
+}
+.tool img {
+  width: 20px;
+  height: 20px;
+}
+.tool select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+}
+
+/* capas */
+.layers li {
+  border: 1px solid transparent;
+}
+.layers li .grip {
+  color: var(--line-2);
+  font-size: 10px;
+  letter-spacing: -2px;
+  cursor: grab;
+}
+.layers li:hover .grip {
+  color: var(--muted);
+}
+.layers li.drop {
+  border-top: 2px solid var(--violet-hi);
+}
+.layers li.dragging {
+  opacity: 0.4;
+}
+.row-actions {
+  display: flex;
+  opacity: 0;
+}
+.layers li:hover .row-actions,
+.layers li.on .row-actions {
+  opacity: 1;
+}
+.ico.active {
+  color: var(--warn);
+}
+
+/* barra del lienzo */
+.btn.active {
+  background: #7415c12e;
+  border-color: var(--violet-hi);
+  color: #fff;
+}
+.guides-wrap {
+  position: relative;
+  display: flex;
+  gap: 2px;
+}
+.popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  width: 230px;
+  background: var(--panel);
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 0 18px 40px #000c;
+}
+.num {
+  display: grid;
+  grid-template-columns: 1fr 64px 14px;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+}
+.num input {
+  padding: 5px 7px !important;
+  text-align: right;
+}
+.num em {
+  font-style: normal;
+  color: var(--muted);
+  font-size: 11px;
+}
+.mascot-grid {
+  margin-bottom: 12px;
+}
+.formats button span {
+  font-weight: 600;
+}
+.tabs button {
+  font-weight: 600;
+  letter-spacing: 0;
+  font-size: 12.5px;
+}
+.btn {
+  font-weight: 500;
+}
+.btn.primary {
+  font-weight: 600;
+}
+.editor-dialog { background: transparent; border: 0; color: inherit; padding: 0; max-width: none }
+.editor-dialog::backdrop { background: #000000b0; backdrop-filter: blur(3px) }
+.layers li:focus-within .row-actions { opacity: 1 }
+.layer-select { padding: 0; background: transparent; border: 0; cursor: pointer; text-align: left; font-weight: inherit }

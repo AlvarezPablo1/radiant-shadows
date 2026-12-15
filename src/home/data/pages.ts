@@ -1,4 +1,4 @@
-import type { Page } from '../types'
+import type { Page } from '../types.js'
 
 /* Contenido de cada sección: título y texto del encabezado. Las que no tienen pantalla propia muestran "Próximamente". */
 

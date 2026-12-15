@@ -1,4 +1,4 @@
-import { Fragment, useState, type ReactNode } from 'react'
+import { Fragment, useState } from 'react'
 import type { Layer } from '../types'
 import type { AppState } from '../state'
 import { Icon } from './icons'
@@ -28,7 +28,7 @@ export function LayersPanel({ s, values }: { s: AppState; values: Record<string,
   const canDrop = (to: string, nested: boolean) => !!drag && drag !== to && (nested ? dragNested && groupKey(drag) === groupKey(to) : !dragNested)
   const moveNested = (id: string, dir: number) => s.setLayers((ls) => moveInGroup(ls, id, dir))
 
-  const row = (key: string, members: Layer[], label: ReactNode, sub: string | undefined, kind: string, nested = false) => {
+  const row = (key: string, members: Layer[], label: string, sub: string | undefined, kind: string, nested = false) => {
     const all = members.map((l) => l.id)
     const on = all.every((id) => selection.includes(id))
     const visible = members.some((l) => l.visible)
@@ -68,7 +68,16 @@ export function LayersPanel({ s, values }: { s: AppState; values: Record<string,
           <Icon name={kind === 'text' ? 'text' : kind === 'image' ? 'image' : kind === 'group' ? 'copy' : 'shape'} size={12} />
         </span>
         <span className="lname">
-          {label}
+          <span className="group-name">
+            {kind === 'group' && (
+              <button className="group-toggle" aria-expanded={open === label}
+                aria-label={(open === label ? 'Cerrar grupo ' : 'Abrir grupo ') + label}
+                onClick={e => { e.stopPropagation(); setOpen(o => o === label ? null : label) }}>
+                <Icon name="chevron" size={12} />
+              </button>
+            )}
+            <button type="button" className="layer-select" aria-pressed={on}>{label}</button>
+          </span>
           {sub && <small>{sub}</small>}
         </span>
         <span className="row-actions">
@@ -96,9 +105,9 @@ export function LayersPanel({ s, values }: { s: AppState; values: Record<string,
       {sel.length === 1 && <LayerProps s={s} l={sel[0]} values={values} />}
       {sel.length > 1 && <MultiProps s={s} sel={sel} values={values} />}
       <section className="layers-sec">
-        <h4>
+        <h2>
           Capas <span className="h-hint">arrastrá para ordenar · los elementos que van juntos están agrupados</span>
-        </h4>
+        </h2>
         <ul className="layers">
           {entries(layers).map((en) =>
             en.kind === 'one' ? (
@@ -108,12 +117,7 @@ export function LayersPanel({ s, values }: { s: AppState; values: Record<string,
                 {row(
                   'g:' + en.name,
                   en.layers,
-                  <span className="group-name">
-                    <button className="group-toggle" aria-expanded={open === en.name} aria-label={open === en.name ? 'Cerrar grupo' : 'Ver los elementos del grupo'} onClick={(e) => (e.stopPropagation(), setOpen((o) => (o === en.name ? null : en.name)))}>
-                      <Icon name="chevron" size={12} />
-                    </button>
-                    {en.name}
-                  </span>,
+                  en.name,
                   `${en.layers.length} elementos`,
                   'group',
                 )}

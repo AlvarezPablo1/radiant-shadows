@@ -22,20 +22,37 @@ export function useLinkTransition() {
   const [leaving, setLeaving] = useState(false)
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let navigating = false
+    const dragon = new Image()
+    if (!motion.matches) {
+      dragon.src = '/brand/mascots/dragon-transicion.webp'
+      void dragon.decode().catch(() => {})
+    }
     let timer: ReturnType<typeof setTimeout>
     const onClick = (e: MouseEvent) => {
+      if (motion.matches) return
       const href = sectionLink(e)
       if (!href) return
       e.preventDefault()
+      if (navigating) return
+      navigating = true
       setLeaving(true)
       timer = setTimeout(() => {
-        sessionStorage.setItem('rs-nav', '1')
+        try {
+          sessionStorage.setItem('rs-nav', '1')
+        } catch {
+          // La navegación también funciona si el navegador bloquea el almacenamiento.
+        }
         location.assign(href)
       }, LEAVE_MS)
     }
     // al volver con "atrás" el navegador puede restaurar la página con la cortina puesta
-    const onShow = (e: PageTransitionEvent) => e.persisted && setLeaving(false)
+    const onShow = (e: PageTransitionEvent) => {
+      if (!e.persisted) return
+      navigating = false
+      setLeaving(false)
+    }
     document.addEventListener('click', onClick)
     window.addEventListener('pageshow', onShow)
     return () => {

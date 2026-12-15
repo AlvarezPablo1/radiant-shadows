@@ -3,6 +3,7 @@ import { EVENT_TYPES, type CalendarEvent } from '../../../shared/content/events'
 import { useContent } from '../../lib/useContent'
 import { upcomingEvents, upcomingMatches } from '../../../shared/calendar/events'
 import { addMonths, fromKey, monthLabel, todayKey } from '../../../shared/calendar/dates'
+import { useNow } from '../../../shared/lib/hooks'
 import { cx } from '../../../shared/lib/cx'
 import { enter } from '../../lib/enter'
 import type { Page } from '../../types'
@@ -15,7 +16,7 @@ import { tr } from '../../../shared/i18n/tr'
 /** Calendario mensual con los eventos de data/events.ts (al tocar un día se ve su detalle) y debajo los próximos partidos */
 export function CalendarPage({ page, ready }: { page: Page; ready: boolean }) {
   const [selected, setSelected] = useState(todayKey)
-  const [month, setMonth] = useState(() => addMonths(new Date(), 0))
+  const [month, setMonth] = useState(() => addMonths(fromKey(todayKey()), 0))
 
   const { events } = useContent()
   const byDay = useMemo(() => {
@@ -25,8 +26,9 @@ export function CalendarPage({ page, ready }: { page: Page; ready: boolean }) {
     }
     return map
   }, [events])
-  const upcoming = useMemo(() => upcomingEvents(events, 4), [events])
-  const matches = useMemo(() => upcomingMatches(events, 6), [events])
+  const now = useNow(30_000)
+  const upcoming = upcomingEvents(events, 4, now)
+  const matches = upcomingMatches(events, 6, now)
   const calendar = useRef<HTMLElement>(null)
 
   // elegir un día de otro mes (los grises) también cambia de mes
@@ -42,7 +44,7 @@ export function CalendarPage({ page, ready }: { page: Page; ready: boolean }) {
   }
   const goToday = () => {
     setSelected(todayKey())
-    setMonth(addMonths(new Date(), 0))
+    setMonth(addMonths(fromKey(todayKey()), 0))
   }
 
   return (

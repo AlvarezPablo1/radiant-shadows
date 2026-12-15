@@ -36,20 +36,20 @@ export function FollowBand() {
           </a>
         </div>
 
-        <ul className="grid gap-5">
+        <ul className="grid min-w-0 grid-cols-1 gap-5">
           {others.map((s) => (
             <li key={s.name}>
               <a
                 href={s.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-full items-center gap-5 rounded-3xl border border-violet-hi/25 bg-night/55 p-7 backdrop-blur-md transition-[border-color,translate] duration-200 hover:-translate-y-1 hover:border-violet-hi/70"
+                className="flex h-full items-center gap-5 max-sm:gap-3 max-sm:p-4 rounded-3xl border border-violet-hi/25 bg-night/55 p-7 backdrop-blur-md transition-[border-color,translate] duration-200 hover:-translate-y-1 hover:border-violet-hi/70"
               >
                 <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-violet/25 text-white">
                   <SocialIcon icon={s.icon} className="size-6" />
                 </span>
-                <span>
-                  <span className="block font-display text-[30px] leading-none tracking-[0.04em] text-white">{s.name.toUpperCase()}</span>
+                <span className="min-w-0 wrap-anywhere">
+                  <span className="block font-display text-[30px] max-sm:text-[24px] leading-none tracking-[0.04em] text-white">{s.name.toUpperCase()}</span>
                   <span className="mt-1 block text-sm text-muted">{s.handle}</span>
                 </span>
               </a>

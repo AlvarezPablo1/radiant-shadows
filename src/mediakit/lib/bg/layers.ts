@@ -4,7 +4,7 @@ import { loadImage } from '../images'
 import { lerp, radial, type Draw } from './tools'
 
 /** imagen de fondo propia (foto, captura…), oscurecida */
-export async function photo({ ctx, r, w, h }: Draw) {
+export async function photo({ ctx, r, w, h }: Draw, strict = false) {
   if (!r.image) return
   try {
     const img = await loadImage(r.image)
@@ -24,8 +24,8 @@ export async function photo({ ctx, r, w, h }: Draw) {
     ctx.drawImage(tmp, 0, 0)
     ctx.fillStyle = `rgba(0,0,16,${r.imageDim})`
     ctx.fillRect(0, 0, w, h)
-  } catch {
-    /* imagen no disponible: se sigue con el fondo procedural */
+  } catch (error) {
+    if (strict) throw error
   }
 }
 
@@ -60,7 +60,7 @@ export function shadows({ ctx, r, w, h, S, rand }: Draw) {
 }
 
 /** SILUETA del dragón / isotipo grande, tenue y teñida de violeta */
-export async function silhouette({ ctx, r, w, h, S, rand }: Draw) {
+export async function silhouette({ ctx, r, w, h, S, rand }: Draw, strict = false) {
   const src = r.silhouette === 'gc' ? LOGOS.gc.negative : LOGOS.main.negative
   try {
     const img = await loadImage(src)
@@ -83,8 +83,8 @@ export async function silhouette({ ctx, r, w, h, S, rand }: Draw) {
     const cy = r.preset === 'humo' ? h / 2 : h * (0.4 + rand() * 0.25)
     ctx.drawImage(tint, cx - iw / 2, cy - ih / 2)
     ctx.restore()
-  } catch {
-    /* ignore */
+  } catch (error) {
+    if (strict) throw error
   }
 }
 

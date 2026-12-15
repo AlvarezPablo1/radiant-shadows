@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react'
+import { lazy, Suspense, useRef, type ReactNode } from 'react'
 import { cx } from '../../../shared/lib/cx'
 import { Kicker } from '../../../shared/ui/Kicker'
 import { enter } from '../../lib/enter'
@@ -6,15 +6,16 @@ import type { Team } from '../../data/teams'
 import type { Page } from '../../types'
 import { GlowText, type GlowHandle } from './GlowText'
 import { HeroVideo } from './HeroVideo'
-import { Fireworks } from '../seasons/newyear/Fireworks'
-import { IS_HALLOWEEN, IS_NEW_YEAR, NEW_YEAR, PATRIA } from '../../lib/season'
-import { Bats } from '../seasons/halloween/Bats'
-import { Fog } from '../seasons/halloween/Fog'
-import { DragonEggs } from '../seasons/easter/DragonEggs'
+import { IS_MALVINAS, IS_EASTER, IS_HALLOWEEN, IS_NEW_YEAR, NEW_YEAR, PATRIA } from '../../lib/season'
 import { HiddenTreat } from '../seasons/hunt/HiddenTreat'
-import { MalvinasBackdrop } from '../seasons/patria/Malvinas'
 import { PatriaGreeting } from '../seasons/patria/PatriaGreeting'
 import { pick, tr } from '../../../shared/i18n/tr'
+
+const Fireworks = lazy(() => import('../seasons/newyear/Fireworks').then(({ Fireworks }) => ({ default: Fireworks })))
+const Bats = lazy(() => import('../seasons/halloween/Bats').then(({ Bats }) => ({ default: Bats })))
+const Fog = lazy(() => import('../seasons/halloween/Fog').then(({ Fog }) => ({ default: Fog })))
+const DragonEggs = lazy(() => import('../seasons/easter/DragonEggs').then(({ DragonEggs }) => ({ default: DragonEggs })))
+const MalvinasBackdrop = lazy(() => import('../seasons/patria/Malvinas').then(({ MalvinasBackdrop }) => ({ default: MalvinasBackdrop })))
 
 /**
  * Héroe de la home: todo centrado sobre el video del dragón.
@@ -27,17 +28,17 @@ export function HomeHero({ page, ready, actions, team }: { page: Page; ready: bo
   const fire = useRef<GlowHandle>(null)
   const flash = () => [radiant, shadows, fire].forEach((r) => r.current?.flash())
   return (
-    <main className="relative z-2 flex min-h-svh flex-col items-center justify-center px-6 pt-[calc(var(--header-h)+40px+16vh)] pb-16 text-center max-md:px-4 max-md:pt-[calc(var(--header-h)+24px)] max-md:pb-14">
+    <section className="relative z-2 flex min-h-svh flex-col items-center justify-center px-6 pt-[calc(var(--header-h)+40px+16vh)] pb-16 text-center max-md:px-4 max-md:pt-[calc(var(--header-h)+24px)] max-md:pb-14">
       <HeroVideo team={team} onNearEnd={flash} />
       {/* la primera semana del año, fuegos artificiales detrás de los textos */}
-      <Fireworks />
+      {IS_NEW_YEAR && <Suspense fallback={null}><Fireworks /></Suspense>}
       {/* en Halloween, murciélagos que cruzan y niebla abajo */}
-      <Bats />
-      <Fog />
+      {IS_HALLOWEEN && <Suspense fallback={null}><Bats /></Suspense>}
+      {IS_HALLOWEEN && <Suspense fallback={null}><Fog /></Suspense>}
       {/* en Pascuas, huevos de dragón flotando a los costados; y uno de los escondidos de la búsqueda de la época */}
-      <DragonEggs />
+      {IS_EASTER && <Suspense fallback={null}><DragonEggs /></Suspense>}
       {/* el 2 de abril, las islas Malvinas detrás del título */}
-      <MalvinasBackdrop />
+      {IS_MALVINAS && <Suspense fallback={null}><MalvinasBackdrop /></Suspense>}
       <HiddenTreat id="heroe" look={3} className="right-[14%] bottom-[9%] max-md:right-[4%] max-md:bottom-[4%]" />
       {/* sombra suave detrás de los textos para que se lean sobre el dragón */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_55%,rgb(0_0_0/0.45),transparent_75%)]" />
@@ -95,6 +96,6 @@ export function HomeHero({ page, ready, actions, team }: { page: Page; ready: bo
       </div>
       <p className={cx('relative mt-6 max-w-150 text-[17px] leading-[1.6] text-body max-md:text-[15px]', enter(ready, 'delay-240'))}>{tr(page.text)}</p>
       <div className={cx('relative flex justify-center', enter(ready, 'delay-320'))}>{actions}</div>
-    </main>
+    </section>
   )
 }

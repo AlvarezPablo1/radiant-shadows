@@ -1,19 +1,11 @@
 import type { FieldDef } from '../admin/schemas'
-import type { CalendarItem, TypeStyles } from '../shared/calendar/types'
+import type { CalendarItem } from '../shared/calendar/types'
+
+import { AGENDA_TYPES } from './categories'
+export { AGENDA_TYPES }
 
 /** Un evento de la agenda de contenido (es sólo del staff: no se comparte con la web) */
 export type AgendaEvent = CalendarItem & { id: string }
-
-/** Tipos de la agenda, con su color en el calendario */
-export const AGENDA_TYPES: TypeStyles = {
-  publicacion: { label: 'Publicación', color: '#8e44ff' },
-  video: { label: 'Video / Reel', color: '#3dd6c6' },
-  stream: { label: 'Stream', color: '#4fa3ff' },
-  partido: { label: 'Partido', color: '#ffb347' },
-  reunion: { label: 'Reunión', color: '#ff6fb5' },
-  tryouts: { label: 'Tryouts', color: '#D42300' },
-  otro: { label: 'Otro', color: '#ffffff' },
-}
 
 /** Campos del formulario (los mismos componentes que usa el admin) */
 export const AGENDA_FIELDS: FieldDef[] = [

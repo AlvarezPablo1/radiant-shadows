@@ -1,5 +1,6 @@
 import { generateText, jsonSchema, Output } from 'ai'
-import { readJson, writeJson } from './content.js'
+import { readDocument, saveVersioned } from './versioned.js'
+import { readJson } from './content.js'
 
 /**
  * Traducción al inglés del contenido del panel, con la IA de Vercel (AI Gateway).
@@ -16,7 +17,24 @@ export type Translations = Record<string, string>
 
 export const readTranslations = async () => (await readJson<Translations>(FILE)) ?? {}
 
-export const writeTranslations = (map: Translations) => writeJson(FILE, map)
+/** Releer después de la generación y combinar sólo los cambios de este pedido. */
+export async function writeTranslations(edits: Translations, mode: 'manual' | 'automatic'): Promise<Translations> {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const { items, version } = await readDocument(FILE)
+    if (items !== null && (typeof items !== 'object' || Array.isArray(items) || !Object.values(items).every((v) => typeof v === 'string'))) {
+      throw new Error('Diccionario inválido')
+    }
+    const current = (items ?? {}) as Translations
+    const additions = Object.entries(edits).filter(([key]) =>
+      mode === 'manual' || !Object.hasOwn(current, key) || !current[key].trim(),
+    )
+    const next = { ...current, ...Object.fromEntries(additions) }
+    const result = await saveVersioned(FILE, next, version)
+    if (result.ok) return next
+    if (result.status !== 409) break
+  }
+  throw new Error('El diccionario cambió durante el guardado. Volvé a intentar.')
+}
 
 const INSTRUCTIONS = `You translate website content for Radiant Shadows, an Argentine Valorant esports organization, from Argentine Spanish into natural English.
 Rules:
@@ -48,13 +66,13 @@ async function translateBatch(texts: string[]): Promise<string[]> {
 /** Traduce los textos que todavía no tienen traducción y las guarda. Devuelve todas las traducciones. */
 export async function translateMissing(texts: string[]): Promise<Translations> {
   const map = await readTranslations()
-  const missing = [...new Set(texts.map((t) => t.trim()).filter((t) => t && !(t in map)))]
+  const missing = [...new Set(texts.map((t) => t.trim()).filter((t) => t && (!Object.hasOwn(map, t) || !map[t].trim())))]
   if (!missing.length) return map
+  const edits: Translations = Object.create(null)
   for (let i = 0; i < missing.length; i += BATCH) {
     const chunk = missing.slice(i, i + BATCH)
     const done = await translateBatch(chunk)
-    chunk.forEach((es, j) => (map[es] = done[j].trim() || es))
+    chunk.forEach((es, j) => (edits[es] = done[j].trim() || es))
   }
-  await writeTranslations(map)
-  return map
+  return writeTranslations(edits, 'automatic')
 }

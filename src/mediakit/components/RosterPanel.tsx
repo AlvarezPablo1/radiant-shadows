@@ -96,12 +96,12 @@ export function RosterPanel({ s }: { s: AppState }) {
         )}
       </section>
       <section>
-        <h4>Jugadores</h4>
+        <h2>Jugadores</h2>
         {r.players.map((p) => row(p, false))}
       </section>
       {r.staff.length > 0 && (
         <section>
-          <h4>Cuerpo técnico</h4>
+          <h2>Cuerpo técnico</h2>
           {r.staff.map((p) => row(p, true))}
           <p className="info-line">
             <Icon name="info" size={13} />

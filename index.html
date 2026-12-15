@@ -2,8 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
-    <script src="/no-zoom.js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#000010" />
     <meta name="description" content="Radiant Shadows — equipo de esports de Valorant. El fuego sigue." />
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -15,11 +14,12 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Saira:wdth,wght@125,600;125,900&family=Rock+Salt&family=Sora:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Saira:wdth,wght@125,600;125,900&family=Rock+Salt&family=Sora:wght@400;500;600;700&display=swap" /></noscript>
     <!-- silueta del dragón de la transición entre secciones: lista antes del primer click -->
-    <link rel="preload" href="/brand/mascots/dragon-transicion.webp" as="image" />
+    <link rel="preload" href="/brand/mascots/dragon-transicion.webp" as="image" media="(prefers-reduced-motion: no-preference)" />
     <title>Radiant Shadows · Esports de Valorant</title>
     <style>
-      /* Entrada: el logo crece desde el centro de la pantalla y, mientras crece, el fondo se desvanece
-         y aparece la página detrás. Va acá para que esté listo antes de pintar. */
+      /* Entrada: el logo crece desde el centro de la pantalla hasta desaparecer y recién ahí se va el fondo
+         oscuro y aparece la página (fondo, dragón y textos juntos). Va acá para que esté listo antes de pintar.
+         Si se cambia la duración (2s), ajustar también src/home/lib/useReveal.ts. */
       #splash {
         display: none;
       }
@@ -29,13 +29,13 @@
         inset: 0;
         z-index: 100;
         pointer-events: none;
-        animation: splash-end 0s linear 1.6s forwards;
+        animation: splash-end 0s linear 2s forwards;
       }
       #splash .cover {
         position: absolute;
         inset: 0;
         background: #000010;
-        animation: splash-cover 1.6s linear forwards;
+        animation: splash-cover 2s linear forwards;
       }
       #splash .logo {
         position: absolute;
@@ -49,41 +49,43 @@
         filter: drop-shadow(0 0 28px rgba(142, 68, 255, 0.7));
         will-change: transform, opacity;
         animation:
-          splash-zoom 1.6s linear forwards,
-          splash-logo 1.6s linear forwards;
+          splash-zoom 2s linear forwards,
+          splash-logo 2s linear forwards;
       }
       /* quieto, un pequeño amague hacia atrás y después crece hasta salirse de la pantalla */
       @keyframes splash-zoom {
         0%,
-        38% {
+        30% {
           transform: scale(1);
           animation-timing-function: ease-in-out;
         }
-        50% {
+        40% {
           transform: scale(0.86);
           animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.35);
         }
+        78%,
         100% {
           transform: scale(40);
         }
       }
+      /* el logo se desvanece cuando ya cubre la pantalla */
       @keyframes splash-logo {
         0%,
         62% {
           opacity: 1;
         }
-        92%,
+        76%,
         100% {
           opacity: 0;
         }
       }
-      /* el fondo oscuro se va mientras el logo crece: la home aparece detrás */
+      /* el fondo oscuro tapa todo hasta que el logo desapareció; después se va de una sola vez */
       @keyframes splash-cover {
         0%,
-        54% {
+        76% {
           opacity: 1;
+          animation-timing-function: ease-out;
         }
-        84%,
         100% {
           opacity: 0;
         }
@@ -111,7 +113,7 @@
   <body>
     <div id="splash" aria-hidden="true">
       <div class="cover"></div>
-      <img class="logo" src="/brand/logos/rs-splash.webp" alt="" fetchpriority="high" />
+      <img class="logo" data-src="/brand/logos/rs-splash.webp" alt="" fetchpriority="high" />
     </div>
     <script>
       // una sola vez por visita, y nunca si la persona pidió menos movimiento
@@ -125,6 +127,8 @@
         }
         if (!calm && !sessionStorage.getItem('rs-splash')) {
           sessionStorage.setItem('rs-splash', '1')
+          var logo = s.querySelector('img')
+          logo.src = logo.dataset.src
           s.dataset.play = ''
           document.documentElement.classList.add('splashing')
         } else s.remove()

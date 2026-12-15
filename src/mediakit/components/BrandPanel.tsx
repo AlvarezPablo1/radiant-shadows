@@ -1,3 +1,4 @@
+import { Dialog } from './Dialog'
 import { useState } from 'react'
 import { C, FONT_ROLES, LOGOS, type FontRole } from '../brand'
 import { addCustomFont, customFonts, fileFontName, fontFamily, hasOfficial, removeCustomFont, removeRoleFont, roleFontName, uploadRoleFont, useFontsVersion } from '../lib/fonts'
@@ -18,7 +19,7 @@ export function BrandPanel() {
   return (
     <div className="panel-scroll">
       <section>
-        <h4>Fuentes en uso</h4>
+        <h2>Fuentes en uso</h2>
         <ul className="font-list">
           {roles.map((r) => {
             const f = FONT_ROLES[r]
@@ -63,7 +64,7 @@ export function BrandPanel() {
       </section>
 
       <section>
-        <h4>Paleta</h4>
+        <h2>Paleta</h2>
         <div className="palette">
           {[
             ['Violeta Radiant', C.violet],
@@ -83,7 +84,7 @@ export function BrandPanel() {
       </section>
 
       <section>
-        <h4>Logos</h4>
+        <h2>Logos</h2>
         <div className="logo-row">
           {[LOGOS.main.positive, LOGOS.main.negative, LOGOS.gc.positive, LOGOS.gc.negative].map((l) => (
             <img key={l} src={l} alt="" />
@@ -117,55 +118,54 @@ function FontModal({ initialUse, onClose, onSave }: { initialUse: FontRole | 'ot
   const [use, setUse] = useState<FontRole | 'otra'>(initialUse)
   const roles = Object.keys(FONT_ROLES) as FontRole[]
   return (
-    <div className="modal-back" onMouseDown={onClose}>
-      <div className="modal small" role="dialog" aria-modal aria-labelledby="font-modal-title" onMouseDown={(e) => e.stopPropagation()}>
-        <h3 id="font-modal-title">Agregar fuente</h3>
-        <Field label="Archivo (.otf, .ttf, .woff)">
-          <button
-            className="btn file-btn"
-            onClick={async () => {
-              const f = await pickFile(FONT_FILES)
-              if (!f) return
-              setFile(f)
-              if (!name) setName(fileFontName(f))
-            }}
-          >
-            <Icon name="plus" size={14} />
-            {file ? file.name : 'Elegir archivo'}
-          </button>
-        </Field>
-        <Field label="Nombre identificatorio" hint="Así va a aparecer en el selector de fuentes">
-          <input value={name} placeholder="Ej: Cooper BT Bold" onChange={(e) => setName(e.target.value)} />
-        </Field>
-        <Field label="¿Para qué se usa?">
-          <div className="use-list">
-            {roles.map((r) => (
-              <label key={r} className={'use-opt' + (use === r ? ' on' : '')}>
-                <input type="radio" name="font-use" checked={use === r} onChange={() => setUse(r)} />
-                <span>
-                  <strong>{FONT_ROLES[r].label}</strong>
-                  <em>{FONT_ROLES[r].use} · reemplaza a la actual</em>
-                </span>
-              </label>
-            ))}
-            <label className={'use-opt' + (use === 'otra' ? ' on' : '')}>
-              <input type="radio" name="font-use" checked={use === 'otra'} onChange={() => setUse('otra')} />
+    <Dialog titleId="font-modal-title" onClose={onClose} small>
+      <h3 id="font-modal-title">Agregar fuente</h3>
+      <Field label="Archivo (.otf, .ttf, .woff)">
+        <button
+          className="btn file-btn"
+          onClick={async () => {
+            const f = await pickFile(FONT_FILES)
+            if (!f) return
+            setFile(f)
+            if (!name) setName(fileFontName(f))
+          }}
+        >
+          <Icon name="plus" size={14} />
+          {file ? file.name : 'Elegir archivo'}
+        </button>
+      </Field>
+      <Field label="Nombre identificatorio" hint="Así va a aparecer en el selector de fuentes">
+        <input value={name} placeholder="Ej: Cooper BT Bold" onChange={(e) => setName(e.target.value)} />
+      </Field>
+      <div className="field" role="group" aria-labelledby="font-use-label">
+        <span id="font-use-label" className="field-label">¿Para qué se usa?</span>
+        <div className="use-list">
+          {roles.map((r) => (
+            <label key={r} className={'use-opt' + (use === r ? ' on' : '')}>
+              <input type="radio" name="font-use" checked={use === r} onChange={() => setUse(r)} />
               <span>
-                <strong>Otro uso</strong>
-                <em>Se suma como opción extra en el selector de fuentes</em>
+                <strong>{FONT_ROLES[r].label}</strong>
+                <em>{FONT_ROLES[r].use} · reemplaza a la actual</em>
               </span>
             </label>
-          </div>
-        </Field>
-        <div className="modal-actions">
-          <button className="btn ghost" onClick={onClose}>
-            Cancelar
-          </button>
-          <button className="btn primary" disabled={!file || !name.trim()} onClick={() => file && onSave(file, use, name.trim())}>
-            Guardar fuente
-          </button>
+          ))}
+          <label className={'use-opt' + (use === 'otra' ? ' on' : '')}>
+            <input type="radio" name="font-use" checked={use === 'otra'} onChange={() => setUse('otra')} />
+            <span>
+              <strong>Otro uso</strong>
+              <em>Se suma como opción extra en el selector de fuentes</em>
+            </span>
+          </label>
         </div>
       </div>
-    </div>
+      <div className="modal-actions">
+        <button className="btn ghost" onClick={onClose}>
+          Cancelar
+        </button>
+        <button className="btn primary" disabled={!file || !name.trim()} onClick={() => file && onSave(file, use, name.trim())}>
+          Guardar fuente
+        </button>
+      </div>
+    </Dialog>
   )
 }

@@ -12,6 +12,7 @@ interface Props {
   bg: BgRecipe
   values: Record<string, string>
   imageFor: (l: ImageLayer) => string | undefined
+  reject: (error: Error) => void
   onDone: (url: string) => void
   /** tamaño de noticia de la web: el diseño de X entero y centrado, con el fondo al tamaño completo */
   size?: NewsSize
@@ -22,15 +23,34 @@ export function ExportStage(p: Props) {
   const ref = useRef<Konva.Stage>(null)
   const { w, h } = p.size ? NEWS_SIZES[p.size] : FORMATS[p.fmt]
   useEffect(() => {
-    // los assets ya están cargados y en caché: esperamos a que React/Konva pinten
-    const id = setTimeout(() => {
-      const st = ref.current!
-      st.find('.overlay').forEach((n) => n.hide())
-      p.onDone(st.toDataURL({ pixelRatio: 1, mimeType: p.mime, quality: 0.95 }))
-    }, 450)
-    return () => clearTimeout(id)
-    // se monta una vez por exportación
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+    const expected = 1 + p.layers.filter((l) => l.visible && l.type === 'image' && p.imageFor(l)).length
+    let frame = 0
+    const timeout = window.setTimeout(() => {
+      cancelAnimationFrame(frame)
+      p.reject(new Error('El lienzo no terminó de cargar'))
+    }, 15000)
+    const capture = () => {
+      const stage = ref.current
+      // Las imágenes y el fondo se incorporan a Konva en renders independientes.
+      if (!stage || stage.find('Image').length < expected || document.fonts.status === 'loading') {
+        frame = requestAnimationFrame(capture)
+        return
+      }
+      clearTimeout(timeout)
+      try {
+        stage.draw()
+        const url = stage.toDataURL({ pixelRatio: 1, mimeType: p.mime, quality: 0.95 })
+        if (!url || url === 'data:,') throw new Error('Lienzo vacío')
+        p.onDone(url)
+      } catch (error) {
+        p.reject(error as Error)
+      }
+    }
+    frame = requestAnimationFrame(capture)
+    return () => {
+      clearTimeout(timeout)
+      cancelAnimationFrame(frame)
+    }
+  }, [p])
   return <CanvasStage ref={ref} width={w} height={h} scale={1} bg={p.bg} layers={p.layers} values={p.values} imageFor={p.imageFor} selection={[]} onSelect={() => {}} onChange={() => {}} interactive={false} content={p.size ? fitX(w, h) : undefined} />
 }

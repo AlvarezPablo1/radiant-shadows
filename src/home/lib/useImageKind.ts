@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /** 'cutout': recorte sin fondo (bordes transparentes) · 'photo': imagen con fondo */
 export type ImageKind = 'cutout' | 'photo'
@@ -9,6 +9,7 @@ const cache = new Map<string, Promise<ImageKind>>()
 function detect(src: string): Promise<ImageKind> {
   return new Promise((resolve) => {
     const img = new Image()
+    img.decoding = 'async'
     img.crossOrigin = 'anonymous'
     img.onload = () => {
       try {
@@ -32,20 +33,25 @@ function detect(src: string): Promise<ImageKind> {
 }
 
 /** si la imagen es un recorte o tiene fondo (undefined mientras se averigua) */
-export function useImageKind(src?: string): ImageKind | undefined {
+export function useImageKind(src?: string) {
+  const frame = useRef<HTMLDivElement>(null)
   const [found, setFound] = useState<{ src: string; kind: ImageKind }>()
   useEffect(() => {
-    if (!src) return
+    if (!src || !frame.current) return
     let alive = true
-    let p = cache.get(src)
-    if (!p) {
-      p = detect(src)
+    // Evitar descargar la portada oculta y analizar las tarjetas que todavía están lejos.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || !alive) return
+      observer.disconnect()
+      const p = cache.get(src) ?? detect(src)
       cache.set(src, p)
-    }
-    p.then((kind) => alive && setFound({ src, kind }))
+      p.then((kind) => alive && setFound({ src, kind }))
+    }, { rootMargin: '700px 0px' })
+    observer.observe(frame.current)
     return () => {
+      observer.disconnect()
       alive = false
     }
   }, [src])
-  return src && found?.src === src ? found.kind : undefined
+  return { frame, kind: src && found?.src === src ? found.kind : undefined }
 }

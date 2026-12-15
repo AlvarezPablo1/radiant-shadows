@@ -18,7 +18,7 @@ export function NewsVisual({ item, color, className }: { item: NewsItem; color: 
   const content = useContent()
   const group = ofTeam(content.players, 'Masculino').filter((p) => p.photo)
   const roster = item.showRoster && group.length > 0 && item.category !== 'tryouts'
-  const kind = useImageKind(item.image && !roster && item.category !== 'tryouts' ? item.image : undefined)
+  const { frame, kind } = useImageKind(item.image && !roster && item.category !== 'tryouts' ? item.image : undefined)
   // imagen con fondo: entera, sin recortarla
   if (item.image && kind === 'photo' && !roster && item.category !== 'tryouts') return <FullImage src={item.image} className={className} />
   // noticia de una persona (recorte sin fondo): placa con su nombre y su foto (las de comunidad no llevan placa)
@@ -27,7 +27,7 @@ export function NewsVisual({ item, color, className }: { item: NewsItem; color: 
     if (name) return <PersonArt name={name} photo={item.image} className={className} />
   }
   return (
-    <div
+    <div ref={frame}
       style={{ background: `radial-gradient(ellipse at 50% 80%, ${color}55, transparent 70%), linear-gradient(to bottom, rgb(122 40 226 / 0.35), rgb(0 0 16 / 0.7))` }}
       className={cx('relative shrink-0 overflow-hidden', className)}
     >

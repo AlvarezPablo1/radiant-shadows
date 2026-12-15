@@ -1,17 +1,10 @@
-import { put } from '@vercel/blob'
+import { storeUrl, readVersioned, saveVersioned } from './versioned.js'
 import { COLLECTION_KEYS, type CollectionKey } from '../src/shared/content/collections.js'
 
 /**
  * Contenido editable guardado en Vercel Blob: un JSON por sección en content/<sección>.json.
  * Se lee por URL directa (no con list/head) para no gastar operaciones del plan.
  */
-function storeUrl() {
-  const token = process.env.BLOB_READ_WRITE_TOKEN
-  if (!token) throw new Error('Falta BLOB_READ_WRITE_TOKEN')
-  // el token tiene la forma vercel_blob_rw_<idDelStore>_<secreto>
-  return `https://${token.split('_')[3].toLowerCase()}.public.blob.vercel-storage.com`
-}
-
 const path = (key: CollectionKey) => `content/${key}.json`
 
 /**
@@ -32,19 +25,26 @@ export async function readJson<T>(file: string): Promise<T | null> {
 
 /** Todas las secciones guardadas (las que nunca se guardaron no aparecen) */
 export async function readAll() {
-  const entries = await Promise.all(COLLECTION_KEYS.map(async (k) => [k, await readCollection(k)] as const))
-  return Object.fromEntries(entries.filter(([, v]) => v !== null))
-}
-
-export const writeCollection = (key: CollectionKey, items: unknown[]) => writeJson(path(key), items)
-
-export async function writeJson(file: string, value: unknown) {
-  await put(file, JSON.stringify(value), {
-    access: 'public',
-    addRandomSuffix: false,
-    allowOverwrite: true,
-    contentType: 'application/json',
-    // la web pública lo ve actualizado en hasta ~1 minuto
-    cacheControlMaxAge: 60,
+  const results = await Promise.allSettled(COLLECTION_KEYS.map(readCollection))
+  const content: Partial<Record<CollectionKey, unknown[]>> = {}
+  const failed: CollectionKey[] = []
+  results.forEach((result, index) => {
+    const key = COLLECTION_KEYS[index]
+    if (result.status === 'rejected' || (result.value !== null && !Array.isArray(result.value))) {
+      failed.push(key)
+    } else if (result.value !== null) content[key] = result.value
   })
+  return { content, failed }
 }
+
+/** El editor requiere una lectura completa con versiones para poder guardar. */
+export async function readForEditor() {
+  const entries = await Promise.all(COLLECTION_KEYS.map(async (key) => [key, await readVersioned(path(key))] as const))
+  return {
+    content: Object.fromEntries(entries.filter(([, v]) => v.items !== null).map(([k, v]) => [k, v.items])),
+    versions: Object.fromEntries(entries.map(([k, v]) => [k, v.version])),
+  }
+}
+
+export const writeCollection = (key: CollectionKey, items: unknown[], version: string | null) =>
+  saveVersioned(path(key), items, version)

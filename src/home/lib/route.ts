@@ -9,6 +9,7 @@ export const normalizePath = (pathname: string) => pathname.replace(/\/+$/, '') 
 const PAGES = SECTIONS.flatMap((s) => s.children ?? [s])
 
 export function resolvePage(path: string): Page {
+  if (/^\/noticias\/[^/]+$/.test(path)) return PAGES.find((p) => p.path === '/noticias')!
   if (path === CONTACT_PATH) return HOME
   return PAGES.find((p) => p.path === path) ?? HOME
 }

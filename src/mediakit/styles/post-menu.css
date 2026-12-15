@@ -1,0 +1,164 @@
+/* ================= v4: menú de publicaciones ================= */
+.cat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.cat-grid .cat:last-child:nth-child(odd) {
+  grid-column: span 2;
+}
+.cat {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  padding: 10px 6px 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: #191226;
+  color: #d9c2ff;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    border-color 0.12s;
+}
+.cat:hover {
+  border-color: #8e44ff66;
+}
+.cat.on {
+  background: #8a2bd6;
+  color: #fff;
+}
+.subtypes {
+  margin-top: 14px;
+}
+.sub-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.sub {
+  font-family: 'Young Serif', serif;
+  font-size: 13px;
+  padding: 9px 6px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: #191226;
+  color: #d9d4e6;
+  cursor: pointer;
+}
+.sub:hover {
+  border-color: #8e44ff66;
+}
+.sub.on {
+  background: #8a2bd6;
+  color: #fff;
+}
+.designs {
+  grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+}
+.di-panels {
+  background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 8px);
+  opacity: 0.6;
+}
+.di-panels::before,
+.di-panels::after {
+  display: none;
+}
+.di-card::before {
+  left: 3px;
+  width: 11px;
+  top: 4px;
+  bottom: 4px;
+  opacity: 0.45;
+}
+.di-card::after {
+  right: 3px;
+  width: 7px;
+  top: 8px;
+  height: 5px;
+}
+.realname {
+  margin-bottom: 6px;
+}
+.size-field {
+  display: grid;
+  grid-template-columns: 32px 1fr auto 32px;
+  align-items: center;
+  gap: 6px;
+}
+.size-field input {
+  text-align: center;
+}
+.size-field .unit {
+  font-size: 11px;
+  color: var(--muted);
+}
+.side-head a.logout {
+  margin-left: auto;
+  text-decoration: none;
+}
+
+/* opciones avanzadas (plegable) */
+.advanced {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.advanced > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  padding: 4px 0;
+  user-select: none;
+}
+.advanced > summary::-webkit-details-marker {
+  display: none;
+}
+.advanced > summary:hover {
+  color: var(--fg, #fff);
+}
+.advanced > summary svg {
+  transition: transform 0.15s;
+}
+.advanced[open] > summary svg {
+  transform: rotate(90deg);
+}
+.advanced-body {
+  padding-top: 8px;
+}
+
+/* íconos de los diseños Póster y Marco */
+.di-poster::before {
+  left: 0;
+  right: 0;
+  top: 5px;
+  bottom: 9px;
+  opacity: 0.4;
+}
+.di-poster::after {
+  left: 3px;
+  right: 3px;
+  bottom: 5px;
+  height: 7px;
+}
+.di-frame::before {
+  left: 3px;
+  right: 3px;
+  top: 3px;
+  height: 17px;
+  opacity: 0.45;
+  outline: 1.5px solid var(--ember, #ffa53a);
+  outline-offset: 1px;
+}
+.di-frame::after {
+  left: 4px;
+  width: 12px;
+  bottom: 5px;
+  height: 5px;
+}

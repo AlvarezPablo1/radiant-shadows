@@ -15,7 +15,7 @@ export type { Guides } from './canvas/guides'
 /** el lienzo de la placa: fondo, elementos, selección (clic, Shift o recuadro), guías e imantado */
 export const CanvasStage = forwardRef<Konva.Stage, StageProps>(function CanvasStage(p, ref) {
   const fontsV = useFontsVersion()
-  const bg = useBackground(p.bg, p.width, p.height)
+  const bg = useBackground(p.bg, p.width, p.height, p.interactive === false)
   const tr = useRef<Konva.Transformer>(null)
   const stageRef = useRef<Konva.Stage | null>(null)
   const [snap, setSnap] = useState<{ x?: number; y?: number } | null>(null)

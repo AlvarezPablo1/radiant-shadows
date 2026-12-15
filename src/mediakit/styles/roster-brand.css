@@ -1,0 +1,123 @@
+/* roster */
+.roster-name {
+  margin-top: 10px;
+}
+.roster-row {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.roster-row.off {
+  opacity: 0.6;
+}
+.roster-row .two {
+  margin-bottom: 6px;
+  gap: 6px;
+}
+.roster-row input,
+.roster-row select {
+  padding: 6px 8px !important;
+  font-size: 12px !important;
+}
+.roster-photo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.photo-btn {
+  position: relative;
+  width: 64px;
+  height: 76px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  background: radial-gradient(circle at 50% 30%, #2a1150, #0a0c14);
+  cursor: pointer;
+  padding: 0;
+}
+.photo-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.photo-btn span {
+  position: absolute;
+  inset: auto 0 0 0;
+  font-size: 10px;
+  font-weight: 700;
+  background: #000a;
+  padding: 2px;
+}
+.mini {
+  font-size: 10px;
+  padding: 2px;
+  border-radius: 5px;
+  border: 1px solid var(--line-2);
+  background: var(--panel-2);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* brand */
+.font-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.font-row > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.font-row span {
+  font-size: 12px;
+}
+.font-row em {
+  font-size: 11px;
+  color: var(--muted);
+  font-style: normal;
+}
+.font-actions {
+  display: flex;
+  gap: 4px;
+}
+.palette {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pal {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: 0;
+  padding: 3px 0;
+  cursor: pointer;
+  text-align: left;
+  font-size: 12px;
+}
+.pal i {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid #ffffff22;
+}
+.pal code {
+  color: var(--muted);
+}
+.logo-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.logo-row img {
+  width: 100%;
+}

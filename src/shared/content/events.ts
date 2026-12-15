@@ -5,6 +5,7 @@ export interface CalendarEvent {
   date: string
   /** hora de Argentina, "HH:MM" (opcional) */
   time?: string
+  status?: 'live' | 'finished'
   title: string
   type: EventType
   /** equipo que juega, si aplica: "Masculino", "Game Changers"… */

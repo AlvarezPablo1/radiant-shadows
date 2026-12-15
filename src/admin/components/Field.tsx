@@ -1,3 +1,4 @@
+import { todayKey } from '../../shared/calendar/dates'
 import { useState } from 'react'
 import type { FieldDef } from '../schemas'
 import { DatePicker } from '../../shared/ui/DatePicker'
@@ -13,17 +14,12 @@ interface Props {
   onChange: (value: unknown) => void
 }
 
-function localDateKey() {
-  const now = new Date()
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
-}
-
 /** Un campo del formulario según su tipo (texto, número, fecha, desplegable, imagen…) */
 export function Field({ field, value, onChange }: Props) {
   const id = `f-${field.key.replace('.', '-')}`
   const text = value == null ? '' : String(value)
   // se calcula al abrir el formulario: no se pueden elegir días que ya pasaron
-  const [today] = useState(localDateKey)
+  const [today] = useState(todayKey)
 
   if (field.type === 'checkbox') {
     return (

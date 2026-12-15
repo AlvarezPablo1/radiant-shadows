@@ -30,17 +30,44 @@ export function HeroVideo({ team = 'main', onNearEnd }: { team?: Team; onNearEnd
     setShown(false) // video nuevo (otro equipo o tamaño de pantalla): hasta que pinte, se ve la imagen quieta
     let timer: ReturnType<typeof setTimeout> | undefined
     let warned = false
+    // El primer cuadro ya está en pantalla. No competir con el zoom del logo
+    // por el compositor durante la bienvenida de la primera visita.
+    const intro = document.querySelector('#splash[data-play] .logo')?.getAnimations() ?? []
+    let waiting = intro.length > 0
     let inView = false
+    let disposed = false
+    let revealed = false
+    let resume = false
     const play = () => {
       clearTimeout(timer)
-      if (!inView || document.hidden) return
+      if (waiting || !inView || document.hidden) return
       warned = false
-      v.currentTime = 0
+      if (v.currentTime > 0) v.currentTime = 0
       v.play().catch(() => {}) // si el navegador no deja reproducir, queda la imagen quieta
+    }
+    if (waiting) void Promise.allSettled(intro.map(animation => animation.finished)).then(() => {
+      waiting = false
+      if (!disposed) play()
+    })
+    // Durante el zoom se funden dos imágenes estáticas del mismo primer cuadro.
+    // Así el decodificador no tiene que avanzar a la vez que las dos capas cambian de opacidad.
+    const prepareFirstFrame = () => {
+      if (!waiting || disposed || v.readyState < 2 || !v.videoWidth) return
+      revealed = true
+      setShown(true)
+    }
+    if (waiting) {
+      v.addEventListener('loadeddata', prepareFirstFrame)
+      prepareFirstFrame()
     }
     const onPlaying = () => {
       // se muestra cuando ya hay un cuadro pintado (así no se ve el hueco negro del arranque)
-      const reveal = () => setShown(true)
+      if (revealed) return
+      const reveal = () => {
+        if (disposed) return
+        revealed = true
+        setShown(true)
+      }
       if ('requestVideoFrameCallback' in v) v.requestVideoFrameCallback(reveal)
       else requestAnimationFrame(reveal)
     }
@@ -61,13 +88,23 @@ export function HeroVideo({ team = 'main', onNearEnd }: { team?: Team; onNearEnd
         inView = e.isIntersecting
         if (inView && !was) play()
         if (!inView) {
+          resume = false
           clearTimeout(timer)
           v.pause()
         }
       },
       { threshold: 0.35 },
     )
-    const onVisibility = () => !document.hidden && v.paused && play()
+    const onVisibility = () => {
+      if (document.hidden) {
+        resume = inView && !v.paused && !v.ended
+        v.pause()
+      } else if (inView && v.paused) {
+        if (resume) void v.play().catch(() => {})
+        else play()
+        resume = false
+      }
+    }
     v.addEventListener('playing', onPlaying)
     v.addEventListener('timeupdate', tick)
     v.addEventListener('ended', rest)
@@ -75,7 +112,10 @@ export function HeroVideo({ team = 'main', onNearEnd }: { team?: Team; onNearEnd
     io.observe(v.parentElement ?? v)
     return () => {
       clearTimeout(timer)
+      disposed = true
       io.disconnect()
+      v.pause()
+      v.removeEventListener('loadeddata', prepareFirstFrame)
       v.removeEventListener('playing', onPlaying)
       v.removeEventListener('timeupdate', tick)
       v.removeEventListener('ended', rest)
@@ -92,7 +132,7 @@ export function HeroVideo({ team = 'main', onNearEnd }: { team?: Team; onNearEnd
       <div aria-hidden="true" className="pointer-events-none absolute top-0 left-1/2 h-full w-screen -translate-x-1/2 bg-black mask-b-from-60% mask-b-to-100%" />
       <div aria-hidden="true" className="pointer-events-none absolute top-0 left-1/2 h-full w-screen -translate-x-1/2 overflow-hidden mask-b-from-50% mask-b-to-85% mask-t-from-85% mask-t-to-100%">
         {/* primer cuadro quieto: se ve mientras el video carga o arranca, y se va cuando aparece el video (si no, se ven dos dragones) */}
-        <img src={SRC.poster} alt="" className={cx(cls, 'transition-opacity duration-500', shown && !reducedMotion ? 'opacity-0' : 'opacity-100')} />
+        <img fetchPriority="high" src={SRC.poster} alt="" className={cx(cls, 'transition-opacity duration-500', shown && !reducedMotion ? 'opacity-0' : 'opacity-100')} />
         {!reducedMotion && (
           <video
             key={`${team}-${mobile}`}

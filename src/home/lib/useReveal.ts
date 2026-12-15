@@ -10,8 +10,9 @@ export function useReveal() {
       setReady(true)
     }
     if (splash?.dataset.play !== undefined) {
-      const a = setTimeout(reveal, 1050)
-      const b = setTimeout(() => splash.remove(), 1700)
+      // los textos y el nav entran justo cuando se va el fondo oscuro (76% de los 2s de index.html)
+      const a = setTimeout(reveal, 1520)
+      const b = setTimeout(() => splash.remove(), 2100)
       return () => {
         clearTimeout(a)
         clearTimeout(b)

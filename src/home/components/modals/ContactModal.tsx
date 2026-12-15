@@ -23,7 +23,7 @@ export function ContactModal({ open, onClose, onPrivacy }: Props) {
   // después del primer intento de envío se marcan en rojo los campos que faltan
   const [checked, setChecked] = useState(false)
   const [subject, setSubject] = useState('')
-  // el botón de enviar se habilita al aceptar la política (tildando la casilla o abriéndola desde el link)
+  // el botón de enviar se habilita al aceptar la política
   const [consent, setConsent] = useState(false)
 
   // al cerrar se limpia el aviso, así la próxima vez arranca sin mensajes viejos
@@ -111,10 +111,7 @@ export function ContactModal({ open, onClose, onPrivacy }: Props) {
             {tr('Leí y acepto la')}{' '}
             <button
               type="button"
-              onClick={() => {
-                setConsent(true)
-                onPrivacy()
-              }}
+              onClick={onPrivacy}
               className="cursor-pointer font-semibold text-lilac underline underline-offset-2 hover:text-white"
             >
               {tr('política de privacidad')}

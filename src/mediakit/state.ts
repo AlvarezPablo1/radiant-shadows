@@ -1,18 +1,19 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import type { Project } from './projects/store'
 import { useRosters } from './useRosters'
 import { peopleMode } from './data/postTypes'
 import { buildLayout } from './data/layouts'
 import { FORMAT_IDS, FORMATS, type FormatId, type Layer, type PostDoc } from './types'
 import { newId, reflowRow } from './data/layouts'
-import { GEOMETRY, keyOf, loadDoc, LS_DOC } from './data/doc'
+import { GEOMETRY, keyOf } from './data/doc'
 import { relayoutKeeping } from './data/relayout'
 
 export { GEOMETRY, newDoc } from './data/doc'
 
-export function useAppState() {
-  const [doc, setDocRaw] = useState<PostDoc>(loadDoc)
-  const { rosters, ready: rostersReady, tweaks, tweakPerson, setCaptain } = useRosters()
-  const [format, setFormat] = useState<FormatId>('story')
+export function useAppState(project: Project) {
+  const [doc, setDocRaw] = useState<PostDoc>(project.doc)
+  const { rosters, ready: rostersReady, tweaks, tweakPerson, setCaptain } = useRosters(project.tweaks)
+  const [format, setFormat] = useState<FormatId>(project.format)
   const [selection, setSelection] = useState<string[]>([])
   const selected = selection.length ? selection[selection.length - 1] : null
   const setSelected = useCallback((id: string | null) => setSelection(id ? [id] : []), [])
@@ -42,10 +43,6 @@ export function useAppState() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeKey, rostersReady])
 
-  useEffect(() => {
-    const id = setTimeout(() => localStorage.setItem(LS_DOC, JSON.stringify(doc)), 300)
-    return () => clearTimeout(id)
-  }, [doc])
 
   /** Cambia el documento guardando historial (agrupa cambios seguidos de <600ms, ej. arrastrar un slider). */
   const setDoc = useCallback((fn: (d: PostDoc) => PostDoc) => {

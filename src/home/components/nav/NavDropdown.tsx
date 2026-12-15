@@ -34,7 +34,7 @@ export function NavDropdown({ section, page, active }: Props) {
       <button
         ref={button}
         aria-expanded={open}
-        aria-haspopup="true"
+        aria-controls="team-links"
         // con mouse ya está abierto por el hover, así que el click no lo cierra
         onClick={(e) => setOpen((o) => (e.nativeEvent as PointerEvent).pointerType === 'mouse' || !o)}
         className={cx(navLink, 'inline-flex cursor-pointer items-center gap-2', active && navLinkActive)}
@@ -43,7 +43,7 @@ export function NavDropdown({ section, page, active }: Props) {
         <Chevron open={open} />
       </button>
 
-      <div
+      <div id="team-links"
         className={cx(
           'absolute top-full left-1/2 mt-2.5 flex min-w-57.5 -translate-x-1/2 flex-col rounded-xl border border-violet-hi/30 bg-night/94 p-2 shadow-[0_18px_40px_rgb(0_0_0/0.5)] backdrop-blur-md',
           'transition-[opacity,translate,visibility] duration-180',

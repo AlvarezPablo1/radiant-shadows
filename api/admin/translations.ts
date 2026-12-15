@@ -5,7 +5,7 @@ const MAX_BYTES = 500_000
 
 async function readBody(request: Request): Promise<unknown> {
   const text = await request.text()
-  if (text.length > MAX_BYTES) throw new Error('Demasiado contenido')
+  if (Buffer.byteLength(text) > MAX_BYTES) throw new Error('Demasiado contenido')
   return JSON.parse(text)
 }
 
@@ -56,9 +56,7 @@ export async function PUT(request: Request) {
   }
   if (!isMap(edits)) return Response.json({ error: 'Se esperaban pares de textos' }, { status: 400 })
   try {
-    const map = { ...(await readTranslations()), ...edits }
-    await writeTranslations(map)
-    return Response.json(map)
+    return Response.json(await writeTranslations(edits, 'manual'))
   } catch (e) {
     console.error(e)
     return Response.json({ error: 'No se pudo guardar' }, { status: 500 })

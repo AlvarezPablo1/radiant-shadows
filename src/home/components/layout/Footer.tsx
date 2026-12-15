@@ -10,6 +10,8 @@ import { FlagLine } from '../seasons/patria/FlagLine'
 import { HiddenTreat } from '../seasons/hunt/HiddenTreat'
 import { tr } from '../../../shared/i18n/tr'
 
+const year = new Date().getFullYear()
+
 /** Pie de página en una sola línea: años y legales a la izquierda, redes a la derecha */
 export function Footer({ onLegal, home }: { onLegal: (doc: LegalDoc) => void; home?: boolean }) {
   return (
@@ -30,7 +32,7 @@ export function Footer({ onLegal, home }: { onLegal: (doc: LegalDoc) => void; ho
           {home && <HiddenTreat id="footer" look={1} className="top-1/2 right-[24%] -translate-y-1/2 max-md:top-3 max-md:right-3 max-md:translate-y-0" />}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[#8a8a92] max-md:flex-col">
             {/* el año de cierre es siempre el actual */}
-            <span>2025 - {new Date().getFullYear()} Radiant Shadows</span>
+            <span>2025 - {year} Radiant Shadows</span>
             <nav aria-label={tr('Legales')} className="flex items-center gap-2.5 text-[#a5a5ad]">
               {LEGAL_DOCS.map((d, i) => (
                 <Fragment key={d.id}>

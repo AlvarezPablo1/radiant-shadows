@@ -3,3 +3,5 @@ Allow: /
 Disallow: /admin
 Disallow: /mediakit
 Disallow: /agenda
+
+Sitemap: https://radiantshadows.com.ar/sitemap.xml

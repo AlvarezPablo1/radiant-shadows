@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict'
+
+export async function checkAdmin(page) {
+  const first = { id: 'one', title: 'Torneo inicial', summary: 'Primera noticia', category: 'competencia', featured: true }
+  const other = { id: 'two', title: 'Último resultado', summary: 'Otro texto', category: 'logro' }
+  let news = [first, other]
+  let version = 1
+  const endpoint = 'https://rs.test/api/admin/content*'
+  await page.route(endpoint, async (route) => {
+    if (route.request().method() === 'PUT') {
+      assert.equal(route.request().headers()['x-content-version'], String(version))
+      news = route.request().postDataJSON()
+      return route.fulfill({ json: { version: String(++version) } })
+    }
+    return route.fulfill({ json: { content: { news }, versions: { news: String(version) } } })
+  })
+  await page.goto('https://rs.test/admin')
+  const button = (name) => page.getByRole('button', { name, exact: typeof name === 'string' })
+  const search = page.getByRole('searchbox', { name: 'Buscar en esta sección' })
+  const dialog = page.locator('dialog[open]')
+  const title = page.locator('#f-title')
+  await search.fill('ultimo')
+  await page.getByLabel('Tipo de noticia', { exact: true }).selectOption('logro')
+  assert.equal(await page.locator('main li').count(), 1)
+  await button('Duplicar Último resultado').click()
+  await title.fill('Copia sin publicar')
+  await button('Vista previa').click()
+  await dialog.locator('article h2').getByText('COPIA SIN PUBLICAR').waitFor()
+  await button('Guardar borrador').click()
+  assert.equal(version, 1)
+  await page.reload()
+  await button('Borradores (1)').click()
+  await button('Abrir').click()
+  assert.equal(await title.inputValue(), 'Copia sin publicar')
+  await button('GUARDAR').click()
+  await dialog.waitFor({ state: 'detached' })
+  assert.equal(news.length, 3)
+  assert.deepEqual(news[0], first)
+  assert.notEqual(news[1].id, other.id)
+  await search.fill('ultimo')
+  await page.locator('main li').getByText('Último resultado', { exact: true }).click()
+  await title.fill('Resultado editado')
+  await button('GUARDAR').click()
+  await dialog.waitFor({ state: 'detached' })
+  assert.equal(news[2].title, 'Resultado editado')
+  await button('Historial (1)').click()
+  await button('Abrir').click()
+  assert.equal(await title.inputValue(), other.title)
+  await button('GUARDAR').click()
+  await dialog.waitFor({ state: 'detached' })
+  assert.deepEqual(news[2], other)
+  await search.fill('ultimo')
+  await button('Borrar').click()
+  await button('Sí, borrar').click()
+  await button('Papelera (1)').click()
+  await button('Abrir').click()
+  await button('GUARDAR').click()
+  await dialog.waitFor({ state: 'detached' })
+  assert.ok(news.some((n) => n.id === other.id))
+  await page.setViewportSize({ width: 320, height: 740 })
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0)
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.unroute(endpoint)
+  console.log('Admin · filtros, duplicación, vista previa, borrador, historial y papelera')
+}

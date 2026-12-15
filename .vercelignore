@@ -1,0 +1,12 @@
+.env*
+*.local
+.claude/
+.agents/
+.codex/
+.git/
+node_modules/
+dist/
+
+backups.local/
+**/.DS_Store
+HANDOFF.md

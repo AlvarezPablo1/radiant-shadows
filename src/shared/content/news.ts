@@ -8,7 +8,6 @@ export interface NewsItem {
   summary: string
   /** fecha para mostrar, p. ej. "Noviembre 2026" (opcional) */
   date?: string
-  /** último día en que sigue vigente (AAAA-MM-DD): después deja de mostrarse en la home */
   /** fecha de cierre (AAAA-MM-DD, opcional): pasado ese día la noticia deja de mostrarse en el sitio */
   until?: string
   /** imagen de la tarjeta común (ideal 2:1): un recorte sin fondo (placa con el nombre) o una imagen con fondo; si falta, la apaisada o la de por defecto */
@@ -26,7 +25,7 @@ export interface NewsItem {
 }
 
 export const NEWS_CATEGORIES: Record<NewsCategory, { label: string; color: string }> = {
-  competencia: { label: 'Competencia', color: '#8e44ff' },
+  competencia: { label: 'Competencia', color: '#ad79ff' },
   logro: { label: 'Logro', color: '#ffd27a' },
   tryouts: { label: 'Tryouts', color: '#ff6fb5' },
   jugadores: { label: 'Jugadores', color: '#3dd6c6' },

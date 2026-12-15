@@ -1,3 +1,4 @@
+import { Dialog } from './Dialog'
 import { useCallback, useRef, useState, type ReactNode } from 'react'
 import { Ctx, type AskOpt } from './uiContext'
 import { PALETTE } from '../brand'
@@ -202,23 +203,21 @@ export function UIProvider({ children }: { children: ReactNode }) {
     <Ctx.Provider value={{ ask, toast, busy, uploadPhoto, cutout, cutoutLogo, uploadLogo }}>
       {children}
       {dialog && (
-        <div className="modal-back" onMouseDown={() => (dialog.resolve(undefined), setDialog(null))}>
-          <div className="modal small" role="dialog" aria-modal onMouseDown={(e) => e.stopPropagation()}>
-            <h3>{dialog.title}</h3>
-            {dialog.body && <div className="modal-body">{dialog.body}</div>}
-            <div className="modal-actions">
-              {dialog.options.map((o) => (
-                <button key={o.label} className={o.primary ? 'btn primary' : 'btn'} onClick={() => (dialog.resolve(o.value), setDialog(null))}>
-                  {o.label}
-                </button>
-              ))}
-            </div>
+        <Dialog titleId="question" small onClose={() => (dialog.resolve(undefined), setDialog(null))}>
+          <h3 id="question">{dialog.title}</h3>
+          {dialog.body && <div className="modal-body">{dialog.body}</div>}
+          <div className="modal-actions">
+            {dialog.options.map((o) => (
+              <button key={o.label} className={o.primary ? 'btn primary' : 'btn'} onClick={() => (dialog.resolve(o.value), setDialog(null))}>
+                {o.label}
+              </button>
+            ))}
           </div>
-        </div>
+        </Dialog>
       )}
       {busyState && (
         <div className="modal-back">
-          <div className="modal small busy">
+          <div className="modal small busy" role="status">
             <div className="spinner" />
             <p>{busyState.label}</p>
             {busyState.progress !== undefined && busyState.progress > 0 && (

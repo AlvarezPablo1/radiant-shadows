@@ -1,3 +1,4 @@
+import { todayKey } from '../shared/calendar/dates'
 import type { CollectionKey } from '../shared/content/collections'
 import { COUNTRIES } from '../shared/content/countries'
 import { EVENT_TYPES } from '../shared/content/events'
@@ -41,9 +42,8 @@ const opts = (values: string[]) => values.map((v) => ({ value: v, label: v }))
 const str = (v: unknown) => (typeof v === 'string' ? v : v == null ? '' : String(v))
 const join = (...parts: unknown[]) => parts.map(str).filter(Boolean).join(' · ')
 /** fecha de hoy AAAA-MM-DD (hora local) */
-const today = () => new Date().toLocaleDateString('sv')
 /** en la lista del admin: avisa si la noticia ya cerró (no se ve en el sitio) o hasta cuándo sigue */
-const closedLabel = (until: unknown) => (typeof until !== 'string' || !until ? '' : until < today() ? 'Cerrada: ya no se ve en el sitio' : `Hasta el ${until.split('-').reverse().join('/')}`)
+const closedLabel = (until: unknown) => (typeof until !== 'string' || !until ? '' : until < todayKey() ? 'Cerrada: ya no se ve en el sitio' : `Hasta el ${until.split('-').reverse().join('/')}`)
 
 /**
  * Lugar de una noticia al guardarla: la principal va primera (y la que lo era deja de serlo);
@@ -151,6 +151,11 @@ export const SCHEMAS: CollectionSchema[] = [
       { key: 'time', label: 'Hora (Argentina)', type: 'time' },
       { key: 'title', label: 'Título', type: 'text', required: true, placeholder: 'Premier · Fecha 3', help: 'Por ejemplo, el torneo y la fecha' },
       { key: 'type', label: 'Tipo', type: 'select', required: true, options: Object.entries(EVENT_TYPES).map(([value, t]) => ({ value, label: t.label })) },
+      {
+        key: 'status', label: 'Estado del partido', type: 'select', showIf: (item) => ['partido', 'torneo'].includes(String(item.type)),
+        options: [{ value: 'live', label: 'En vivo' }, { value: 'finished', label: 'Finalizado' }],
+        help: 'Dejalo sin marcar para usar el horario programado. El estado en vivo aparece en el inicio durante el día del partido.',
+      },
       { key: 'team', label: 'Equipo', type: 'select', options: TEAMS, help: 'Opcional' },
       { key: 'opponent', label: 'Rival', type: 'text', help: 'Opcional. Si lo completás, se muestra "RS vs (rival)"' },
       { key: 'description', label: 'Detalles', type: 'textarea', help: 'Opcional' },

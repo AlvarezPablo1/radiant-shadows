@@ -14,7 +14,7 @@ interface Props {
 }
 
 const plusDays = (n: number) => {
-  const d = new Date()
+  const d = fromKey(todayKey())
   d.setDate(d.getDate() + n)
   return toKey(d)
 }
@@ -25,12 +25,12 @@ const plusDays = (n: number) => {
  */
 export function DatePicker({ id, value, onChange, required, min }: Props) {
   const { anchor, panel, pos, isOpen, toggle, close } = usePopover<HTMLButtonElement>(304, 360)
-  const [month, setMonth] = useState(() => (value ? fromKey(value) : new Date()))
+  const [month, setMonth] = useState(() => (value ? fromKey(value) : fromKey(todayKey())))
   const today = todayKey()
   const allowed = (key: string) => !min || key >= min
 
   const openCalendar = () => {
-    if (!isOpen) setMonth(value ? fromKey(value) : new Date())
+    if (!isOpen) setMonth(value ? fromKey(value) : fromKey(todayKey()))
     toggle()
   }
   const choose = (key: string) => {

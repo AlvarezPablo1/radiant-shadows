@@ -2,6 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/brand/players/:player(skull|gabzera).png",
+      "destination": "/brand/players/:player.webp"
+    },
+    {
       "source": "/mediakit",
       "destination": "/mediakit/index.html"
     },
@@ -14,12 +18,20 @@
       "destination": "/agenda/index.html"
     },
     {
-      "source": "/equipo/(masculino|game-changers|creadores|staff)",
-      "destination": "/index.html"
+      "source": "/sitemap.xml",
+      "destination": "/api/publicaciones?format=sitemap"
     },
     {
-      "source": "/(quienes-somos|logros|shop|noticias|calendario|contacto)",
-      "destination": "/index.html"
+      "source": "/noticias/:id",
+      "destination": "/api/publicaciones?id=:id"
+    },
+    {
+      "source": "/equipo/:team(masculino|game-changers|creadores|staff)",
+      "destination": "/equipo/:team/index.html"
+    },
+    {
+      "source": "/:page(quienes-somos|logros|shop|noticias|calendario|contacto)",
+      "destination": "/:page/index.html"
     }
   ],
   "headers": [
@@ -41,5 +53,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/publicaciones.ts": {
+      "includeFiles": "dist/{article,404}.html"
+    }
+  }
 }

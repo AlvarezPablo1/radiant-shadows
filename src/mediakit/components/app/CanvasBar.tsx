@@ -28,7 +28,7 @@ export function CanvasBar({ s, feedOk, storyOk, goFormat, guides, setGuides, gui
         {FORMAT_IDS.filter((f) => f !== 'story' || storyOk).map((f) => {
           const off = f === 'feed' && !feedOk
           return (
-            <button key={f} className={(format === f ? 'on ' : '') + (off ? 'off' : '')} onClick={() => goFormat(f)} title={off ? 'Las publicaciones no tan relevantes no van en este formato' : `${FORMATS[f].w}×${FORMATS[f].h}`}>
+            <button key={f} aria-pressed={format === f} aria-disabled={off} className={(format === f ? 'on ' : '') + (off ? 'off' : '')} onClick={() => goFormat(f)} title={off ? 'Las publicaciones no tan relevantes no van en este formato' : `${FORMATS[f].w}×${FORMATS[f].h}`}>
               <i className={'ratio r-' + f} />
               {FORMATS[f].label}
             </button>

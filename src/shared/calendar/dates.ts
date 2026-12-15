@@ -1,6 +1,6 @@
 import { locale } from '../i18n/tr'
 
-/* Utilidades de fechas para el calendario. Todo en fechas locales (sin zonas horarias). */
+/* Utilidades de fechas para el calendario. Las celdas representan días del calendario argentino. */
 
 /** "AAAA-MM-DD" de una fecha local */
 export const toKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
@@ -11,7 +11,9 @@ export const fromKey = (key: string) => {
   return new Date(y, m - 1, d)
 }
 
-export const todayKey = () => toKey(new Date())
+// Los días del calendario siguen la hora argentina, incluso para visitantes en otro huso.
+const argentina = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Argentina/Buenos_Aires' })
+export const todayKey = (now = Date.now()) => argentina.format(now)
 
 /** Primer día del mes `offset` meses después de `date` */
 export const addMonths = (date: Date, offset: number) => new Date(date.getFullYear(), date.getMonth() + offset, 1)

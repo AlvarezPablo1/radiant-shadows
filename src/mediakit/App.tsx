@@ -1,10 +1,9 @@
 import Konva from 'konva'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { BackgroundPanel } from './components/BackgroundPanel'
 import { BrandPanel } from './components/BrandPanel'
 import { CanvasStage } from './components/CanvasStage'
-import { CopyPanel } from './components/CopyPanel'
 import { DownloadModal, type DownloadOpts } from './components/DownloadModal'
 import { Icon } from './components/icons'
 import { LayersPanel } from './components/LayersPanel'
@@ -19,15 +18,21 @@ import { useShortcuts } from './hooks/useShortcuts'
 import { buildLayout } from './data/layouts'
 import { computeValues, postType, resolveImageBind } from './data/postTypes'
 import { getBackground } from './lib/background'
-import { loadImage, preloadCutoutModel, useCutoutModelStatus } from './lib/images'
+import { loadImage, useCutoutModelStatus } from './lib/images'
 import { useAppState } from './state'
 import { FORMATS, type FormatId, type ImageLayer, type Layer } from './types'
+
+import { useDraft } from './hooks/useDraft'
+import type { Project } from './projects/store'
+const Library = lazy(() => import('./projects/Library'))
+const CopyPanel = lazy(() => import('./components/CopyPanel').then(({ CopyPanel }) => ({ default: CopyPanel })))
 
 type LeftTab = 'post' | 'bg' | 'roster' | 'brand'
 type RightTab = 'layers' | 'copy'
 
-export default function App() {
-  const s = useAppState()
+export default function App({ project, open }: { project: Project; open: (p: Project) => void }) {
+  const [library, setLibrary] = useState(false)
+  const s = useAppState(project)
   const ui = useUI()
   const { doc, roster, format, layers } = s
   const t = postType(doc.type)
@@ -37,20 +42,12 @@ export default function App() {
   const [guidesOn, setGuidesOn] = useState(false)
   const [guides, setGuides] = useGuides()
   const [dl, setDl] = useState(false)
-  const [exporting, setExporting] = useState<{ id: number; fmt: FormatId; layers: Layer[]; resolve: (url: string) => void; mime: string; size?: NewsSize } | null>(null)
+  const [exporting, setExporting] = useState<{ id: number; fmt: FormatId; layers: Layer[]; resolve: (url: string) => void; reject: (error: Error) => void; mime: string; size?: NewsSize } | null>(null)
   const stageRef = useRef<Konva.Stage>(null)
+  const draft = useDraft(project, s, stageRef)
   const wrapRef = useRef<HTMLDivElement>(null)
   const [box, setBox] = useState({ w: 600, h: 600 })
   const cutout = useCutoutModelStatus()
-
-  // el modelo de recorte (~80 MB la primera vez) se descarga en segundo plano al entrar, salvo con datos móviles,
-  // ahorro de datos o conexión lenta: ahí se baja recién cuando se usa "quitar fondo"
-  useEffect(() => {
-    const net = (navigator as Navigator & { connection?: { saveData?: boolean; type?: string; effectiveType?: string } }).connection
-    if (net && (net.saveData || net.type === 'cellular' || (net.effectiveType && net.effectiveType !== '4g'))) return
-    const id = setTimeout(preloadCutoutModel, 1500)
-    return () => clearTimeout(id)
-  }, [])
 
   const values = useMemo(() => computeValues(doc, roster), [doc, roster])
   const imageFor = useCallback((l: ImageLayer) => (l.bind ? resolveImageBind(l.bind, doc, roster) : l.src), [doc, roster])
@@ -88,16 +85,16 @@ export default function App() {
     const base = doc.layers[fmt] ?? buildLayout(doc, roster, fmt)
     const ls = size ? bleed(base, w, h) : base
     await Promise.all([
-      getBackground(doc.bg, w, h),
+      getBackground(doc.bg, w, h, true),
       ...ls.filter((l): l is ImageLayer => l.type === 'image' && l.visible).map((l) => {
         const src = imageFor(l)
-        return src ? loadImage(src).catch(() => undefined) : undefined
+        return src ? loadImage(src) : undefined
       }),
       document.fonts.ready,
     ])
     // cada exportación monta un stage nuevo (id distinto), aunque sea el mismo formato
     const id = ++exportSeq.current
-    return new Promise<string>((resolve) => setExporting({ id, fmt, layers: ls, resolve, mime, size }))
+    return new Promise<string>((resolve, reject) => setExporting({ id, fmt, layers: ls, resolve, reject, mime, size }))
   }
 
   const download = async (o: DownloadOpts) => {
@@ -119,6 +116,9 @@ export default function App() {
         await new Promise((r) => setTimeout(r, 250))
       }
       ui.toast(jobs.length > 1 ? `${jobs.length} imágenes descargadas` : 'Imagen descargada')
+    } catch {
+      setExporting(null)
+      ui.toast('No se pudo generar la imagen. Revisá las fotos y fuentes de la placa y volvé a intentar.', 'warn')
     } finally {
       ui.busy(null)
     }
@@ -126,17 +126,19 @@ export default function App() {
 
   return (
     <div className="app">
-      <aside className="left">
+      <aside className="left" aria-label="Configuración de la publicación">
         <div className="side-head">
           <img src={doc.roster === 'gc' ? '/brand/logos/gc-positive.png' : '/brand/logos/rs-positive.png'} alt="" />
           <div>
-            <strong>RADIANT SHADOWS</strong>
+            <h1 aria-label="Radiant Shadows · Creador de publicaciones">RADIANT SHADOWS</h1>
             <span>Creador de publicaciones</span>
           </div>
           <a className="tbtn icon logout" href="/api/logout" title="Cerrar sesión" aria-label="Cerrar sesión">
             <Icon name="logout" />
           </a>
         </div>
+        <button className="project-link" onClick={() => setLibrary(true)}>Mis proyectos <span>{project.name}</span></button>
+        {library && <Suspense fallback={<span>Cargando…</span>}><Library project={project} draft={draft} open={open} close={() => setLibrary(false)} /></Suspense>}
         <div className="tabs">
           {(
             [
@@ -146,7 +148,7 @@ export default function App() {
               ['brand', 'Marca'],
             ] as [LeftTab, string][]
           ).map(([k, label]) => (
-            <button key={k} className={left === k ? 'on' : ''} onClick={() => setLeft(k)}>
+            <button key={k} aria-pressed={left === k} className={left === k ? 'on' : ''} onClick={() => setLeft(k)}>
               {label}
             </button>
           ))}
@@ -191,7 +193,8 @@ export default function App() {
           </div>
         </div>
         <p className="hint">
-          Shift + clic o arrastrar un recuadro para seleccionar varios · flechas para ajustar · G guías · Supr borrar
+          {draft.failed ? <strong role="alert">No se pudo guardar el borrador local. Exportá antes de salir.</strong>
+            : 'Shift + clic o arrastrar un recuadro para seleccionar varios · flechas para ajustar · G guías · Supr borrar'}
           <span className={'model-status ' + cutout}>
             <Icon name="sparkle" size={12} />
             {cutout === 'ready' ? 'Recorte IA listo' : cutout === 'loading' ? 'Preparando recorte IA…' : cutout === 'error' ? 'Recorte IA no disponible' : ''}
@@ -199,7 +202,7 @@ export default function App() {
         </p>
       </main>
 
-      <aside className="right">
+      <aside className="right" aria-label="Edición y descarga">
         <div className="side-head actions">
           <button className="tbtn icon" onClick={s.undo} disabled={!s.canUndo} title="Deshacer (⌘Z)" aria-label="Deshacer">
             <Icon name="undo" />
@@ -213,14 +216,14 @@ export default function App() {
           </button>
         </div>
         <div className="tabs">
-          <button className={right === 'layers' ? 'on' : ''} onClick={() => setRight('layers')}>
+          <button aria-pressed={right === 'layers'} className={right === 'layers' ? 'on' : ''} onClick={() => setRight('layers')}>
             Edición
           </button>
-          <button className={right === 'copy' ? 'on' : ''} onClick={() => setRight('copy')}>
+          <button aria-pressed={right === 'copy'} className={right === 'copy' ? 'on' : ''} onClick={() => setRight('copy')}>
             Copy
           </button>
         </div>
-        {right === 'layers' ? <LayersPanel s={s} values={values} /> : <CopyPanel s={s} />}
+        {right === 'layers' ? <LayersPanel s={s} values={values} /> : <Suspense fallback={<p role="status">Cargando textos…</p>}><CopyPanel s={s} /></Suspense>}
       </aside>
 
       {dl && <DownloadModal s={s} onClose={() => setDl(false)} onDownload={download} />}

@@ -51,8 +51,8 @@ export function loadDoc(): PostDoc {
   if (!MASCOTS.some((m) => m.id === d.mascot)) d = { ...d, mascot: mascotFor(d.roster, postType(d.type).defaultMascot) }
   // la vista Lateral se eliminó: los borradores que la usaban pasan a Centrado
   if (d.type !== 'mvp' && d.variant === 1) d = { ...d, variant: 0, layers: {} }
-  // los fondos ya no traen brillos por defecto (se pueden volver a subir en Fondo → Ajustes finos)
-  if (!d.fields._noSparkles) d = { ...d, bg: { ...d.bg, sparkles: 0 }, fields: { ...d.fields, _noSparkles: '1' } }
+  // Los diseños nuevos ya arrancan sin brillos. Respetar el ajuste de los borradores existentes.
+  d.bg.sparkles ??= 0
   for (const f of Object.keys(d.layers) as FormatId[])
     d.layers[f] = d.layers[f]?.map((l) =>
       l.type === 'image' && (l.filter as string) === 'bn' ? { ...l, filter: 'oscuro' } : l.type === 'text' && l.font === 'alma' ? { ...l, font: 'manuscrita', italic: false } : l.type === 'text' && l.bind === 'signature' && l.font !== 'condensada' ? { ...l, font: 'condensada', letterSpacing: Math.max(l.letterSpacing, 4) } : l,

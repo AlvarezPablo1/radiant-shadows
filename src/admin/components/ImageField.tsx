@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { uploadImage } from '../lib/api'
 import { removeBackground, useCutoutStatus } from '../lib/cutout'
 import { removeLogoBackground } from '../lib/logoCutout'
+import { ImageLibrary } from './ImageLibrary'
 import { smallBtn } from './styles'
 
 interface Props {
@@ -81,6 +82,7 @@ export function ImageField({ id, value, onChange, cutout }: Props) {
           )}
         </div>
 
+        {!busy && <ImageLibrary onPick={onChange} />}
         {cutout && (
           <label className="flex cursor-pointer items-center gap-2 text-[13px] text-mist">
             <input type="checkbox" checked={removeBg} onChange={(e) => setRemoveBg(e.target.checked)} className="size-4 accent-violet-hi" />

@@ -7,7 +7,7 @@ export function Dragon({ team = 'main' }: { team?: Team }) {
     <div
       className={cx(
         'relative animate-float drop-shadow-[0_0_40px_rgb(122_40_226/0.55)]',
-        team === 'main' ? 'w-[min(125%,700px)] max-w-none max-md:w-[min(78vw,340px)]' : 'w-[min(150%,860px)] max-w-none max-md:w-[min(92vw,420px)]',
+        team === 'main' ? 'w-[min(calc(100%+7rem),125%,700px)] max-w-none max-md:w-[min(78vw,340px)]' : 'w-[min(calc(100%+7rem),860px)] max-w-none max-md:w-[min(92vw,420px)]',
       )}
     >
       {/* el dragón viene con un violeta muy brillante: se apaga un poco para que quede parejo con la dragona */}

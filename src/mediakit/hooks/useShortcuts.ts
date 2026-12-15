@@ -6,6 +6,7 @@ import type { Layer } from '../types'
 export function useShortcuts(s: AppState, layers: Layer[], toggleGuides: () => void) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (document.querySelector('dialog[open]')) return
       const tag = (e.target as HTMLElement).tagName
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return
       const mod = e.metaKey || e.ctrlKey

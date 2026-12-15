@@ -1,15 +1,17 @@
+import { lazy } from 'react'
 import { ofTeam } from '../../../shared/content/rosters'
 import { useContent } from '../../lib/useContent'
 import type { Team } from '../../data/teams'
 import type { Page } from '../../types'
-import { AboutPage } from '../about/AboutPage'
-import { AchievementsPage } from '../achievements/AchievementsPage'
-import { CalendarPage } from '../calendar/CalendarPage'
 import { Hero } from '../hero/Hero'
-import { HomePage } from '../home/HomePage'
-import { NewsPage } from '../news/NewsPage'
-import { PeoplePage } from '../people/PeoplePage'
-import { RosterPage } from '../roster/RosterPage'
+
+const CalendarPage = lazy(() => import('../calendar/CalendarPage').then(({ CalendarPage }) => ({ default: CalendarPage })))
+const AboutPage = lazy(() => import('../about/AboutPage').then(({ AboutPage }) => ({ default: AboutPage })))
+const AchievementsPage = lazy(() => import('../achievements/AchievementsPage').then(({ AchievementsPage }) => ({ default: AchievementsPage })))
+const PeoplePage = lazy(() => import('../people/PeoplePage').then(({ PeoplePage }) => ({ default: PeoplePage })))
+const RosterPage = lazy(() => import('../roster/RosterPage').then(({ RosterPage }) => ({ default: RosterPage })))
+const NewsPage = lazy(() => import('../news/NewsPage').then(({ NewsPage }) => ({ default: NewsPage })))
+const HomePage = lazy(() => import('../home/HomePage').then(({ HomePage }) => ({ default: HomePage })))
 
 interface Props {
   page: Page
@@ -24,7 +26,7 @@ interface Props {
 export function PageView({ page, isHome, ready, onContact, team }: Props) {
   const content = useContent()
   if (isHome) return <HomePage page={page} ready={ready} onContact={onContact} team={team} />
-  const soon = <Hero page={page} isHome={isHome} ready={ready} team={team} />
+  const soon = <Hero page={page} ready={ready} team={team} />
   switch (page.path) {
     case '/quienes-somos':
       return <AboutPage page={page} ready={ready} />
@@ -52,13 +54,12 @@ export function PageView({ page, isHome, ready, onContact, team }: Props) {
       return (
         <Hero
           page={page}
-          isHome={isHome}
           ready={ready}
           team={team}
-          art={<img src="/brand/mascots/tienda.webp" alt="" className="relative w-[min(140%,900px)] max-w-none animate-float drop-shadow-[0_0_40px_rgb(122_40_226/0.55)] max-md:w-[min(86vw,400px)]" />}
+          art={<img src="/brand/mascots/tienda.webp" alt="" className="relative w-[min(calc(100%+7rem),900px)] max-w-none animate-float drop-shadow-[0_0_40px_rgb(122_40_226/0.55)] max-md:w-[min(86vw,400px)]" />}
         />
       )
     default:
-      return <Hero page={page} isHome={isHome} ready={ready} team={team} />
+      return soon
   }
 }

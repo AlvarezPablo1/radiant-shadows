@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Background } from '../shared/ui/Background'
-import type { Content } from '../shared/content/content'
+import type { EditorData } from './lib/api'
 import { Dashboard } from './Dashboard'
 import { LoginScreen } from './LoginScreen'
 import { hasSession, loadContent } from './lib/api'
-import { preloadCutout } from './lib/cutout'
 
 const YEAR = new Date().getFullYear()
 
-type State = { kind: 'loading' } | { kind: 'login' } | { kind: 'ready'; content: Content } | { kind: 'error'; message: string }
+type State = { kind: 'loading' } | { kind: 'login' } | { kind: 'ready'; content: EditorData } | { kind: 'error'; message: string }
 
 /** Panel /admin: si hay sesión muestra el panel con el contenido actual; si no, el login */
 export function AdminApp() {
@@ -20,9 +19,6 @@ export function AdminApp() {
         if (!ok) return setState({ kind: 'login' })
         history.replaceState(null, '', '/admin') // saca el ?error=1 si venía del login
         setState({ kind: 'ready', content: await loadContent() })
-        // la herramienta para quitar fondos pesa: se baja en segundo plano, sin frenar el panel
-        const idle = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 1500))
-        idle(() => preloadCutout())
       })
       .catch((e: Error) => setState({ kind: 'error', message: e.message }))
   }, [])

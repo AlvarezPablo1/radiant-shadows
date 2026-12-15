@@ -8,8 +8,11 @@
     "dev:full": "sh -c 'set -a; [ -f .env.admin.local ] && . ./.env.admin.local; set +a; exec vercel dev \"$@\"' --",
     "build": "tsc -b && vite build",
     "staging": "vercel deploy",
+    "test": "node --test tests/*.test.mjs",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:quality": "npm run build && node tests/quality.mjs",
+    "test:browser": "npm run build && node tests/browser.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
@@ -33,7 +36,9 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
+    "axe-core": "4.14.1",
     "oxlint": "^1.90.0",
+    "playwright": "^1.61.1",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.0.2",
     "vite": "^8.3.6"

@@ -16,7 +16,7 @@ import { tr } from '../../../shared/i18n/tr'
 /** Home: héroe con botones y sponsors y, al bajar, próximo partido (si hay), tryouts (mientras estén abiertos), los dos rosters, logros, quiénes somos, redes y contacto */
 export function HomePage({ page, ready, onContact, team }: { page: Page; ready: boolean; onContact: () => void; team?: Team }) {
   return (
-    <>
+    <main>
       <HomeHero
         page={page}
         // el video del equipo del próximo partido: el dragón (MAIN) o la dragona (GC)
@@ -50,6 +50,6 @@ export function HomePage({ page, ready, onContact, team }: { page: Page; ready: 
         <FollowBand />
         <JoinCta onContact={onContact} />
       </div>
-    </>
+    </main>
   )
 }

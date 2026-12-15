@@ -1,5 +1,6 @@
+import { ContentContext } from '../home/lib/useContent'
 import { useState } from 'react'
-import type { Content } from '../shared/content/content'
+import type { EditorData } from './lib/api'
 import { useScrollLock } from '../shared/lib/hooks'
 import { CollectionEditor } from './components/CollectionEditor'
 import { PanelLinks, SectionNav, type PanelSection } from './components/SectionNav'
@@ -8,14 +9,19 @@ import type { Item } from './lib/item'
 import { SCHEMAS } from './schemas'
 
 /** Panel: en escritorio, menú de secciones a la izquierda; en celular, barra arriba con menú desplegable */
-export function Dashboard({ initial }: { initial: Content }) {
-  const [content, setContent] = useState(initial)
+export function Dashboard({ initial }: { initial: EditorData }) {
+  const [{ content, versions }, setData] = useState(initial)
+  const [translationsDirty, setTranslationsDirty] = useState(false)
   const [active, setActive] = useState<PanelSection>('news')
   const [menuOpen, setMenuOpen] = useState(false)
   const schema = SCHEMAS.find((s) => s.key === active)
   useScrollLock(menuOpen)
 
   const pick = (k: PanelSection) => {
+    if (k !== active && translationsDirty) {
+      if (!confirm('¿Salir sin guardar las correcciones de inglés?')) return
+      setTranslationsDirty(false)
+    }
     setActive(k)
     setMenuOpen(false)
     scrollTo({ top: 0 })
@@ -64,11 +70,22 @@ export function Dashboard({ initial }: { initial: Content }) {
         </aside>
 
         <main className="min-w-0">
-          {schema ? (
-            <CollectionEditor key={active} schema={schema} items={content[schema.key] as unknown as Item[]} onSaved={(items) => setContent((c) => ({ ...c, [schema.key]: items }))} />
-          ) : (
-            <TranslationsEditor content={content} />
-          )}
+          <ContentContext.Provider value={content}>
+            {schema ? (
+              <CollectionEditor
+                key={active}
+                schema={schema}
+                items={content[schema.key] as unknown as Item[]}
+                version={versions[schema.key]}
+                onSaved={(items, version) => setData((data) => ({
+                  content: { ...data.content, [schema.key]: items },
+                  versions: { ...data.versions, [schema.key]: version },
+                }))}
+              />
+            ) : (
+              <TranslationsEditor content={content} onDirty={setTranslationsDirty} />
+            )}
+          </ContentContext.Provider>
         </main>
       </div>
     </>

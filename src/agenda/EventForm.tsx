@@ -6,6 +6,8 @@ import { Modal } from '../shared/ui/Modal'
 import { AGENDA_FIELDS, type AgendaEvent } from './types'
 
 interface Props {
+  saving: boolean
+  error?: string
   /** evento a editar o el borrador de uno nuevo; null = cerrado */
   event: AgendaEvent | null
   isNew: boolean
@@ -16,15 +18,15 @@ interface Props {
 }
 
 /** Modal para agregar o editar un evento de la agenda (con los mismos campos que el admin) */
-export function EventForm({ event, ...p }: Props) {
+export function EventForm({ event, saving, error, ...p }: Props) {
   return (
-    <Modal open={!!event} onClose={p.onClose} labelledBy="agenda-form-title" wide>
+    <Modal saving={saving} error={error} open={!!event} onClose={p.onClose} labelledBy="agenda-form-title" wide>
       {event && <Body key={event.id} initial={event} {...p} />}
     </Modal>
   )
 }
 
-function Body({ initial, isNew, onSave, onDone, onClose }: Omit<Props, 'event'> & { initial: AgendaEvent }) {
+function Body({ initial, isNew, onSave, onDone, onClose }: Omit<Props, 'event' | 'saving' | 'error'> & { initial: AgendaEvent }) {
   const [draft, setDraft] = useState<Item>({ ...initial })
 
   function submit(e: SubmitEvent<HTMLFormElement>) {

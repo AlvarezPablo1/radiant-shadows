@@ -1,5 +1,5 @@
 import { DEFAULT_TYPES, styleOf, type CalendarItem, type TypeStyles } from './types'
-import { WEEKDAYS, monthWeeks, todayKey } from './dates'
+import { WEEKDAYS, monthWeeks, todayKey, toKey, monthLabel } from './dates'
 import { cx } from '../lib/cx'
 import { pick, tr } from '../i18n/tr'
 
@@ -16,6 +16,13 @@ interface Props {
 /** Grilla del mes: un casillero por día con sus eventos; el día elegido muestra el detalle al costado */
 export function MonthGrid({ month, byDay, selected, onSelect, types = DEFAULT_TYPES }: Props) {
   const today = todayKey()
+  const weeks = monthWeeks(month)
+  const tabStop = selected.startsWith(toKey(month).slice(0, 7)) ? selected : toKey(new Date(month.getFullYear(), month.getMonth(), 1))
+  const labels = new Map<number, string>()
+  for (const { date } of weeks.flat()) {
+    if (!labels.has(date.getMonth())) labels.set(date.getMonth(), monthLabel(date))
+  }
+  const offsets: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }
   return (
     <div role="grid" aria-label={tr('Calendario')} className="flex flex-col gap-1.5 max-md:gap-1">
       <div role="row" className="grid grid-cols-[repeat(7,minmax(0,1fr))] gap-1.5 max-md:gap-1">
@@ -26,7 +33,7 @@ export function MonthGrid({ month, byDay, selected, onSelect, types = DEFAULT_TY
         ))}
       </div>
 
-      {monthWeeks(month).map((week) => (
+      {weeks.map((week) => (
         <div key={week[0].key} role="row" className="grid grid-cols-[repeat(7,minmax(0,1fr))] gap-1.5 max-md:gap-1">
           {week.map(({ date, key, inMonth }) => {
             const events = byDay.get(key) ?? []
@@ -38,7 +45,20 @@ export function MonthGrid({ month, byDay, selected, onSelect, types = DEFAULT_TY
                 type="button"
                 role="gridcell"
                 aria-selected={isSelected}
-                aria-label={`${date.getDate()}${events.length ? `, ${events.length} ${pick('evento', 'event')}${events.length > 1 ? 's' : ''}` : ''}`}
+                aria-current={isToday ? 'date' : undefined}
+                tabIndex={key === tabStop ? 0 : -1}
+                data-date={key}
+                onKeyDown={event => {
+                  const delta = offsets[event.key]
+                  if (!delta || event.altKey || event.metaKey || event.ctrlKey) return
+                  event.preventDefault()
+                  const grid = event.currentTarget.closest('[role=grid]')
+                  const target = new Date(date)
+                  target.setDate(target.getDate() + delta)
+                  const next = toKey(target)
+                  onSelect(next)
+                  requestAnimationFrame(() => grid?.querySelector<HTMLButtonElement>('[data-date="' + next + '"]')?.focus())
+                }}
                 onClick={() => onSelect(key)}
                 className={cx(
                   'flex min-h-28 min-w-0 cursor-pointer flex-col gap-1.5 rounded-xl border p-2 text-left transition-colors duration-150 max-md:min-h-14 max-md:items-center max-md:p-1.5',
@@ -55,8 +75,10 @@ export function MonthGrid({ month, byDay, selected, onSelect, types = DEFAULT_TY
                   {date.getDate()}
                 </span>
 
+                <span className="sr-only">{labels.get(date.getMonth())}</span>
+                {events.length > 0 && <span className="sr-only">{events.length} {pick('evento', 'event')}{events.length > 1 ? 's' : ''}</span>}
                 {/* escritorio: nombre de cada evento; celular: sólo puntos de color */}
-                <span className="flex w-full flex-col gap-1 max-md:hidden">
+                <span className="flex w-full flex-col gap-1 max-md:sr-only">
                   {events.slice(0, 2).map((e) => (
                     <span
                       key={e.title + e.time}
@@ -67,7 +89,7 @@ export function MonthGrid({ month, byDay, selected, onSelect, types = DEFAULT_TY
                       {e.title}
                     </span>
                   ))}
-                  {events.length > 2 && <span className="px-1.5 text-[11px] text-muted">+{events.length - 2} más</span>}
+                  {events.length > 2 && <span className="px-1.5 text-[11px] text-muted">+{events.length - 2} {pick('más', 'more')}</span>}
                 </span>
                 <span className="hidden gap-1 max-md:flex">
                   {events.map((e) => (

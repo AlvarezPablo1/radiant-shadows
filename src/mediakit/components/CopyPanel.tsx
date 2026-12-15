@@ -23,7 +23,7 @@ export function CopyPanel({ s }: { s: AppState }) {
   return (
     <div className="panel-scroll">
       <section>
-        <h4>Copy</h4>
+        <h2>Copy</h2>
         <div className="two">
           <div className="seg">
             {(['ig', 'x'] as Network[]).map((n) => (
@@ -43,6 +43,7 @@ export function CopyPanel({ s }: { s: AppState }) {
           </button>
         </div>
         <textarea
+          aria-label="Texto para redes sociales"
           className="copy-text"
           rows={14}
           value={text}
@@ -67,7 +68,7 @@ export function CopyPanel({ s }: { s: AppState }) {
         <p className="note">Sin negritas a propósito (en IG/X se verían los asteriscos). Lo que esté entre [CORCHETES] falta completar: torneo, rival o el @ de alguien en Roster.</p>
       </section>
       <section>
-        <h4>Hashtags</h4>
+        <h2>Hashtags</h2>
         <div className="filter-grid">
           {HASHTAGS.map((h) => (
             <button key={h} className={'chip' + (tags.includes(h) ? ' on' : '')} onClick={() => setTags((t) => (t.includes(h) ? t.filter((x) => x !== h) : [...t, h]))}>

@@ -5,6 +5,7 @@ export interface CalendarItem {
   /** "AAAA-MM-DD" */
   date: string
   time?: string
+  status?: 'live' | 'finished'
   title: string
   type: string
   team?: string

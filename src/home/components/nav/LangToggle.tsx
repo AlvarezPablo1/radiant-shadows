@@ -17,7 +17,7 @@ export function LangToggle({ large, className }: { large?: boolean; className?: 
           key={l.id}
           type="button"
           lang={l.id}
-          aria-label={l.name}
+          aria-label={l.label + ' · ' + l.name}
           aria-pressed={lang === l.id}
           onClick={() => setLang(l.id)}
           className={cx(

@@ -12,10 +12,12 @@ interface Props {
   className?: string
   /** más ancho, para formularios largos (admin) */
   wide?: boolean
+  saving?: boolean
+  error?: string
 }
 
 /** Modal base: fondo oscuro, tarjeta con la × y cierre con Escape o click afuera */
-export function Modal({ open, onClose, labelledBy, children, className, wide }: Props) {
+export function Modal({ open, onClose, labelledBy, children, className, wide, saving, error }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   // se cierra sólo si el clic empieza y termina afuera de la tarjeta (al seleccionar texto y soltar afuera, sigue abierto)
   const pressedOutside = useRef(false)
@@ -31,11 +33,15 @@ export function Modal({ open, onClose, labelledBy, children, className, wide }: 
     <dialog
       ref={dialog}
       aria-labelledby={labelledBy}
-      onClose={onClose}
+      aria-busy={saving}
+      onCancel={(e) => {
+        e.preventDefault()
+        if (!saving) onClose()
+      }}
       // un clic afuera de la tarjeta la cierra, sólo si empezó y terminó afuera
       onPointerDown={(e) => (pressedOutside.current = e.target === e.currentTarget)}
       onPointerUp={(e) => {
-        if (pressedOutside.current && e.target === e.currentTarget) onClose()
+        if (!saving && pressedOutside.current && e.target === e.currentTarget) onClose()
         pressedOutside.current = false
       }}
       className={cx(
@@ -51,13 +57,16 @@ export function Modal({ open, onClose, labelledBy, children, className, wide }: 
       >
         <button
           type="button"
+          disabled={saving}
           onClick={onClose}
           aria-label={tr('Cerrar')}
           className="absolute top-3.5 right-3.5 z-1 size-9.5 cursor-pointer rounded-full bg-white/6 text-2xl leading-none text-fg transition-colors duration-150 hover:bg-violet-hi/30"
         >
           ×
         </button>
-        {children}
+        <div inert={saving} className="contents">{children}</div>
+        {saving && <p role="status" className="sticky bottom-14 z-10 shrink-0 rounded-lg bg-night p-3 text-center text-mist">Guardando…</p>}
+        {error && <p role="alert" className="sticky bottom-14 z-10 shrink-0 rounded-lg bg-night p-3 text-center text-danger">{error}</p>}
       </div>
     </dialog>
   )

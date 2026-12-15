@@ -21,6 +21,7 @@ export function loadImage(src: string): Promise<HTMLImageElement> {
     p = resolveSrc(src).then(
       (url) =>
         new Promise<HTMLImageElement>((res, rej) => {
+          if (!url) return rej(new Error('La imagen no está disponible en este navegador'))
           const im = new Image()
           im.crossOrigin = 'anonymous'
           im.onload = () => res(im)
@@ -28,7 +29,10 @@ export function loadImage(src: string): Promise<HTMLImageElement> {
           im.src = url
         }),
     )
-    p.catch(() => imgCache.delete(src))
+    p.catch(() => {
+      if (imgCache.get(src) === p) imgCache.delete(src)
+    })
+    if (imgCache.size >= 36) imgCache.delete(imgCache.keys().next().value!)
     imgCache.set(src, p)
   }
   return p
@@ -110,41 +114,26 @@ function cutoutConfig() {
   }
 }
 
-let preloading: Promise<void> | null = null
-/** Descarga el modelo en segundo plano (queda en la caché del navegador). */
-export function preloadCutoutModel(): Promise<void> {
-  if (!preloading) {
-    setModelStatus('loading')
-    preloading = import('@imgly/background-removal')
-      .then(({ preload }) => preload(cutoutConfig()))
-      .then(() => setModelStatus('ready'))
-      .catch((e) => {
-        console.warn('No se pudo precargar el modelo de recorte', e)
-        setModelStatus('error')
-        preloading = null
-      })
-  }
-  return preloading
-}
-
-/** Convierte una foto en PNG sin fondo. Si el modelo ya se precargó, sólo procesa. */
+/** Convierte una foto en PNG sin fondo. */
 export async function removeBackground(src: string, onProgress?: (p: number, label: string) => void): Promise<string> {
-  const { removeBackground: rb } = await import('@imgly/background-removal')
-  if (modelStatus === 'loading') {
-    onProgress?.(0, 'Terminando de preparar el recorte…')
-    await preloading
+  setModelStatus('loading')
+  try {
+    const { removeBackground: rb } = await import('@imgly/background-removal')
+    const url = await resolveSrc(src)
+    // la foto nunca se usa a resolución completa en una placa: se achica antes de recortar
+    const blob = await normalizeImage(await (await fetch(url)).blob(), 1600)
+    const out = await rb(blob, {
+      ...cutoutConfig(),
+      progress: (key: string, cur: number, total: number) => {
+        onProgress?.(total ? cur / total : 0, key.startsWith('fetch') ? 'Descargando modelo de recorte…' : 'Recortando…')
+      },
+    })
+    setModelStatus('ready')
+    return storeBlob(await trimTransparent(out), 'cut')
+  } catch (error) {
+    setModelStatus('error')
+    throw error
   }
-  const url = await resolveSrc(src)
-  // la foto nunca se usa a resolución completa en una placa: se achica antes de recortar
-  const blob = await normalizeImage(await (await fetch(url)).blob(), 1600)
-  const out = await rb(blob, {
-    ...cutoutConfig(),
-    progress: (key: string, cur: number, total: number) => {
-      onProgress?.(total ? cur / total : 0, key.startsWith('fetch') ? 'Descargando modelo de recorte…' : 'Recortando…')
-    },
-  })
-  setModelStatus('ready')
-  return storeBlob(await trimTransparent(out), 'cut')
 }
 
 /** Recorta los bordes transparentes de un PNG. */

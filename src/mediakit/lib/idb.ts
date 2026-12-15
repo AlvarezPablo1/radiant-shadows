@@ -50,3 +50,21 @@ export async function idbDel(key: string) {
     tx.oncomplete = () => res()
   })
 }
+
+/** Una sola transacción para purgar imágenes huérfanas. Nunca toca las fuentes. */
+export async function removeImages(keys: string[]) {
+  if (!keys.length) return
+  const d = await db()
+  return new Promise<void>((resolve, reject) => {
+    const tx = d.transaction(STORE, 'readwrite')
+    const assets = tx.objectStore(STORE)
+    for (const key of keys) {
+      const request = assets.get(key)
+      request.onsuccess = () => {
+        if (request.result instanceof Blob && request.result.type.startsWith('image/')) assets.delete(key)
+      }
+    }
+    tx.oncomplete = () => resolve()
+    tx.onabort = () => reject(tx.error)
+  })
+}

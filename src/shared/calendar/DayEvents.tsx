@@ -62,9 +62,8 @@ function EventCard({ event, showDate, types, onEdit }: { event: CalendarItem; sh
   return (
     <li
       style={{ borderColor: type.color }}
-      onClick={onEdit && (() => onEdit(event))}
       title={onEdit ? 'Tocá para editar' : undefined}
-      className={'rounded-2xl border-l-4 bg-night/55 p-4 backdrop-blur-sm' + (onEdit ? ' cursor-pointer transition-colors hover:bg-violet/20' : '') + (event.done ? ' opacity-55 grayscale' : '')}
+      className={'relative rounded-2xl border-l-4 bg-night/55 p-4 backdrop-blur-sm' + (onEdit ? ' cursor-pointer transition-colors hover:bg-violet/20' : '') + (event.done ? ' opacity-55 grayscale' : '')}
     >
       <div className="flex items-center justify-between gap-3 text-xs">
         <span style={{ color: type.color }} className="font-display text-[15px] tracking-[0.16em]">
@@ -76,7 +75,11 @@ function EventCard({ event, showDate, types, onEdit }: { event: CalendarItem; sh
           {event.time ? `${event.time}${pick(' hs', '')}` : tr('Todo el día')}
         </span>
       </div>
-      <p className={'mt-1.5 text-[16px] font-semibold text-white' + (event.done ? ' line-through decoration-2' : '')}>{event.title}</p>
+      <p className={'mt-1.5 text-[16px] font-semibold text-white' + (event.done ? ' line-through decoration-2' : '')}>
+        {onEdit ? <button type="button" className="cursor-pointer text-left after:absolute after:inset-0" onClick={() => onEdit(event)}>{event.title}</button> : event.title}
+      </p>
+      {event.status === 'live' && <p className="font-semibold text-success">{pick('EN VIVO', 'LIVE')}</p>}
+      {event.status === 'finished' && <p className="font-semibold text-muted">{pick('FINALIZADO', 'FINISHED')}</p>}
       {event.done && <p className="mt-1 font-display text-[14px] tracking-[0.16em] text-success">✓ COMPLETADO</p>}
       {event.description && <p className="mt-1 text-sm text-body">{event.description}</p>}
       {event.link && (
@@ -84,7 +87,7 @@ function EventCard({ event, showDate, types, onEdit }: { event: CalendarItem; sh
           href={event.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-2.5 inline-flex items-center gap-1.5 text-sm font-semibold text-lilac transition-colors hover:text-white"
+          className="relative mt-2.5 inline-flex items-center gap-1.5 text-sm font-semibold text-lilac transition-colors hover:text-white"
         >
           {tr('Ver más')}
           <svg viewBox="0 0 24 24" aria-hidden="true" className="size-3.5 fill-none stroke-current stroke-[2.5]">
