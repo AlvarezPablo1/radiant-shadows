@@ -16,10 +16,14 @@ const SQUADS = {
   'Game Changers': { kicker: 'Roster Game Changers', title: 'NUESTRAS DRAGONAS', href: '/equipo/game-changers', seed: 60 },
 }
 
+/** cuántos jugadores se muestran en la vista previa */
+const PREVIEW_COUNT = 3
+
 /** Vista previa de un roster (masculino o Game Changers): fotos en fila con rol y rango, y link al equipo completo */
 export function RosterPreview({ team }: { team: keyof typeof SQUADS }) {
   const squad = SQUADS[team]
-  const players = ofTeam(useContent().players, team)
+  // en el inicio, sólo los primeros 3 (el resto está en "Ver equipo completo")
+  const players = ofTeam(useContent().players, team).slice(0, PREVIEW_COUNT)
   // sin jugadores cargados, la sección no se muestra en el inicio
   if (players.length === 0) return null
   return (
