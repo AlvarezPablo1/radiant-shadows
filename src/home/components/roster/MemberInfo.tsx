@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { Member } from '../../../shared/content/rosters'
+import { roleLabel, type Member } from '../../../shared/content/rosters'
 import { countryFlag } from '../../../shared/content/countries'
 import { rankIcon } from '../../../shared/content/ranks'
 import { cx } from '../../../shared/lib/cx'
@@ -38,7 +38,7 @@ export function MemberInfo({ member, showRank, open }: Props) {
       >
         <span className="overflow-hidden">
           <span className="mt-2.5 inline-block rounded-full bg-cta px-4.5 pt-1.5 pb-1 font-display text-[19px] tracking-[0.16em] text-white shadow-[0_0_18px_rgb(142_68_255/0.65)]">
-            {(member.role ?? tr('Jugador')).toUpperCase()}
+            {(member.role ? roleLabel(member, tr) : tr('Jugador')).toUpperCase()}
           </span>
           <span className="relative mt-3 flex flex-col gap-1.5 px-3 pt-2.5 pb-4 text-[13px]">
             {/* fondo de la ficha: se desvanece hacia abajo en vez de cortar en seco */}

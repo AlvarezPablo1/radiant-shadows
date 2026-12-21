@@ -1,5 +1,5 @@
 import type { Content } from '../../shared/content/content'
-import { ofTeam, type Member } from '../../shared/content/rosters'
+import { ofTeam, roleLabel, type Member } from '../../shared/content/rosters'
 import type { Person, Roster, RosterId } from '../types'
 import { DEFAULT_SPONSORS, type KitSponsor } from '../lib/sponsors'
 
@@ -56,7 +56,7 @@ export function rostersFrom(content: Content, tweaks: LocalTweaks, kitSponsors: 
   const sponsors = kitSponsors.map(({ name, logo }) => ({ name, logo }))
   const build = (rid: RosterId): Roster => {
     const { team, label } = TEAMS[rid]
-    const players = ofTeam(content.players, team).map((m, i) => person(rid, m, m.role || 'Jugador', i < 5, tweaks))
+    const players = ofTeam(content.players, team).map((m, i) => person(rid, m, roleLabel(m) || 'Jugador', i < 5, tweaks))
     const staff = ofTeam(content.coaches, team).map((m) => person(rid, m, staffRole(m.role), true, tweaks))
     return { id: rid, label, players: players.length ? players : placeholders(rid, tweaks), staff, sponsors }
   }

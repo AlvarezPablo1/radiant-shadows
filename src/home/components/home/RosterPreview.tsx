@@ -1,5 +1,5 @@
 import { rankIcon } from '../../../shared/content/ranks'
-import { ofTeam } from '../../../shared/content/rosters'
+import { ofTeam, roleLabel } from '../../../shared/content/rosters'
 import { useContent } from '../../lib/useContent'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
@@ -54,7 +54,7 @@ export function RosterPreview({ team }: { team: keyof typeof SQUADS }) {
                     {p.name.toUpperCase()}
                   </span>
                   <span className="mt-2 flex items-center gap-2 text-sm font-semibold text-mist">
-                    {p.role}
+                    {roleLabel(p, tr)}
                     {icon && <img loading="lazy" decoding="async" src={icon} alt="" className="size-5" />}
                     <span className="text-muted">{p.rank && trRank(p.rank)}</span>
                   </span>

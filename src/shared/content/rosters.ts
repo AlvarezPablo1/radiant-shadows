@@ -1,3 +1,14 @@
+/** el suplente: además lleva su rol en el juego */
+export const SIXTH_PLAYER = '6to player'
+
+/** el rol tal como se muestra: "Duelista", o "6to player · Duelista" (con `t` para traducir cada parte) */
+export function roleLabel(m: Pick<Member, 'role' | 'subRole'>, t: (s: string) => string = (s) => s) {
+  return [m.role, m.role === SIXTH_PLAYER ? m.subRole : undefined]
+    .filter((x): x is string => !!x)
+    .map(t)
+    .join(' · ')
+}
+
 export interface Member {
   name: string
   /** nombre y apellido (el mediakit lo usa en las placas de MVP) */
@@ -8,8 +19,10 @@ export interface Member {
   photo?: string
   /** achica la foto si viene recortada más cerca que las demás (1 = alto completo) */
   photoScale?: number
-  /** Duelista, Iniciador, Controlador, Centinela, Flex · o el puesto en el staff */
+  /** Duelista, 2nd duelista, Iniciador, Controlador, Centinela, Flex, IGL, 6to player · o el puesto en el staff */
   role?: string
+  /** el 6to player además tiene su rol en el juego (p. ej. Duelista) */
+  subRole?: string
   /** rango de Valorant según tracker.gg, p. ej. "Inmortal 3" o "Radiante" */
   rank?: string
   nationality?: string

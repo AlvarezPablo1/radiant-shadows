@@ -10,6 +10,8 @@ export const PARTS: Record<string, string> = {
   Anterior: 'Previous',
   Siguiente: 'Next',
   Duelista: 'Duelist',
+  '2nd duelista': '2nd duelist',
+  '6to player': '6th player',
   Iniciador: 'Initiator',
   Controlador: 'Controller',
   Centinela: 'Sentinel',

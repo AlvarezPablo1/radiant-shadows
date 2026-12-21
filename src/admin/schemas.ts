@@ -4,6 +4,7 @@ import { COUNTRIES } from '../shared/content/countries'
 import { EVENT_TYPES } from '../shared/content/events'
 import { NEWS_CATEGORIES } from '../shared/content/news'
 import { RANKS } from '../shared/content/ranks'
+import { SIXTH_PLAYER } from '../shared/content/rosters'
 import type { Item } from './lib/item'
 
 export interface FieldDef {
@@ -61,7 +62,10 @@ function arrangeNews(items: Item[], saved: Item, index: number | null): Item[] {
 const notCommunity = (i: Item) => i.category !== 'comunidad'
 
 const TEAMS = opts(['Masculino', 'Game Changers'])
-const PLAYER_ROLES = opts(['Duelista', 'Iniciador', 'Controlador', 'Centinela', 'Flex'])
+const GAME_ROLES = ['Duelista', '2nd duelista', 'Iniciador', 'Controlador', 'Centinela', 'Flex', 'IGL']
+const PLAYER_ROLES = opts([...GAME_ROLES, SIXTH_PLAYER])
+/** el 6to player también tiene su rol en el juego */
+const subRole: FieldDef = { key: 'subRole', label: 'Rol en el juego', type: 'select', options: opts(GAME_ROLES), help: 'Se muestra junto a "6to player"', showIf: (i) => i.role === SIXTH_PLAYER }
 const nationality: FieldDef = { key: 'nationality', label: 'Nacionalidad', type: 'select', options: opts(COUNTRIES.map((c) => c.name)) }
 const rank: FieldDef = { key: 'rank', label: 'Rango', type: 'select', options: opts([...RANKS].reverse()), help: 'El que figura en su perfil de tracker.gg' }
 const age: FieldDef = { key: 'age', label: 'Edad', type: 'number' }
@@ -77,11 +81,12 @@ const photoScale: FieldDef = {
 }
 
 /** Jugadores y cuerpo técnico del roster masculino comparten forma */
-const memberFields = (role: FieldDef): FieldDef[] => [
+const memberFields = (role: FieldDef, extra: FieldDef[] = []): FieldDef[] => [
   { key: 'team', label: 'Equipo', type: 'select', required: true, options: TEAMS, help: 'En qué página aparece: Masculino o Game Changers' },
   { key: 'name', label: 'Nick (nombre en el juego)', type: 'text', required: true },
   { key: 'realName', label: 'Nombre y apellido', type: 'text', help: 'Opcional' },
   role,
+  ...extra,
   rank,
   nationality,
   age,
@@ -187,7 +192,7 @@ export const SCHEMAS: CollectionSchema[] = [
     label: 'Jugadores',
     singular: 'un jugador',
     description: 'Los jugadores de los dos equipos. El orden de la lista es el orden en que aparecen en el sitio.',
-    fields: memberFields({ key: 'role', label: 'Rol', type: 'select', required: true, options: PLAYER_ROLES }),
+    fields: memberFields({ key: 'role', label: 'Rol', type: 'select', required: true, options: PLAYER_ROLES }, [subRole]),
     title: (i) => str(i.name),
     subtitle: (i) => join(i.team || 'Masculino', i.role, i.rank, i.age && `${str(i.age)} años`),
     image: (i) => str(i.photo) || undefined,
