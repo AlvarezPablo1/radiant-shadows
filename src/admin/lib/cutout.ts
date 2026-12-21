@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { isCutout, refineCutoutBlob } from '../../shared/lib/refineCutout'
 
 /*
  * Quitar el fondo de una foto, en el navegador (sin servidor): misma herramienta y modelo que usa el mediakit.
@@ -68,13 +69,24 @@ export async function trimTransparent(blob: Blob): Promise<Blob> {
 export async function removeBackground(source: Blob, name: string, onProgress?: (text: string) => void): Promise<File> {
   setStatus('loading')
   try {
-    const { removeBackground: rb } = await import('@imgly/background-removal')
-    onProgress?.('Quitando el fondo…')
-    const out = await rb(await shrink(source), {
-      ...config(),
-      progress: (key: string, cur: number, total: number) =>
-        onProgress?.(key.startsWith('fetch') ? `Descargando la herramienta… ${total ? Math.round((cur / total) * 100) : 0}%` : 'Quitando el fondo…'),
-    })
+    const small = await shrink(source)
+    let out: Blob
+    if (await isCutout(small)) {
+      // ya viene sin fondo (p. ej. una foto subida antes): no hace falta la IA, sólo se limpia el borde
+      onProgress?.('Limpiando los bordes…')
+      out = await refineCutoutBlob(small)
+    } else {
+      const { removeBackground: rb } = await import('@imgly/background-removal')
+      onProgress?.('Quitando el fondo…')
+      const raw = await rb(small, {
+        ...config(),
+        progress: (key: string, cur: number, total: number) =>
+          onProgress?.(key.startsWith('fetch') ? `Descargando la herramienta… ${total ? Math.round((cur / total) * 100) : 0}%` : 'Quitando el fondo…'),
+      })
+      // la IA deja restos de pared entre el pelo y un halo claro: se limpia el borde comparando con la foto original
+      onProgress?.('Limpiando los bordes…')
+      out = await refineCutoutBlob(raw, small)
+    }
     setStatus('ready')
     const base = name.replace(/\.[a-z0-9]+$/i, '')
     return new File([await trimTransparent(out)], `${base}-sin-fondo.png`, { type: 'image/png' })

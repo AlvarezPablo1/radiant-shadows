@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { idbGet, idbPut } from './idb'
+import { isCutout, refineCutoutBlob } from '../../shared/lib/refineCutout'
 
 /** src puede ser una URL pública (/brand/...), dataURL o "idb:<clave>" (imagen subida). */
 const urlCache = new Map<string, Promise<string>>()
@@ -118,16 +119,23 @@ function cutoutConfig() {
 export async function removeBackground(src: string, onProgress?: (p: number, label: string) => void): Promise<string> {
   setModelStatus('loading')
   try {
-    const { removeBackground: rb } = await import('@imgly/background-removal')
     const url = await resolveSrc(src)
     // la foto nunca se usa a resolución completa en una placa: se achica antes de recortar
     const blob = await normalizeImage(await (await fetch(url)).blob(), 1600)
-    const out = await rb(blob, {
-      ...cutoutConfig(),
-      progress: (key: string, cur: number, total: number) => {
-        onProgress?.(total ? cur / total : 0, key.startsWith('fetch') ? 'Descargando modelo de recorte…' : 'Recortando…')
-      },
-    })
+    let out: Blob
+    // si ya viene sin fondo, sólo se limpia el borde; si no, IA y después se limpia el borde comparando con la original
+    if (await isCutout(blob)) out = await refineCutoutBlob(blob)
+    else {
+      const { removeBackground: rb } = await import('@imgly/background-removal')
+      const raw = await rb(blob, {
+        ...cutoutConfig(),
+        progress: (key: string, cur: number, total: number) => {
+          onProgress?.(total ? cur / total : 0, key.startsWith('fetch') ? 'Descargando modelo de recorte…' : 'Recortando…')
+        },
+      })
+      onProgress?.(1, 'Limpiando los bordes…')
+      out = await refineCutoutBlob(raw, blob)
+    }
     setModelStatus('ready')
     return storeBlob(await trimTransparent(out), 'cut')
   } catch (error) {

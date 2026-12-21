@@ -15,7 +15,7 @@ interface Props {
 export function MemberInfo({ member, showRank, open }: Props) {
   const icon = rankIcon(member.rank)
   const rank = (
-    <span className="flex items-center gap-1.5">
+    <span className="inline-flex items-center gap-1.5">
       {icon && <img loading="lazy" decoding="async" src={icon} alt="" className="size-5" />}
       {member.rank ? trRank(member.rank) : '—'}
     </span>
@@ -44,9 +44,10 @@ export function MemberInfo({ member, showRank, open }: Props) {
             {/* fondo de la ficha: se desvanece hacia abajo en vez de cortar en seco */}
             <span aria-hidden="true" className="absolute inset-0 -bottom-4 rounded-t-xl bg-night/80 backdrop-blur-sm mask-b-from-45% mask-b-to-100%" />
             {rows.map(([label, value]) => (
-              <span key={label} className="relative flex justify-between gap-3 border-b border-white/8 pb-1.5 last:border-0">
-                <span className="text-muted">{label}</span>
-                <span className="font-semibold text-fg">{value}</span>
+              // cada dato en un solo renglón (con muchos jugadores las tarjetas son angostas): si no entra, se achica y en el peor caso termina en "…"
+              <span key={label} className="relative flex items-center justify-between gap-2 border-b border-white/8 pb-1.5 whitespace-nowrap last:border-0 max-xl:text-[12px]">
+                <span className="shrink-0 text-muted">{label}</span>
+                <span className="min-w-0 truncate font-semibold text-fg">{value}</span>
               </span>
             ))}
             {member.tracker && <TrackerLink url={member.tracker} name={member.name} focusable={open} />}
