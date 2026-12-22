@@ -4,6 +4,7 @@ import type { Page } from '../../types'
 import { Kicker } from '../../../shared/ui/Kicker'
 import { PageHeader } from '../ui/PageHeader'
 import { MemberRow } from './MemberRow'
+import { CharacterSelect } from './CharacterSelect'
 import { tr } from '../../../shared/i18n/tr'
 
 interface Props {
@@ -13,15 +14,13 @@ interface Props {
   ready: boolean
 }
 
-/** Pantalla de un roster: título, jugadores a todo el ancho y debajo el cuerpo técnico */
+/** Pantalla de un roster: título, los jugadores como selección de personaje (uno grande y miniaturas para cambiar) y debajo el cuerpo técnico */
 export function RosterPage({ page, players, staff, ready }: Props) {
   return (
     <main className="relative z-2 mx-auto flex min-h-svh w-full max-w-page flex-col pt-[calc(var(--header-h)+32px)] pb-16 max-md:pt-[calc(var(--header-h)+16px)] max-md:pb-10">
       <PageHeader page={page} ready={ready} />
 
-      {players.length > 0 && (
-        <MemberRow members={players} label={tr('Jugadores')} heightClass="mt-8 h-[min(68vh,660px,calc(165vw/var(--n)))] min-h-80 max-md:h-[62vh]" className={enter(ready, 'delay-240')} />
-      )}
+      {players.length > 0 && <CharacterSelect members={players} label={tr('Jugadores')} className={`mt-6 ${enter(ready, 'delay-240')}`} />}
 
       {staff.length > 0 && (
         <section aria-labelledby="staff-title" className="mt-24 max-md:mt-16">
