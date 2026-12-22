@@ -31,7 +31,7 @@ export function Hero({ page, ready, art, team }: Props) {
           <span className="mt-4.5 ml-1.5 inline-block -rotate-5 font-script text-[clamp(20px,2.4vw,30px)] text-ember">{tr(page.script)}</span>
         </div>
         <p className={cx('mt-6.5 max-w-130 text-[17px] leading-[1.6] text-body max-md:mx-auto max-md:text-[15px]', enter(ready, 'delay-240'))}>
-          {tr(page.text)}
+          {tr(page.soonText ?? page.text)}
         </p>
         <div className={enter(ready, 'delay-320')}>
           <Soon className="mt-7.5" />

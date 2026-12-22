@@ -6,5 +6,7 @@ export interface Page {
   title: string
   script: string
   text: string
+  /** texto para la pantalla de "próximamente" si difiere del de la página ya armada */
+  soonText?: string
   children?: Page[]
 }
