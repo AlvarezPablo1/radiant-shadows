@@ -2,7 +2,7 @@ import { EN } from './en'
 import { getLang, type Lang } from './lang'
 
 /** El texto en el idioma pedido: los textos se escriben en español y el diccionario tiene su versión en inglés */
-export const translate = (lang: Lang, es: string) => (lang === 'en' ? (EN[es] ?? es) : es)
+const translate = (lang: Lang, es: string) => (lang === 'en' ? (EN[es] ?? es) : es)
 
 /**
  * `tr('Quiénes somos')` → "About us" si la web está en inglés; si el texto no está en el diccionario, queda en español.

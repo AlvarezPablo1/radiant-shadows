@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { cx } from '../lib/cx'
 
-export interface SelectOption {
+interface SelectOption {
   value: string
   label: string
 }

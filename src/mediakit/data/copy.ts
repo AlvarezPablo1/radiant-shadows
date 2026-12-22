@@ -12,7 +12,7 @@ export type Network = 'ig' | 'x'
 const at = (p: Person, net: Network) => handle(net === 'x' ? p.x || p.ig : p.ig || p.x)
 const tag = (p: Person, net: Network) => at(p, net) || p.name || `[${p.role}]`
 
-export function rosterBlock(r: Roster, people: Person[], net: Network, withStaff = true) {
+function rosterBlock(r: Roster, people: Person[], net: Network, withStaff = true) {
   const lines = people.filter((p) => r.players.includes(p)).map((p) => tag(p, net))
   if (withStaff)
     for (const s of r.staff) {

@@ -6,6 +6,3 @@ export interface Sponsor {
   /** su página o red (opcional): el logo se vuelve un link */
   url?: string
 }
-
-/** Sponsors iniciales (los que están en el código); después se editan desde /admin */
-export const SPONSORS: Sponsor[] = [{ name: 'Arena Pro Gaming Club', logo: '/brand/sponsors/arena-pro.webp' }]

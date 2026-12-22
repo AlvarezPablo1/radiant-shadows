@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { DEFAULT_CONTENT, type Content } from '../../shared/content/content'
+import type { Content } from '../../shared/content/content'
 import { COLLECTION_KEYS } from '../../shared/content/collections'
-import { loadContent, loadTranslations } from '../../shared/content/load'
+import { lastSeenContent, loadContent, loadTranslations } from '../../shared/content/load'
 import { translateItems } from '../../shared/content/translatable'
 import { todayKey } from '../../shared/calendar/dates'
 import { useLang } from '../../shared/i18n/lang'
@@ -18,11 +18,15 @@ function inEnglish(c: Content, map: Record<string, string>): Content {
 }
 
 /**
- * Contenido del sitio: arranca con el del código (sin esperar) y lo reemplaza por lo guardado desde /admin.
+ * Contenido del sitio: arranca con lo último que se vio en este navegador y lo reemplaza por lo guardado desde /admin.
+ * En la primera visita no hay nada guardado: la web espera a tener el contenido antes de mostrarse, así no se ven datos que no son.
  * En inglés, las traducciones se piden la primera vez que se elige ese idioma.
  */
 export function ContentProvider({ children }: { children: ReactNode }) {
-  const [content, setContent] = useState<Content>(() => withoutClosedNews(DEFAULT_CONTENT))
+  const [content, setContent] = useState<Content | null>(() => {
+    const last = lastSeenContent()
+    return last && withoutClosedNews(last)
+  })
   const [translations, setTranslations] = useState<Record<string, string> | null>(null)
   const lang = useLang()
 
@@ -38,6 +42,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     if (lang === 'en' && !translations) loadTranslations().then(setTranslations)
   }, [lang, translations])
 
-  const value = useMemo(() => (lang === 'en' ? inEnglish(content, translations ?? {}) : content), [content, lang, translations])
+  const value = useMemo(() => (content && lang === 'en' ? inEnglish(content, translations ?? {}) : content), [content, lang, translations])
+  if (!value) return <p role="status" aria-label="Cargando" className="grid min-h-svh place-items-center text-muted">…</p>
   return <ContentContext.Provider value={value}>{children}</ContentContext.Provider>
 }

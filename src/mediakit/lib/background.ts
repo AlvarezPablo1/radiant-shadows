@@ -10,7 +10,7 @@ export { BG_PRESETS, forTeam, makeRecipe } from './bg/presets'
  * Dibuja el fondo procedural: base oscura con dos focos de luz y, encima, cada capa activa de la receta.
  * El orden de las capas no se cambia: todas sacan números de la misma semilla y así un fondo guardado se ve igual.
  */
-export async function renderBackground(r: BgRecipe, w: number, h: number, strict = false): Promise<HTMLCanvasElement> {
+async function renderBackground(r: BgRecipe, w: number, h: number, strict = false): Promise<HTMLCanvasElement> {
   const c = document.createElement('canvas')
   c.width = w
   c.height = h

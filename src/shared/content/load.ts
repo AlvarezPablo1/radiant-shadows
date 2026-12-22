@@ -12,11 +12,17 @@ function cached(): Partial<Content> {
   }
 }
 
+/** Lo último que se vio en este navegador, para arrancar al toque; en la primera visita no hay (null) y hay que esperar */
+export function lastSeenContent(): Content | null {
+  const previous = cached()
+  return Object.keys(previous).length ? { ...DEFAULT_CONTENT, ...previous } : null
+}
+
 /** Sólo contenido público. Una lista vacía o eliminada explícitamente reemplaza la copia vieja. */
 export async function loadContent(): Promise<Content> {
   const previous = cached()
   try {
-    const response = await fetch('/api/content')
+    const response = await fetch('/api/content', { signal: AbortSignal.timeout(6000) })
     if (!response.ok) throw new Error('Contenido no disponible')
     const data = await response.json()
     const missing = new Set(response.headers.get('X-Missing-Collections')?.split(','))

@@ -11,8 +11,3 @@ export function outcome(d: PostDoc): 'win' | 'loss' | 'draw' | undefined {
   return a > b ? 'win' : a < b ? 'loss' : 'draw'
 }
 
-export function isWin(d: PostDoc): boolean | undefined {
-  if (d.type === 'torneo') return Number(d.fields.place || 1) <= 3
-  const o = outcome(d)
-  return o === 'win' ? true : o === 'loss' ? false : undefined
-}

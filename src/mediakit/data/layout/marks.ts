@@ -4,7 +4,7 @@ import { I, T, type Ctx } from './core'
 import { sponsorRow } from './sponsorRow'
 
 /** nombre de la tipografía del "Stream ON" (subida desde la pestaña Marca) */
-export const STREAM_FONT = 'Deep Shadows'
+const STREAM_FONT = 'Deep Shadows'
 const TOP_LOGOS = new Set(['Logo', 'Logo chico'])
 const GAME_TAGS = new Set(['Juego', 'Año'])
 const TITLE_BINDS = new Set(['title', 'neonTitle', 'neon1', 'neon2', 'panelTitle'])

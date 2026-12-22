@@ -43,7 +43,7 @@ export function portrait(c: Ctx): Layer[] {
 }
 
 /** Centrado vertical para partidos: kicker + titular + datos + logo VS/marcador arriba, jugadores grandes abajo */
-export function textOnTop(c: Ctx, out: Layer[]): Layer[] {
+function textOnTop(c: Ctx, out: Layer[]): Layer[] {
   const { W, H, u, d, fmt } = c
   const m = u * 7
   const placed = stack(c, mainTexts(c, m, W - 2 * m, 'center', fmt === 'feed' ? 0.92 : 1), { top: c.safeTop + m * 0.6 })

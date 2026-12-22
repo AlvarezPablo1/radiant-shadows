@@ -1,7 +1,7 @@
 /** el suplente: además lleva su rol en el juego */
 export const SIXTH_PLAYER = '6to player'
 /** roles que además llevan su rol en el juego: "6to player · Duelista", "IGL · Controlador" */
-export const WITH_SUB_ROLE = [SIXTH_PLAYER, 'IGL']
+const WITH_SUB_ROLE = [SIXTH_PLAYER, 'IGL']
 export const hasSubRole = (role?: string) => !!role && WITH_SUB_ROLE.includes(role)
 
 /** el rol tal como se muestra: "Duelista", "6to player · Duelista" o "IGL · Controlador" (con `t` para traducir cada parte) */
@@ -38,24 +38,6 @@ export interface Member {
   instagram?: string
   x?: string
 }
-
-/** Roster masculino (MAIN). Los datos que falten se muestran como "—" */
-export const MAIN_PLAYERS: Member[] = [
-  { name: 'Aku', photo: '/brand/players/aku.webp', photoScale: 0.86, role: 'Duelista', rank: 'Radiante', nationality: 'Argentina', flag: '🇦🇷', age: 19,
-    tracker: 'https://tracker.gg/valorant/profile/riot/akuzera%23sfb/overview?platform=pc&playlist=competitive&season=d816f426-48ea-f052-117f-9697a155b319' },
-  { name: 'Reko', photo: '/brand/players/reko.webp', role: 'Iniciador', rank: 'Inmortal 1', nationality: 'Uruguay', flag: '🇺🇾', age: 18,
-    tracker: 'https://tracker.gg/valorant/profile/riot/Reko%2318y/overview?platform=pc&playlist=competitive&season=d816f426-48ea-f052-117f-9697a155b319' },
-  { name: 'Splotza', photo: '/brand/players/splotza.webp', role: 'Controlador', rank: 'Inmortal 3', nationality: 'Argentina', flag: '🇦🇷', age: 18,
-    tracker: 'https://tracker.gg/valorant/profile/riot/NEVER%20GIVE%20UP%23Was/overview?playlist=premier&platform=pc' },
-]
-
-/** Cuerpo técnico del roster masculino */
-export const MAIN_STAFF: Member[] = [
-  { name: 'Wasi', role: 'Coach', rank: 'Inmortal 3', nationality: 'Argentina', flag: '🇦🇷', age: 22,
-    tracker: 'https://tracker.gg/valorant/profile/riot/NEVER%20GIVE%20UP%23Was/overview?playlist=premier&platform=pc' },
-  { name: 'Skull', role: 'Assistant coach', photo: '/brand/players/skull.webp', rank: 'Inmortal 2', nationality: 'Argentina', flag: '🇦🇷', age: 19,
-    tracker: 'https://tracker.gg/valorant/profile/riot/Skull%23UNDER/overview?playlist=premier&platform=pc' },
-]
 
 /** Los integrantes de un equipo (los que no dicen equipo son del masculino) */
 export const ofTeam = (members: Member[], team: 'Masculino' | 'Game Changers') => members.filter((m) => (m.team ?? 'Masculino') === team)

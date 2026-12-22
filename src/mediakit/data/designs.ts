@@ -1,9 +1,5 @@
 import type { PostDoc } from '../types'
 
-/** Diseños disponibles (número de variante → nombre) */
-export const DESIGN_LABELS: Record<number, string> = { 0: 'Centrado', 3: 'Neón', 6: 'Póster', 7: 'Marco', 8: 'Contorno', 9: 'Transmisión', 11: 'Solo fondo', 12: 'Alianza', 13: 'Destacado', 14: 'Franja' }
-export const MVP_DESIGN_LABELS: Record<number, string> = { 2: 'Afiche', 3: 'Datos', 0: 'Clásico' }
-
 const ALL = [0, 3, 6, 7, 8, 9]
 
 /**

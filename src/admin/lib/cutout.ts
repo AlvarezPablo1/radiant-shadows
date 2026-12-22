@@ -6,7 +6,7 @@ import { isCutout, refineCutoutBlob } from '../../shared/lib/refineCutout'
  * El modelo pesa unos MB: se descarga al pedir un recorte y queda en la caché del navegador.
  */
 
-export type CutoutStatus = 'idle' | 'loading' | 'ready' | 'error'
+type CutoutStatus = 'idle' | 'loading' | 'ready' | 'error'
 
 let status: CutoutStatus = 'idle'
 let listeners: ((s: CutoutStatus) => void)[] = []

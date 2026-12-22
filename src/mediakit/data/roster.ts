@@ -3,8 +3,6 @@ import { ofTeam, roleLabel, type Member } from '../../shared/content/rosters'
 import type { Person, Roster, RosterId } from '../types'
 import { DEFAULT_SPONSORS, type KitSponsor } from '../lib/sponsors'
 
-export const STAFF_ROLES = ['COACH', 'ASSISTANT', 'PERFCOACH', 'TEAM MANAGER']
-
 /** Lo único que se ajusta en el mediakit (se guarda en este navegador): quién es titular y una foto distinta */
 export type LocalTweaks = Record<string, { active?: boolean; photo?: string; captain?: boolean }>
 

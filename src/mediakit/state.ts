@@ -8,7 +8,7 @@ import { newId, reflowRow } from './data/layouts'
 import { GEOMETRY, keyOf } from './data/doc'
 import { relayoutKeeping } from './data/relayout'
 
-export { GEOMETRY, newDoc } from './data/doc'
+export { newDoc } from './data/doc'
 
 export function useAppState(project: Project) {
   const [doc, setDocRaw] = useState<PostDoc>(project.doc)

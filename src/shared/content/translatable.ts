@@ -5,7 +5,7 @@ import type { CollectionKey } from './collections.js'
  * Sin imports de valores a propósito: también lo usan las funciones del servidor (api/).
  * "action.label" es un campo dentro de otro.
  */
-export const TRANSLATABLE: Record<CollectionKey, string[]> = {
+const TRANSLATABLE: Record<CollectionKey, string[]> = {
   news: ['title', 'summary', 'date', 'action.label'],
   players: ['role'],
   coaches: ['role'],

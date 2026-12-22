@@ -1,5 +1,5 @@
 /** Un apartado de un texto legal: título, párrafos y (si hace falta) una lista */
-export interface LegalSection {
+interface LegalSection {
   title: string
   paragraphs?: string[]
   items?: string[]

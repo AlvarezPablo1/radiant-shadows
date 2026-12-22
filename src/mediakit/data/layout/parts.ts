@@ -1,7 +1,7 @@
 import { C } from '../../brand'
 import type { Layer, TextLayer } from '../../types'
 import { outcome, peopleMode, selectedPeople } from '../postTypes'
-import { I, S, T, type Align, type Ctx } from './core'
+import { I, T, type Align, type Ctx } from './core'
 import { DEFAULT_OVERLAP, reflowRow } from './rows'
 
 export function heroKind(c: Ctx): 'person' | 'people' | 'mascot' | 'logo' | 'none' {
@@ -38,7 +38,7 @@ export function hero(c: Ctx, x: number, y: number, w: number, h: number, flip = 
   return reflowRow(ls)
 }
 
-export const overlapOf = (c: Ctx) => (c.d.fields.rowOverlap !== undefined && c.d.fields.rowOverlap !== '' ? Number(c.d.fields.rowOverlap) : DEFAULT_OVERLAP)
+const overlapOf = (c: Ctx) => (c.d.fields.rowOverlap !== undefined && c.d.fields.rowOverlap !== '' ? Number(c.d.fields.rowOverlap) : DEFAULT_OVERLAP)
 /** Bloque "logo vs logo" o marcador. */
 export function versus(cx: number, y: number, size: number, center: 'vs' | 'score'): Layer[] {
   const gap = center === 'score' ? size * 2.3 : size * 1.25
@@ -102,22 +102,6 @@ export function mainTexts(c: Ctx, x: number, w: number, align: Align, scale = 1)
     default:
       return [kick, title, s(1.5), sub, s(0.8), c.v.info ? info : null]
   }
-}
-
-export function panelFooter(c: Ctx, out: Layer[], rowY: number, dateBind = 'panelDate') {
-  const { W, u } = c
-  const m = u * 7
-  out.push(T('Fecha', dateBind, '', m, rowY, W * 0.45, 'condensada', u * 5.4, { align: 'left', letterSpacing: u * 0.1 }))
-  out.push(T('Fase', 'panelRight', '', W * 0.4, rowY, W * 0.6 - m, 'condensada', u * 5.4, { align: 'right', fill: C.lilac, letterSpacing: u * 0.1, autoFit: true }))
-  out.push(S('Divisor', 'line', m, rowY - u * 3, W - 2 * m, 0, { stroke: 'rgba(199,155,255,0.3)', strokeWidth: 2 }))
-}
-export function panelVs(c: Ctx, out: Layer[], vy: number) {
-  const { W, u, d } = c
-  const m = u * 7
-  if (d.type !== 'matchday' && d.type !== 'resultado') return
-  out.push(T('VS', undefined, 'vs', m, vy + u * 0.4, u * 8, 'manuscrita', u * 6, { align: 'left', fill: C.ember }))
-  out.push(I('Logo rival', 'logo:rival', '', m + u * 8.5, vy - u * 0.6, u * 8, u * 8, {}))
-  out.push(T('Rival', 'rivalUpper', '', m + u * (d.fields.rivalLogo ? 18 : 9), vy + u * 0.8, W * 0.5, 'condensada', u * 6.4, { align: 'left', letterSpacing: u * 0.1 }))
 }
 
 

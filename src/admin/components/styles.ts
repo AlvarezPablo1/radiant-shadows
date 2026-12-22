@@ -7,5 +7,3 @@ export const inputCls =
 export const smallBtn =
   'inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full border border-violet-hi/35 bg-night/50 px-3.5 py-1.5 text-[13px] font-semibold text-mist transition-colors duration-150 hover:border-violet-hi hover:bg-violet/25 hover:text-white disabled:cursor-not-allowed disabled:opacity-40'
 
-export const iconBtn =
-  'grid size-9 cursor-pointer place-items-center rounded-full text-mist transition-colors duration-150 hover:bg-violet/25 hover:text-white disabled:cursor-not-allowed disabled:opacity-30'

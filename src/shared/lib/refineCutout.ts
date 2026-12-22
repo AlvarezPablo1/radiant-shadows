@@ -10,7 +10,7 @@ import { bleed, distanceInside, keepBody, nearOpen, seed, softenAlpha, touches, 
  * El halo sólo se saca con `original` (la foto antes de recortar): ahí el color del fondo se conoce (lo que la IA marcó como fondo).
  * Sin ella (una foto ya recortada) sólo se borran los pedacitos sueltos y se suaviza el borde: adivinar la pared come piel.
  */
-export function refineCutout(img: ImageData, original?: ImageData) {
+function refineCutout(img: ImageData, original?: ImageData) {
   const { width: W, height: H, data: px } = img
   const N = W * H
   const k = Math.max(W, H) / 1000
@@ -101,7 +101,7 @@ export function refineCutout(img: ImageData, original?: ImageData) {
 }
 
 /** ¿la imagen ya viene recortada? (buena parte del borde es transparente) */
-export function hasTransparentEdge(img: ImageData) {
+function hasTransparentEdge(img: ImageData) {
   const { width: W, height: H, data: px } = img
   let clear = 0,
     total = 0

@@ -1,10 +1,8 @@
 // Tipos de publicación del mediakit. Cada parte vive en data/post/; acá se reúne todo para importarlo de un solo lugar.
-export type { FieldDef, HeroKind, PostType } from './post/types'
 export { todayISO, twitchUrl } from './post/helpers'
-export { MATCH_WORDS } from './post/competitive'
 export { POST_TYPES, postType } from './post/registry'
-export { CATEGORIES, categoryOf, type Category, type SubOption } from './post/categories'
-export { isWin, outcome } from './post/outcome'
+export { CATEGORIES, categoryOf, type SubOption } from './post/categories'
+export { outcome } from './post/outcome'
 export { defaultPeople, isFullRoster, peopleMode, selectedPeople } from './post/people'
 export { computeValues } from './post/values'
 export { resolveImageBind } from './post/images'

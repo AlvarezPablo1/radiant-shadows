@@ -4,7 +4,7 @@
  * nunca en el código que descarga el navegador.
  */
 export const COOKIE = 'rs_session'
-export const MAX_AGE = 60 * 60 * 24 * 30 // 30 días
+const MAX_AGE = 60 * 60 * 24 * 30 // 30 días
 
 const enc = new TextEncoder()
 

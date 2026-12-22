@@ -32,9 +32,6 @@ export function fontFamily(font: string): string {
 export function fontWeight(font: string): string {
   return isRole(font) ? FONT_ROLES[font].weight : 'normal'
 }
-export function fontLabel(font: string): string {
-  return isRole(font) ? FONT_ROLES[font].label : font
-}
 export function roleFontName(role: FontRole): string {
   return loaded.has(FONT_ROLES[role].official) ? (roleNames[role] ?? FONT_ROLES[role].officialName) : FONT_ROLES[role].fallback
 }

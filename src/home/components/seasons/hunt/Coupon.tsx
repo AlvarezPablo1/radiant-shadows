@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 /** premio de la búsqueda de la época: cupón de ExitLag para la primera compra */
-export const COUPON = '10387814'
+const COUPON = '10387814'
 
 export function Coupon({ en }: { en: boolean }) {
   const [copied, setCopied] = useState(false)

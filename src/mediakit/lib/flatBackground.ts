@@ -9,7 +9,7 @@ const SOFT_CHECK = 46
  * que el recorte con IA (que está pensado para personas y a veces se come partes del logo).
  * Si el logo ya tiene transparencia, no lo toca. Si el fondo no es liso (p. ej. una foto), devuelve null.
  */
-export async function removeFlatBackground(src: string): Promise<string | null> {
+async function removeFlatBackground(src: string): Promise<string | null> {
   const img = await loadImage(src)
   const c = document.createElement('canvas')
   c.width = img.naturalWidth

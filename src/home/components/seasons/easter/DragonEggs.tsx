@@ -8,7 +8,7 @@ const SHELL = 'M30 2 C 15 2, 3 30, 3 48 C 3 66, 15 76, 30 76 C 45 76, 57 66, 57 
  * Huevo de dragón de obsidiana: cáscara negra con placas en punta y grietas que brillan de violeta a dorado,
  * como si estuviera por nacer (el brillo de las grietas late).
  */
-export function DragonEgg({ className }: { className?: string }) {
+function DragonEgg({ className }: { className?: string }) {
   const id = useId()
   return (
     <svg viewBox="0 0 60 78" className={cx('block overflow-visible', className)}>

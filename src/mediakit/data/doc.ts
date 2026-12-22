@@ -8,7 +8,7 @@ import { postType } from './postTypes'
 export const GEOMETRY = new Set(['x', 'y', 'width', 'height', 'rotation', 'fontSize'])
 export const keyOf = (l: Layer) => l.key ?? l.name
 
-export const LS_DOC = 'rs-doc-v1'
+const LS_DOC = 'rs-doc-v1'
 
 export function newDoc(type: string, roster: RosterId = 'main', prev?: PostDoc): PostDoc {
   const t = postType(type)

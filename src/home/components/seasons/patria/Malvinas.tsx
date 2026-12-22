@@ -4,7 +4,7 @@ import { CELESTE } from './colors'
 import { MALVINAS_H, MALVINAS_ICON_H, MALVINAS_ICON_PATHS, MALVINAS_PATHS } from './malvinasShape'
 
 /** Las islas Malvinas (silueta), en celeste; con `outline`, sólo el contorno y un relleno muy suave */
-export function Islands({ className, color = CELESTE, outline }: { className?: string; color?: string; outline?: boolean }) {
+function Islands({ className, color = CELESTE, outline }: { className?: string; color?: string; outline?: boolean }) {
   return (
     <svg aria-hidden="true" viewBox={`0 0 120 ${MALVINAS_H}`} className={className}>
       <g fill={color} fillOpacity={outline ? 0.1 : 1} stroke={color} strokeWidth={outline ? 0.4 : 0.6} strokeLinejoin="round">

@@ -2,7 +2,7 @@ import { CONTACT_PATH } from '../../home/lib/route'
 import { HOME, SECTIONS } from '../../home/data/pages'
 
 /** valor especial que abre el formulario de contacto (lo entiende el botón de las noticias) */
-export const CONTACT_DESTINATION = 'contacto'
+const CONTACT_DESTINATION = 'contacto'
 
 /** Destinos para los botones: todas las secciones del sitio y el formulario de contacto */
 export const DESTINATIONS: { value: string; label: string }[] = [

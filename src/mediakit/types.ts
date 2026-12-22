@@ -13,7 +13,7 @@ export type Visual = 'players' | 'mascots' | 'none'
 
 export type FilterId = 'none' | 'oscuro' | 'violeta' | 'sombra' | 'calido' | 'noche' | 'neon' | 'mate' | 'fuego'
 
-export interface LayerBase {
+interface LayerBase {
   id: string
   name: string
   x: number
@@ -34,7 +34,7 @@ export interface LayerBase {
   base?: { width: number; height?: number; fontSize?: number }
 }
 
-export interface RowInfo {
+interface RowInfo {
   /** stage = recortes superpuestos (el del medio adelante) · panels = columnas */
   kind: 'stage' | 'panels'
   x: number

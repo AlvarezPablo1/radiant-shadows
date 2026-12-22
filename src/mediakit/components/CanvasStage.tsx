@@ -10,7 +10,6 @@ import { BandOverlay, GuidesOverlay, SafeZoneOverlay, SnapOverlay } from './canv
 import { ShapeNode } from './canvas/ShapeNode'
 import { TextNode } from './canvas/TextNode'
 
-export type { Guides } from './canvas/guides'
 
 /** el lienzo de la placa: fondo, elementos, selección (clic, Shift o recuadro), guías e imantado */
 export const CanvasStage = forwardRef<Konva.Stage, StageProps>(function CanvasStage(p, ref) {

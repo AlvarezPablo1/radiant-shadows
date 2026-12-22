@@ -1,6 +1,6 @@
 import type { PostDoc, Visual } from '../../types'
 
-export interface FieldDef {
+interface FieldDef {
   key: string
   label: string
   kind: 'text' | 'textarea' | 'number' | 'date' | 'time' | 'select' | 'image' | 'toggle'
@@ -10,8 +10,6 @@ export interface FieldDef {
   /** texto fijo delante del campo (p. ej. "twitch.tv/"): sólo se escribe lo que sigue */
   prefix?: string
 }
-
-export type HeroKind = 'person' | 'people' | 'auto'
 
 export interface PostType {
   id: string

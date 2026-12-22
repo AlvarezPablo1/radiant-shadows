@@ -27,8 +27,3 @@ export const EVENT_TYPES: Record<EventType, { label: string; color: string }> = 
   stream: { label: 'Stream', color: '#3dd6c6' },
   evento: { label: 'Evento', color: '#ff6fb5' },
 }
-
-/** Eventos del calendario. Para agregar uno, sumá una línea acá. */
-export const EVENTS: CalendarEvent[] = [
-  { date: '2026-12-05', title: 'Cierre de tryouts · Roster masculino', type: 'evento', description: 'Último día para anotarse en los tryouts.', link: 'https://docs.google.com/forms/d/e/1FAIpQLSc20k3rxQAPz-ZAH98pqGfIzGil9HjlLDfc4M-AIq5Vc5jRNg/viewform' },
-]

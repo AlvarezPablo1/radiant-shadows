@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 /** cuánto dura la ida del dragón antes de cambiar de página (ms) */
-export const LEAVE_MS = 700
+const LEAVE_MS = 700
 
 /** link interno de la home a otra sección (no el mediakit, ni pestañas nuevas, ni anclas) */
 function sectionLink(e: MouseEvent): string | null {

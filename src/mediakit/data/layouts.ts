@@ -17,7 +17,7 @@ import { birthdayPoster } from './layout/birthday'
 import { result } from './layout/result'
 import { sponsor } from './layout/sponsor'
 
-export { I, S, T, TEXT_SCALE, newId } from './layout/core'
+export { I, S, T, newId } from './layout/core'
 export { DEFAULT_OVERLAP, reflowRow } from './layout/rows'
 
 /** diseños por número (los de MVP aparte). Cuáles se ofrecen en cada publicación: data/designs.ts */
