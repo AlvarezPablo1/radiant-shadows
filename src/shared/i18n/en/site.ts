@@ -12,7 +12,7 @@ export const SITE: Record<string, string> = {
     'We are a growing esports organization with a competitive structure focused on VALORANT. We work to establish ourselves in the Tier 3 scene, develop talent and build teams ready to compete at the highest level, with our sights set on the Open Qualifiers, Game Changers and growing within the competitive ecosystem.',
   'Nuestro equipo': 'Our team',
   'NUESTRO EQUIPO': 'OUR TEAM',
-  'Conocé a los dragones del roster masculino: jugadores, roles y su camino en cada competencia.':
+  'Selecciona a tu agente y conóce a los dragones del roster masculino.':
     "Meet the dragons of our men's roster: players, roles and their journey through every competition.",
   'Conocé a las dragonas de Game Changers: jugadoras, roles y su camino en cada competencia.':
     'Meet the Game Changers dragons: players, roles and their journey through every competition.',

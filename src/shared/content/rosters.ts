@@ -1,9 +1,12 @@
 /** el suplente: además lleva su rol en el juego */
 export const SIXTH_PLAYER = '6to player'
+/** roles que además llevan su rol en el juego: "6to player · Duelista", "IGL · Controlador" */
+export const WITH_SUB_ROLE = [SIXTH_PLAYER, 'IGL']
+export const hasSubRole = (role?: string) => !!role && WITH_SUB_ROLE.includes(role)
 
-/** el rol tal como se muestra: "Duelista", o "6to player · Duelista" (con `t` para traducir cada parte) */
+/** el rol tal como se muestra: "Duelista", "6to player · Duelista" o "IGL · Controlador" (con `t` para traducir cada parte) */
 export function roleLabel(m: Pick<Member, 'role' | 'subRole'>, t: (s: string) => string = (s) => s) {
-  return [m.role, m.role === SIXTH_PLAYER ? m.subRole : undefined]
+  return [m.role, hasSubRole(m.role) ? m.subRole : undefined]
     .filter((x): x is string => !!x)
     .map(t)
     .join(' · ')
@@ -21,7 +24,7 @@ export interface Member {
   photoScale?: number
   /** Duelista, 2nd duelista, Iniciador, Controlador, Centinela, Flex, IGL, 6to player · o el puesto en el staff */
   role?: string
-  /** el 6to player además tiene su rol en el juego (p. ej. Duelista) */
+  /** el 6to player y el IGL además tienen su rol en el juego (p. ej. Duelista) */
   subRole?: string
   /** rango de Valorant según tracker.gg, p. ej. "Inmortal 3" o "Radiante" */
   rank?: string
